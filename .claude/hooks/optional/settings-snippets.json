@@ -1,0 +1,61 @@
+{
+  "_doc": "Trechos para colar dentro de \"hooks\" em .claude/settings.json (mescle com o que já existe). Scripts desta pasta usam require('../_lib'); se mover para .claude/hooks/, troque para require('./_lib').",
+
+  "typecheck-on-edit": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/optional/typecheck-on-edit.js\"",
+            "timeout": 90
+          }
+        ]
+      }
+    ]
+  },
+
+  "secret-scan": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/optional/secret-scan.js\""
+          }
+        ]
+      }
+    ]
+  },
+
+  "stop-llm-check (sem script, usa um modelo para julgar se terminou)": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "prompt",
+            "prompt": "Analise o contexto e verifique se TODAS as tarefas pedidas pelo usuário foram concluídas. Contexto: $ARGUMENTS\n\nResponda APENAS com JSON: {\"ok\": true} se tudo foi feito, ou {\"ok\": false, \"reason\": \"o que falta\"}.",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  },
+
+  "testes-async (não bloqueia, avisa no próximo turno)": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "npm test --silent && echo '{\"systemMessage\":\"✓ testes passaram\"}' || echo '{\"systemMessage\":\"✗ testes falharam\"}'",
+            "async": true,
+            "timeout": 120
+          }
+        ]
+      }
+    ]
+  }
+}

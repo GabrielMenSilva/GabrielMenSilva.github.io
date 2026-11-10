@@ -1,0 +1,19 @@
+.env
+.env.local
+.env.*.local
+.claude/settings.local.json
+CLAUDE.local.md
+.next/
+node_modules/
+!.env.example
+
+# padrão pessoal (fica fora do repositório)
+claude-base/
+
+# next.js / build
+/out/
+/coverage
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+npm-debug.log*

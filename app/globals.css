@@ -1,0 +1,216 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* Tema escuro controlado pela classe .dark no <html> (script anti-flash em components/theme-script.tsx). */
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * ─── Tokens de design ───────────────────────────────────────────────
+ * Paleta herdada do portfólio v1 (roxo/violeta + nebulosa), validada para WCAG AA:
+ *   #8400FF  destaque (preenchimento). Texto branco sobre ele = 6.1:1
+ *   #D96FFA  glow / destaque como texto no escuro (6.8:1 sobre #121212)
+ *   #5F009E  destaque como texto no claro (10.6:1 sobre branco)
+ *   #42016D  rodapé
+ *   #3A393A  superfície elevada no escuro
+ *   #121212  fundo escuro
+ * #8400FF como TEXTO sobre o fundo escuro dá só 3.0:1, então ele só aparece como preenchimento.
+ */
+:root {
+  --background: #fafafb;
+  --foreground: #17151a;
+  --card: #ffffff;
+  --card-foreground: #17151a;
+  --popover: #ffffff;
+  --popover-foreground: #17151a;
+  --primary: #8400ff;
+  --primary-hover: #6f00d6;
+  --primary-foreground: #ffffff;
+  --secondary: #efecf3;
+  --secondary-foreground: #17151a;
+  --muted: #f1eff4;
+  --muted-foreground: #57535d;
+  --accent: #f1e6fd;
+  --accent-foreground: #42016d;
+  --brand: #5f009e;
+  --glow: #d96ffa;
+  --destructive: #b42318;
+  --border: #e2dfe7;
+  --input: #d6d2dc;
+  --ring: #8400ff;
+  --footer: #42016d;
+  --footer-foreground: #ffffff;
+  --footer-muted: #e3cdf5;
+  --nebula-core: rgb(132 0 255 / 0.16);
+  --nebula-halo: rgb(217 111 250 / 0.22);
+  --nebula-deep: rgb(95 0 158 / 0.1);
+}
+
+.dark {
+  --background: #121212;
+  --foreground: #fafafa;
+  --card: #1d1c1e;
+  --card-foreground: #fafafa;
+  --popover: #1d1c1e;
+  --popover-foreground: #fafafa;
+  --primary: #8400ff;
+  --primary-hover: #9426ff;
+  --primary-foreground: #ffffff;
+  --secondary: #3a393a;
+  --secondary-foreground: #fafafa;
+  --muted: #252426;
+  --muted-foreground: #b8b4bd;
+  --accent: #2b1a3d;
+  --accent-foreground: #f3dcfd;
+  --brand: #d96ffa;
+  --glow: #d96ffa;
+  --destructive: #ff8a80;
+  --border: #3a393a;
+  --input: #4a484b;
+  --ring: #d96ffa;
+  --footer: #42016d;
+  --footer-foreground: #ffffff;
+  --footer-muted: #e3cdf5;
+  --nebula-core: rgb(132 0 255 / 0.38);
+  --nebula-halo: rgb(217 111 250 / 0.2);
+  --nebula-deep: rgb(66 1 109 / 0.55);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-brand: var(--brand);
+  --color-glow: var(--glow);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-footer: var(--footer);
+  --color-footer-foreground: var(--footer-foreground);
+  --color-footer-muted: var(--footer-muted);
+
+  /* Tipografia: uma família (Inter, eixo óptico). Escala ~1.25 */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --text-display: clamp(2.75rem, 1.6rem + 5.6vw, 5.75rem);
+  --text-display--line-height: 0.98;
+  --text-display--letter-spacing: -0.035em;
+  --text-title: clamp(1.875rem, 1.45rem + 1.9vw, 2.75rem);
+  --text-title--line-height: 1.08;
+  --text-title--letter-spacing: -0.025em;
+
+  /* Raios com hierarquia (5 / 10 / 20 px, do portfólio v1) */
+  --radius-sm: 5px;
+  --radius-md: 10px;
+  --radius-lg: 20px;
+
+  /* Sombras difusas com tom violeta */
+  --shadow-soft: 0 18px 50px -24px rgb(66 1 109 / 0.35);
+  --shadow-glow: 0 0 0 1px rgb(217 111 250 / 0.25), 0 24px 80px -20px rgb(132 0 255 / 0.55);
+
+  /* Layout */
+  --container-page: 72rem;
+  --container-copy: 42rem;
+
+  /* Movimento: um único momento orquestrado (nebulosa do hero) */
+  --animate-nebula-in: nebula-in 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-rise-in: rise-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @keyframes nebula-in {
+    from {
+      opacity: 0;
+      transform: scale(0.85) rotate(-8deg);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
+    }
+  }
+
+  @keyframes rise-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* Nebulosa em CSS puro: substitui o vídeo de 3.7 MB do v1 sem custo de LCP. */
+@utility bg-nebula {
+  background:
+    radial-gradient(40% 45% at 30% 35%, var(--nebula-core), transparent 70%),
+    radial-gradient(35% 40% at 70% 60%, var(--nebula-halo), transparent 70%),
+    radial-gradient(60% 60% at 50% 50%, var(--nebula-deep), transparent 75%);
+}
+
+/* Campo de estrelas discreto (só no tema escuro) */
+@utility bg-starfield {
+  background-image:
+    radial-gradient(1px 1px at 12% 22%, rgb(255 255 255 / 0.55), transparent 60%),
+    radial-gradient(1px 1px at 78% 14%, rgb(255 255 255 / 0.4), transparent 60%),
+    radial-gradient(1.5px 1.5px at 64% 72%, rgb(217 111 250 / 0.6), transparent 60%),
+    radial-gradient(1px 1px at 32% 84%, rgb(255 255 255 / 0.35), transparent 60%),
+    radial-gradient(1px 1px at 90% 48%, rgb(255 255 255 / 0.45), transparent 60%),
+    radial-gradient(1px 1px at 46% 8%, rgb(255 255 255 / 0.3), transparent 60%);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    font-optical-sizing: auto;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    @apply bg-primary text-primary-foreground;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

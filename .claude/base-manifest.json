@@ -1,0 +1,37 @@
+{
+  "baseVersion": "2026-11-06",
+  "installedAt": "2026-11-10T13:53:55.955Z",
+  "modules": [
+    "base",
+    "nextjs",
+    "ui",
+    "landing",
+    "browser-qa"
+  ],
+  "skills": [
+    "grill-me",
+    "brainstorming",
+    "vercel-react-best-practices",
+    "frontend-design",
+    "web-design-guidelines",
+    "ui-ux-pro-max",
+    "copywriting",
+    "agent-browser"
+  ],
+  "mcps": [
+    "context7",
+    "next-devtools",
+    "playwright"
+  ],
+  "plugins": [
+    "typescript-lsp@claude-plugins-official"
+  ],
+  "rules": [
+    "nextjs-architecture.md",
+    "components.md",
+    "server-actions.md",
+    "data-access.md",
+    "forms.md",
+    "ui-styling.md"
+  ]
+}

@@ -1,0 +1,8 @@
+.next/
+out/
+node_modules/
+claude-base/
+.claude/
+package-lock.json
+public/
+AGENTS.md
