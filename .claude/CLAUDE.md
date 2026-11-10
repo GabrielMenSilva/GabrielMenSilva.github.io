@@ -21,6 +21,8 @@ Portfólio profissional de Gabriel Men Silva (estudante de SI na PUC-PR) para re
 - `npm run preview` — serve `out/` localmente
 - `npm run type-check` — `next typegen && tsc --noEmit`
 - `npm run lint` · `npm run format`
+- `npm run test -- NomeDoArquivo` — Jest + RTL, um arquivo por vez durante o desenvolvimento
+- `npm run generate:land-mask` — regera `lib/globe/land-mask-data.ts` (Natural Earth via world-atlas)
 
 ## Architecture
 - `app/[lang]/` (root layout por idioma, `generateStaticParams` → `/pt/`, `/en/`); `app/(root)/` redireciona `/` → `/pt/`; `app/global-not-found.tsx` = 404
