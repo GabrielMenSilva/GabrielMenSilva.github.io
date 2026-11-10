@@ -16,12 +16,10 @@ export const imageSchema = z.object({
   height: z.number().int().positive(),
 });
 
+/** Itens do menu principal (Habilidades leva à seção Tecnologias, início do bloco de habilidades). */
 const navSchema = z.object({
   about: nonEmpty,
-  technologies: nonEmpty,
-  knowledge: nonEmpty,
   skills: nonEmpty,
-  softSkills: nonEmpty,
   projects: nonEmpty,
   contact: nonEmpty,
 });
@@ -50,14 +48,20 @@ const metaSchema = z.object({
 });
 
 const heroSchema = z.object({
-  greeting: nonEmpty,
+  /** Cargo usado nos dados estruturados (schema.org jobTitle). */
   role: nonEmpty,
-  valueProposition: nonEmpty,
-  location: nonEmpty,
-  availability: nonEmpty,
+  /** Linha acima da frase: "Nome · Cargo". */
+  eyebrow: nonEmpty,
+  /** Frase de efeito sobre o planeta (texto principal do h1). */
+  headline: nonEmpty,
+  subtitle: nonEmpty,
   primaryCta: nonEmpty,
   secondaryCta: nonEmpty,
-  socialLabel: nonEmpty,
+  scrollCue: nonEmpty,
+  /** Descrição da animação para leitores de tela. */
+  sceneDescription: nonEmpty,
+  pauseAnimation: nonEmpty,
+  playAnimation: nonEmpty,
 });
 
 const experienceSchema = z.object({

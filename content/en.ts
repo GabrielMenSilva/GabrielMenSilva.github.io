@@ -27,25 +27,24 @@ export const en: Dictionary = {
     opensInNewTab: "(opens in a new tab)",
     nav: {
       about: "About",
-      technologies: "Technologies",
-      knowledge: "Knowledge",
       skills: "Skills",
-      softSkills: "Soft skills",
       projects: "Projects",
       contact: "Contact",
     },
   },
 
   hero: {
-    greeting: "Hi, I'm",
     role: "Full-Stack Developer in training",
-    valueProposition:
-      "I study Information Systems at PUC-PR and build web applications with JavaScript and React, plus projects in Python and Java. My university food delivery prototype, Puc Eats, won Best Presentation of Stage 1 in the Creative Experience course.",
-    location: "Curitiba, Brazil",
-    availability: "Looking for a tech internship",
+    eyebrow: "Gabriel Men Silva · Full-Stack Developer",
+    headline: "Code that connects people and turns ideas into solutions.",
+    subtitle: "Information Systems student at PUC-PR, building full-stack web applications.",
     primaryCta: "See projects",
-    secondaryCta: "Download résumé (PDF, Portuguese)",
-    socialLabel: "Social links",
+    secondaryCta: "Get in touch",
+    scrollCue: "Scroll to explore",
+    sceneDescription:
+      "Decorative animation: a purple planet Earth made of zeros and ones spins in space, with stars rushing toward the screen and lines of light linking Curitiba to cities on other continents.",
+    pauseAnimation: "Pause planet animation",
+    playAnimation: "Play planet animation",
   },
 
   about: {

@@ -28,25 +28,25 @@ export const pt: Dictionary = {
     opensInNewTab: "(abre em nova aba)",
     nav: {
       about: "Sobre",
-      technologies: "Tecnologias",
-      knowledge: "Conhecimentos",
-      skills: "Skills",
-      softSkills: "Soft skills",
+      skills: "Habilidades",
       projects: "Projetos",
-      contact: "Contato",
+      contact: "Contatos",
     },
   },
 
   hero: {
-    greeting: "Olá, eu sou",
     role: "Desenvolvedor Full-Stack em formação",
-    valueProposition:
-      "Estudo Sistemas de Informação na PUC-PR e construo aplicações web com JavaScript e React, além de projetos em Python e Java. Meu protótipo de delivery universitário, o Puc Eats, ganhou o prêmio de Melhor Apresentação da Etapa 1 na disciplina Experiência Criativa.",
-    location: "Curitiba, PR",
-    availability: "Em busca de estágio em tecnologia",
+    eyebrow: "Gabriel Men Silva · Desenvolvedor Full-Stack",
+    headline: "Código que conecta pessoas e transforma ideias em soluções.",
+    subtitle:
+      "Estudante de Sistemas de Informação na PUC-PR, desenvolvo aplicações web full stack.",
     primaryCta: "Ver projetos",
-    secondaryCta: "Baixar currículo (PDF)",
-    socialLabel: "Redes",
+    secondaryCta: "Falar comigo",
+    scrollCue: "Role para conhecer",
+    sceneDescription:
+      "Animação decorativa: um planeta Terra roxo formado por zeros e uns gira no espaço, com estrelas vindo em direção à tela e linhas de luz ligando Curitiba a cidades de outros continentes.",
+    pauseAnimation: "Pausar animação do planeta",
+    playAnimation: "Retomar animação do planeta",
   },
 
   about: {

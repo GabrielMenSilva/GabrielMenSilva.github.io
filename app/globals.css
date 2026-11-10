@@ -44,6 +44,17 @@
   --nebula-core: rgb(132 0 255 / 0.16);
   --nebula-halo: rgb(217 111 250 / 0.22);
   --nebula-deep: rgb(95 0 158 / 0.1);
+
+  /* Cena do hero (sempre escura: é "espaço" nos dois temas). Lidos pelo canvas via getComputedStyle. */
+  --scene-land: #f3cdfd;
+  --scene-land-glow: #d96ffa;
+  --scene-ocean: #8400ff;
+  --scene-arc: #d96ffa;
+  --scene-hub: #ffffff;
+  --scene-star: #f5ecff;
+  --scene-planet: #160326;
+  --scene-planet-rim: #42016d;
+  --scene-atmosphere: #8400ff;
 }
 
 .dark {
@@ -101,6 +112,12 @@
   --color-footer: var(--footer);
   --color-footer-foreground: var(--footer-foreground);
   --color-footer-muted: var(--footer-muted);
+  --color-scene-land: var(--scene-land);
+  --color-scene-land-glow: var(--scene-land-glow);
+  --color-scene-ocean: var(--scene-ocean);
+  --color-scene-planet: var(--scene-planet);
+  --color-scene-planet-rim: var(--scene-planet-rim);
+  --color-scene-atmosphere: var(--scene-atmosphere);
 
   /* Tipografia: uma família (Inter, eixo óptico). Escala ~1.25 */
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
@@ -110,6 +127,11 @@
   --text-title: clamp(1.875rem, 1.45rem + 1.9vw, 2.75rem);
   --text-title--line-height: 1.08;
   --text-title--letter-spacing: -0.025em;
+  --text-hero: clamp(2.25rem, 1.3rem + 4.4vw, 5rem);
+  --text-hero--line-height: 1.04;
+  --text-hero--letter-spacing: -0.03em;
+  --text-micro: 0.625rem;
+  --text-micro--line-height: 1.15;
 
   /* Raios com hierarquia (5 / 10 / 20 px, do portfólio v1) */
   --radius-sm: 5px;
@@ -123,10 +145,32 @@
   /* Layout */
   --container-page: 72rem;
   --container-copy: 42rem;
+  --container-headline: 17ch;
+  --spacing-header: 4rem;
 
   /* Movimento: um único momento orquestrado (nebulosa do hero) */
   --animate-nebula-in: nebula-in 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-rise-in: rise-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-bit-stream: bit-stream 2.4s linear infinite;
+  --animate-fade-in: fade-in 1.2s ease-out both;
+
+  @keyframes bit-stream {
+    from {
+      transform: translateY(-50%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
 
   @keyframes nebula-in {
     from {
@@ -157,6 +201,33 @@
     radial-gradient(40% 45% at 30% 35%, var(--nebula-core), transparent 70%),
     radial-gradient(35% 40% at 70% 60%, var(--nebula-halo), transparent 70%),
     radial-gradient(60% 60% at 50% 50%, var(--nebula-deep), transparent 75%);
+}
+
+/* Véu atrás do texto do hero: garante contraste sobre o planeta em qualquer tamanho. */
+@utility bg-hero-scrim {
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--background) 88%, transparent),
+    color-mix(in srgb, var(--background) 66%, transparent) 60%,
+    transparent
+  );
+}
+
+/* Halo difuso na cor do fundo atrás de letras sobre a cena (contraste sem contorno duro). */
+@utility text-halo {
+  text-shadow:
+    0 0 18px var(--background),
+    0 0 42px var(--background);
+}
+
+/* Distância da base que respeita a barra de gestos/notch (iOS). */
+@utility bottom-safe {
+  bottom: max(1.5rem, calc(env(safe-area-inset-bottom) + 0.75rem));
+}
+
+/* Esmaece topo e base (cápsula da chamada para rolar). */
+@utility mask-fade-y {
+  mask-image: linear-gradient(to bottom, transparent, #000 30%, #000 70%, transparent);
 }
 
 /* Campo de estrelas discreto (só no tema escuro) */
@@ -190,6 +261,11 @@
     @apply bg-background font-sans text-foreground antialiased;
     font-optical-sizing: auto;
     text-rendering: optimizeLegibility;
+  }
+
+  a,
+  button {
+    touch-action: manipulation;
   }
 
   ::selection {

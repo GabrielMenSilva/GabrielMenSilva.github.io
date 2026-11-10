@@ -18,6 +18,8 @@ export function generateStaticParams() {
 }
 
 export const viewport: Viewport = {
+  /** Permite usar env(safe-area-inset-*) em aparelhos com notch/barra de gestos. */
+  viewportFit: "cover",
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#fafafb" },
     { media: "(prefers-color-scheme: dark)", color: "#121212" },

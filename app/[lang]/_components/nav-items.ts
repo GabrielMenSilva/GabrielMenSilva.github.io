@@ -14,12 +14,11 @@ export const SECTION_IDS = {
 
 export type NavItem = { href: `#${string}`; label: string };
 
-/** Itens do menu principal, na ordem das seções. */
+/** Itens do menu principal, na ordem das seções. "Habilidades" abre o bloco em Tecnologias. */
 export function getNavItems(nav: Dictionary["ui"]["nav"]): NavItem[] {
   return [
     { href: `#${SECTION_IDS.about}`, label: nav.about },
-    { href: `#${SECTION_IDS.technologies}`, label: nav.technologies },
-    { href: `#${SECTION_IDS.skills}`, label: nav.skills },
+    { href: `#${SECTION_IDS.technologies}`, label: nav.skills },
     { href: `#${SECTION_IDS.projects}`, label: nav.projects },
     { href: `#${SECTION_IDS.contact}`, label: nav.contact },
   ];

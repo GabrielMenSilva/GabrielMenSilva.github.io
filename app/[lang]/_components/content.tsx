@@ -1,7 +1,7 @@
 import type { Dictionary } from "@/content/schema";
-import { PROFILE } from "@/content/profile";
 import type { Locale } from "@/lib/i18n";
 
+import { Hero } from "./hero/hero";
 import { SECTION_IDS } from "./nav-items";
 import { Section } from "./section";
 import { SiteFooter } from "./site-footer";
@@ -30,17 +30,7 @@ export function Content({ locale, dictionary }: ContentProps) {
       <SiteHeader locale={locale} ui={ui} />
 
       <main id={MAIN_ID} tabIndex={-1} className="outline-none">
-        <section
-          id={SECTION_IDS.hero}
-          aria-labelledby="inicio-titulo"
-          className="mx-auto max-w-page px-4 py-24 sm:px-6 lg:px-8"
-        >
-          <p className="text-lg text-muted-foreground">{dictionary.hero.greeting}</p>
-          <h1 id="inicio-titulo" className="text-display font-extrabold">
-            {PROFILE.name}
-          </h1>
-          <p className="mt-4 text-xl font-semibold text-brand">{dictionary.hero.role}</p>
-        </section>
+        <Hero hero={dictionary.hero} />
 
         <Section id={SECTION_IDS.about} title={dictionary.about.title}>
           {null}

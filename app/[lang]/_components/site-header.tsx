@@ -21,6 +21,7 @@ export function SiteHeader({ locale, ui }: SiteHeaderProps) {
       <div className="relative mx-auto flex h-16 max-w-page items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <a
           href={`#${SECTION_IDS.hero}`}
+          translate="no"
           className="rounded-sm text-base font-bold tracking-tight text-foreground"
         >
           {PROFILE.shortName}
