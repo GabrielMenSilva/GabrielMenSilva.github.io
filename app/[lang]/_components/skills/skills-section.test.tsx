@@ -46,6 +46,6 @@ describe("SkillsSection", () => {
     renderSkills();
     expect(screen.getByRole("heading", { level: 3, name: "Conhecimentos" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 3, name: "Soft skills" })).toBeInTheDocument();
-    expect(screen.getByText("Comunicação e apresentação")).toBeInTheDocument();
+    expect(screen.getByText("Comunicação")).toBeInTheDocument();
   });
 });

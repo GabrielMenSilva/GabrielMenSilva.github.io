@@ -66,13 +66,6 @@ const heroSchema = z.object({
   playAnimation: nonEmpty,
 });
 
-const experienceSchema = z.object({
-  role: nonEmpty,
-  organization: nonEmpty,
-  period: nonEmpty,
-  highlights: z.array(nonEmpty).min(1),
-});
-
 const aboutSchema = z.object({
   title: nonEmpty,
   paragraphs: z.array(nonEmpty).min(1),
@@ -80,8 +73,29 @@ const aboutSchema = z.object({
   facts: z.array(z.object({ label: nonEmpty, value: nonEmpty })),
   resumeCta: nonEmpty,
   linkedinCta: nonEmpty,
-  experienceTitle: nonEmpty,
-  experience: z.array(experienceSchema),
+});
+
+/**
+ * Trajetória: fatos reais em ordem cronológica (currículo e certificado).
+ * `kind` diz o que o item é (trabalho, formação ou reconhecimento) e vira o ícone/rótulo na UI.
+ */
+const journeyItemSchema = z.object({
+  id: nonEmpty,
+  kind: z.enum(["work", "education", "award"]),
+  /** Período legível ("2022 a 2023", "Desde março de 2026") ou [PREENCHER]. */
+  period: nonEmpty,
+  title: nonEmpty,
+  organization: nonEmpty,
+  highlights: z.array(nonEmpty),
+  image: imageSchema.optional(),
+  link: z.object({ href: z.url(), label: nonEmpty }).optional(),
+});
+
+const journeySchema = z.object({
+  title: nonEmpty,
+  intro: nonEmpty,
+  kindLabels: z.object({ work: nonEmpty, education: nonEmpty, award: nonEmpty }),
+  items: z.array(journeyItemSchema).min(1),
 });
 
 /** Tecnologia exibida: id do catálogo (content/technologies.ts) + onde foi usada (hard skill com contexto). */
@@ -149,7 +163,8 @@ const projectsSchema = z.object({
     award: nonEmpty,
     viewCertificate: nonEmpty,
   }),
-  items: z.array(projectSchema).min(3).max(6),
+  /** 3 a 10: os projetos pessoais (Node.js, NestJS, Next.js, React Native) ainda vão entrar. */
+  items: z.array(projectSchema).min(3).max(10),
 });
 
 const contactSchema = z.object({
@@ -177,6 +192,7 @@ export const dictionarySchema = z.object({
   technologies: technologiesSchema,
   knowledge: knowledgeSchema,
   softSkills: softSkillsSchema,
+  journey: journeySchema,
   projects: projectsSchema,
   contact: contactSchema,
   footer: footerSchema,

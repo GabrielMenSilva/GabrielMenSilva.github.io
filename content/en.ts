@@ -53,6 +53,7 @@ export const en: Dictionary = {
     paragraphs: [
       "I'm an Information Systems student at PUC-PR and a developer in training, focused on web and full-stack development.",
       "I'm curious and dedicated. I like solving problems and turning ideas into solutions that work.",
+      "[PREENCHER: o que te move e te diferencia, em 1 ou 2 frases (EN)]",
     ],
     photoAlt: "Gabriel Men Silva sitting at a table, wearing a black T-shirt, surrounded by plants",
     facts: [
@@ -63,39 +64,6 @@ export const en: Dictionary = {
     ],
     resumeCta: "Download résumé (PDF, in Portuguese)",
     linkedinCta: "View LinkedIn profile",
-    experienceTitle: "Experience",
-    experience: [
-      {
-        role: "IT Intern",
-        organization: "Cohapar",
-        period: "2026",
-        highlights: [
-          "On-site and remote technical support for staff",
-          "Installing, configuring and maintaining computers, printers and peripherals",
-          "Handling and following up on level 1 support tickets",
-          "Configuring software, operating systems and user accounts",
-        ],
-      },
-      {
-        role: "Military Service",
-        organization: "Brazilian Army (20th Infantry Battalion)",
-        period: "2024 to 2025",
-        highlights: [
-          "Administrative and operational activities",
-          "Discipline, punctuality and compliance with rules",
-          "Teamwork under pressure and deadlines",
-        ],
-      },
-      {
-        role: "Young Apprentice",
-        organization: "Bavaresco Supermercados",
-        period: "2022 to 2023",
-        highlights: [
-          "Support with administrative and operational tasks",
-          "Customer service and team support",
-        ],
-      },
-    ],
   },
 
   technologies: {
@@ -133,25 +101,45 @@ export const en: Dictionary = {
               "Responsive layout in Portfolio v1 and the look of Puc Eats and Minhas Coleções.",
           },
           { id: "react", usage: "[PREENCHER: onde você usou React (EN)]" },
-          { id: "react-router", usage: "[PREENCHER: onde você usou React Router (EN)]" },
-          { id: "nextjs", usage: "[PREENCHER: onde você usou Next.js (EN)]" },
+          {
+            id: "react-router",
+            usage: "In personal projects. [PREENCHER: nome e link do projeto (EN)]",
+          },
+          {
+            id: "nextjs",
+            usage: "In personal projects. [PREENCHER: nome e link do projeto (EN)]",
+          },
         ],
       },
       {
         name: "Back end",
         items: [
-          { id: "nodejs", usage: "[PREENCHER: onde você usou Node.js (EN)]" },
-          { id: "nestjs", usage: "[PREENCHER: onde você usou NestJS (EN)]" },
+          {
+            id: "nodejs",
+            usage: "In personal projects. [PREENCHER: nome e link do projeto (EN)]",
+          },
+          {
+            id: "nestjs",
+            usage: "In personal projects. [PREENCHER: nome e link do projeto (EN)]",
+          },
         ],
       },
       {
         name: "Mobile",
-        items: [{ id: "react-native", usage: "[PREENCHER: onde você usou React Native (EN)]" }],
+        items: [
+          {
+            id: "react-native",
+            usage: "In personal projects. [PREENCHER: nome e link do projeto (EN)]",
+          },
+        ],
       },
       {
         name: "Tools",
         items: [
-          { id: "git", usage: "[PREENCHER: onde você usou Git (EN)]" },
+          {
+            id: "git",
+            usage: "In personal projects. [PREENCHER: nome e link do projeto (EN)]",
+          },
           {
             id: "github",
             usage: "Every project here lives on GitHub, and the websites run on GitHub Pages.",
@@ -171,27 +159,29 @@ export const en: Dictionary = {
           "Classes, encapsulation with getters and setters, and terminal input in the Java RPG.",
       },
       {
-        name: "Responsive web development",
-        description:
-          "Flexbox layouts, transitions and adaptation to desktop, tablet and mobile in version 1 of my portfolio.",
-      },
-      {
-        name: "User experience",
-        description:
-          "Login, sign-up, search, filter and notification flows designed for students in Puc Eats.",
-      },
-      {
-        name: "Relational databases",
+        name: "Databases and SQL",
         description: "Fundamentals of MySQL and relational databases.",
       },
       {
-        name: "IT support",
-        description:
-          "Level 1 tickets and setup of computers, peripherals, software and user accounts.",
+        name: "REST APIs",
+        description: "[PREENCHER: onde você criou ou consumiu APIs REST (EN)]",
       },
       {
-        name: "Version control and publishing",
-        description: "Projects versioned on GitHub and published on GitHub Pages.",
+        name: "Algorithms and data structures",
+        description: "[PREENCHER: em que disciplina ou projeto (EN)]",
+      },
+      {
+        name: "Agile methods",
+        description: "[PREENCHER: onde você trabalhou com metodologias ágeis (EN)]",
+      },
+      {
+        name: "Automated testing",
+        description: "[PREENCHER: onde você escreveu testes automatizados (EN)]",
+      },
+      {
+        name: "Git workflow",
+        description:
+          "Projects versioned on GitHub and published on GitHub Pages. [PREENCHER: como você usa Git no dia a dia (EN)]",
       },
     ],
   },
@@ -201,23 +191,91 @@ export const en: Dictionary = {
     intro: "Behaviours that have already been put to the test, each with its evidence.",
     items: [
       {
-        name: "Communication and presenting",
+        name: "Discipline and responsibility",
+        evidence:
+          "Military service in the Brazilian Army's 20th Infantry Battalion, 2024 to 2025. [PREENCHER: uma situação real (EN)]",
+      },
+      {
+        name: "Teamwork",
+        evidence:
+          "Administrative and operational work as part of a team in the Army. [PREENCHER: uma situação real (EN)]",
+      },
+      {
+        name: "Communication",
         evidence:
           "Puc Eats won Best Presentation of Stage 1 in PUCPR's Creative Experience course.",
       },
       {
-        name: "Discipline and punctuality",
-        evidence: "Military service in the Brazilian Army's 20th Infantry Battalion, 2024 to 2025.",
+        name: "Dedicated and curious",
+        evidence: "[PREENCHER: uma situação real (EN)]",
+      },
+    ],
+  },
+
+  journey: {
+    title: "Journey",
+    intro: "From my first job to university, in chronological order.",
+    kindLabels: { work: "Work", education: "Education", award: "Recognition" },
+    items: [
+      {
+        id: "jovem-aprendiz",
+        kind: "work",
+        period: "2022 to 2023",
+        title: "Young Apprentice",
+        organization: "Bavaresco Supermercados",
+        highlights: [
+          "Support with administrative and operational tasks",
+          "Customer service and team support",
+          "Organising tasks and keeping to routines",
+        ],
       },
       {
-        name: "Working under pressure",
-        evidence:
-          "Operational activities with deadlines in the Army and level 1 support at Cohapar.",
+        id: "servico-militar",
+        kind: "work",
+        period: "2024 to 2025",
+        title: "Military Service",
+        organization: "Brazilian Army, 20th Infantry Battalion",
+        highlights: [
+          "Administrative and operational activities",
+          "Discipline, punctuality and compliance with rules",
+          "Teamwork and organisation",
+        ],
       },
       {
-        name: "Customer care and empathy",
-        evidence:
-          "Customer service as a Young Apprentice and on-site and remote support for Cohapar staff.",
+        id: "puc-pr",
+        kind: "education",
+        period: "Since March 2026, expected to finish in November 2029",
+        title: "Bachelor's in Information Systems",
+        organization: "Pontifical Catholic University of Paraná (PUC-PR)",
+        highlights: [],
+      },
+      {
+        id: "cohapar",
+        kind: "work",
+        period: "2026 ([PREENCHER: meses de início e fim (EN)])",
+        title: "IT Internship",
+        organization: "Cohapar",
+        highlights: [
+          "On-site and remote technical support for staff",
+          "Installing, configuring and maintaining computers, printers and peripherals",
+          "Handling and following up on level 1 support tickets",
+          "Configuring software, operating systems and user accounts",
+        ],
+      },
+      {
+        id: "certificado-puc-eats",
+        kind: "award",
+        period: "[PREENCHER: data do certificado (EN)]",
+        title: "Best Presentation of Stage 1",
+        organization: "PUCPR, Creative Experience: Navigating Information Systems course",
+        highlights: ["With Puc Eats, a university food delivery prototype."],
+        image: {
+          src: "/images/projects/puc-eats-certificado.webp",
+          alt: "PUCPR Certificate of Recognition for Best Presentation of Stage 1 with the Puc Eats project",
+          width: 1200,
+          height: 675,
+        },
+        link: { href: "https://lnkd.in/p/dAYDXcTc", label: "View certificate" },
       },
     ],
   },

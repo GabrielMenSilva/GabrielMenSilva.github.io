@@ -55,6 +55,7 @@ export const pt: Dictionary = {
     paragraphs: [
       "Sou estudante de Sistemas de Informação na PUC-PR e desenvolvedor em formação, com foco em desenvolvimento web e Full Stack.",
       "Sou curioso e dedicado. Gosto de resolver problemas e de transformar ideias em soluções que funcionam.",
+      "[PREENCHER: o que te move e te diferencia, em 1 ou 2 frases]",
     ],
     photoAlt: "Gabriel Men Silva sentado à mesa, de camiseta preta, em um ambiente com plantas",
     facts: [
@@ -65,39 +66,6 @@ export const pt: Dictionary = {
     ],
     resumeCta: "Baixar currículo (PDF)",
     linkedinCta: "Ver perfil no LinkedIn",
-    experienceTitle: "Experiência",
-    experience: [
-      {
-        role: "Estagiário de TI",
-        organization: "Cohapar",
-        period: "2026",
-        highlights: [
-          "Suporte técnico presencial e remoto aos colaboradores",
-          "Instalação, configuração e manutenção de computadores, impressoras e periféricos",
-          "Atendimento e acompanhamento de chamados de suporte (N1)",
-          "Configuração de softwares, sistemas operacionais e contas de usuários",
-        ],
-      },
-      {
-        role: "Serviço Militar",
-        organization: "Exército Brasileiro (20º BIB)",
-        period: "2024 a 2025",
-        highlights: [
-          "Atividades administrativas e operacionais",
-          "Disciplina, pontualidade e cumprimento de normas",
-          "Trabalho em equipe sob pressão e com prazos",
-        ],
-      },
-      {
-        role: "Jovem Aprendiz",
-        organization: "Bavaresco Supermercados",
-        period: "2022 a 2023",
-        highlights: [
-          "Apoio em atividades administrativas e operacionais",
-          "Atendimento ao público e suporte à equipe",
-        ],
-      },
-    ],
   },
 
   technologies: {
@@ -134,25 +102,33 @@ export const pt: Dictionary = {
             usage: "Layout responsivo do Portfólio v1 e o visual do Puc Eats e do Minhas Coleções.",
           },
           { id: "react", usage: "[PREENCHER: onde você usou React]" },
-          { id: "react-router", usage: "[PREENCHER: onde você usou React Router]" },
-          { id: "nextjs", usage: "[PREENCHER: onde você usou Next.js]" },
+          {
+            id: "react-router",
+            usage: "Em projetos pessoais. [PREENCHER: nome e link do projeto]",
+          },
+          { id: "nextjs", usage: "Em projetos pessoais. [PREENCHER: nome e link do projeto]" },
         ],
       },
       {
         name: "Back-end",
         items: [
-          { id: "nodejs", usage: "[PREENCHER: onde você usou Node.js]" },
-          { id: "nestjs", usage: "[PREENCHER: onde você usou NestJS]" },
+          { id: "nodejs", usage: "Em projetos pessoais. [PREENCHER: nome e link do projeto]" },
+          { id: "nestjs", usage: "Em projetos pessoais. [PREENCHER: nome e link do projeto]" },
         ],
       },
       {
         name: "Mobile",
-        items: [{ id: "react-native", usage: "[PREENCHER: onde você usou React Native]" }],
+        items: [
+          {
+            id: "react-native",
+            usage: "Em projetos pessoais. [PREENCHER: nome e link do projeto]",
+          },
+        ],
       },
       {
         name: "Ferramentas",
         items: [
-          { id: "git", usage: "[PREENCHER: onde você usou Git]" },
+          { id: "git", usage: "Em projetos pessoais. [PREENCHER: nome e link do projeto]" },
           {
             id: "github",
             usage:
@@ -173,27 +149,29 @@ export const pt: Dictionary = {
           "Classes, encapsulamento com getters e setters e entrada de dados pelo terminal, no RPG em Java.",
       },
       {
-        name: "Desenvolvimento web responsivo",
-        description:
-          "Layouts com flexbox, transições e adaptação para desktop, tablet e celular na versão 1 do portfólio.",
-      },
-      {
-        name: "Experiência do usuário",
-        description:
-          "Fluxos de login, cadastro, busca, filtros e notificações pensados para estudantes no Puc Eats.",
-      },
-      {
-        name: "Banco de dados relacional",
+        name: "Banco de dados e SQL",
         description: "Noções de MySQL e de bancos de dados relacionais.",
       },
       {
-        name: "Suporte de TI",
-        description:
-          "Atendimento de chamados N1 e configuração de computadores, periféricos, softwares e contas de usuário.",
+        name: "APIs REST",
+        description: "[PREENCHER: onde você criou ou consumiu APIs REST]",
       },
       {
-        name: "Versionamento e publicação",
-        description: "Projetos versionados no GitHub e publicados no GitHub Pages.",
+        name: "Algoritmos e estruturas de dados",
+        description: "[PREENCHER: em que disciplina ou projeto]",
+      },
+      {
+        name: "Metodologias ágeis",
+        description: "[PREENCHER: onde você trabalhou com metodologias ágeis]",
+      },
+      {
+        name: "Testes automatizados",
+        description: "[PREENCHER: onde você escreveu testes automatizados]",
+      },
+      {
+        name: "Fluxo de trabalho com Git",
+        description:
+          "Projetos versionados no GitHub e publicados no GitHub Pages. [PREENCHER: como você usa Git no dia a dia]",
       },
     ],
   },
@@ -203,23 +181,92 @@ export const pt: Dictionary = {
     intro: "Comportamentos que já foram postos à prova, com a evidência de cada um.",
     items: [
       {
-        name: "Comunicação e apresentação",
+        name: "Disciplina e responsabilidade",
+        evidence:
+          "Serviço Militar no 20º BIB do Exército Brasileiro, de 2024 a 2025. [PREENCHER: uma situação real]",
+      },
+      {
+        name: "Trabalho em equipe",
+        evidence:
+          "Atividades administrativas e operacionais em equipe no Exército. [PREENCHER: uma situação real]",
+      },
+      {
+        name: "Comunicação",
         evidence:
           "O Puc Eats recebeu o prêmio de Melhor Apresentação da Etapa 1 na disciplina Experiência Criativa da PUCPR.",
       },
       {
-        name: "Disciplina e pontualidade",
-        evidence: "Serviço Militar no 20º BIB do Exército Brasileiro, de 2024 a 2025.",
+        name: "Dedicado e curioso",
+        evidence: "[PREENCHER: uma situação real]",
+      },
+    ],
+  },
+
+  journey: {
+    title: "Trajetória",
+    intro: "Do primeiro trabalho à faculdade, em ordem cronológica.",
+    kindLabels: { work: "Trabalho", education: "Formação", award: "Reconhecimento" },
+    items: [
+      {
+        id: "jovem-aprendiz",
+        kind: "work",
+        period: "2022 a 2023",
+        title: "Jovem Aprendiz",
+        organization: "Bavaresco Supermercados",
+        highlights: [
+          "Apoio em atividades administrativas e operacionais",
+          "Atendimento ao público e suporte à equipe",
+          "Organização de tarefas e cumprimento de rotinas",
+        ],
       },
       {
-        name: "Trabalho sob pressão",
-        evidence:
-          "Atividades operacionais com prazos no Exército e atendimento de chamados N1 na Cohapar.",
+        id: "servico-militar",
+        kind: "work",
+        period: "2024 a 2025",
+        title: "Serviço Militar",
+        organization: "Exército Brasileiro, 20º BIB",
+        highlights: [
+          "Atividades administrativas e operacionais",
+          "Disciplina, pontualidade e cumprimento de normas",
+          "Trabalho em equipe e organização",
+        ],
       },
       {
-        name: "Atendimento e empatia",
-        evidence:
-          "Atendimento ao público como Jovem Aprendiz e suporte presencial e remoto aos colaboradores da Cohapar.",
+        id: "puc-pr",
+        kind: "education",
+        period: "Desde março de 2026, com previsão de conclusão em novembro de 2029",
+        title: "Bacharelado em Sistemas de Informação",
+        organization: "Pontifícia Universidade Católica do Paraná (PUC-PR)",
+        highlights: [],
+      },
+      {
+        id: "cohapar",
+        kind: "work",
+        period: "2026 ([PREENCHER: meses de início e fim])",
+        title: "Estágio em TI",
+        organization: "Cohapar",
+        highlights: [
+          "Suporte técnico presencial e remoto aos colaboradores",
+          "Instalação, configuração e manutenção de computadores, impressoras e periféricos",
+          "Atendimento e acompanhamento de chamados de suporte (N1)",
+          "Configuração de softwares, sistemas operacionais e contas de usuários",
+        ],
+      },
+      {
+        id: "certificado-puc-eats",
+        kind: "award",
+        period: "[PREENCHER: data do certificado]",
+        title: "Melhor Apresentação da Etapa 1",
+        organization:
+          "PUCPR, disciplina Experiência Criativa: Navegando pelos Sistemas de Informação",
+        highlights: ["Com o projeto Puc Eats, protótipo de delivery universitário."],
+        image: {
+          src: "/images/projects/puc-eats-certificado.webp",
+          alt: "Certificado de Reconhecimento da PUCPR pela Melhor Apresentação da Etapa 1 com o projeto Puc Eats",
+          width: 1200,
+          height: 675,
+        },
+        link: { href: "https://lnkd.in/p/dAYDXcTc", label: "Ver certificado" },
       },
     ],
   },
