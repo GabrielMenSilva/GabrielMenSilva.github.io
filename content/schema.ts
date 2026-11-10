@@ -38,6 +38,8 @@ const uiSchema = z.object({
   }),
   backToTop: nonEmpty,
   opensInNewTab: nonEmpty,
+  /** Botão de currículo na navegação (diz o que acontece: baixar). */
+  downloadResume: nonEmpty,
   nav: navSchema,
 });
 
@@ -76,32 +78,32 @@ const aboutSchema = z.object({
   paragraphs: z.array(nonEmpty).min(1),
   photoAlt: nonEmpty,
   facts: z.array(z.object({ label: nonEmpty, value: nonEmpty })),
+  resumeCta: nonEmpty,
+  linkedinCta: nonEmpty,
   experienceTitle: nonEmpty,
   experience: z.array(experienceSchema),
 });
 
+/** Tecnologia exibida: id do catálogo (content/technologies.ts) + onde foi usada (hard skill com contexto). */
+const technologyUsageSchema = z.object({
+  id: nonEmpty,
+  usage: nonEmpty,
+});
+
 const technologiesSchema = z.object({
   title: nonEmpty,
-  intro: nonEmpty,
-  groups: z.array(
-    z.object({
-      name: nonEmpty,
-      /** Ids de content/technologies.ts */
-      items: z.array(nonEmpty).min(1),
-    }),
-  ),
+  /** Frase com a contagem calculada: "{count}" e "{groups}" são substituídos no render. */
+  countTemplate: nonEmpty.includes("{count}"),
+  usageLabel: nonEmpty,
+  groups: z
+    .array(z.object({ name: nonEmpty, items: z.array(technologyUsageSchema).min(1) }))
+    .min(1),
 });
 
 const knowledgeSchema = z.object({
   title: nonEmpty,
   intro: nonEmpty,
   items: z.array(z.object({ name: nonEmpty, description: nonEmpty })),
-});
-
-const hardSkillsSchema = z.object({
-  title: nonEmpty,
-  intro: nonEmpty,
-  items: z.array(z.object({ name: nonEmpty, context: nonEmpty })),
 });
 
 const softSkillsSchema = z.object({
@@ -152,6 +154,8 @@ const projectsSchema = z.object({
 
 const contactSchema = z.object({
   title: nonEmpty,
+  /** Frase do marquee gigante (só contato, sem status de disponibilidade). */
+  marquee: nonEmpty,
   text: nonEmpty,
   emailLabel: nonEmpty,
   linkedinLabel: nonEmpty,
@@ -172,7 +176,6 @@ export const dictionarySchema = z.object({
   about: aboutSchema,
   technologies: technologiesSchema,
   knowledge: knowledgeSchema,
-  hardSkills: hardSkillsSchema,
   softSkills: softSkillsSchema,
   projects: projectsSchema,
   contact: contactSchema,

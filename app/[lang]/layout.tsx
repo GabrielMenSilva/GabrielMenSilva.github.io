@@ -6,7 +6,7 @@ import { notFound } from "next/navigation";
 import { ThemeScript } from "@/components/theme-script";
 import { getDictionary } from "@/content";
 import { PROFILE } from "@/content/profile";
-import { inter } from "@/lib/fonts";
+import { monaSans } from "@/lib/fonts";
 import { HTML_LANG, isLocale, LOCALES, OG_LOCALE } from "@/lib/i18n";
 import { absoluteUrl, localePath, SITE_URL } from "@/lib/paths";
 
@@ -85,7 +85,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   if (!isLocale(lang)) notFound();
 
   return (
-    <html lang={HTML_LANG[lang]} className={inter.variable} suppressHydrationWarning>
+    <html lang={HTML_LANG[lang]} className={monaSans.variable} suppressHydrationWarning>
       <head>
         <ThemeScript />
       </head>

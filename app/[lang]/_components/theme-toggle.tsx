@@ -32,7 +32,7 @@ export function ThemeToggle({ label }: ThemeToggleProps) {
       onClick={handleToggle}
       aria-label={label}
       title={label}
-      className="size-11 rounded-md text-foreground hover:bg-accent hover:text-accent-foreground"
+      className="size-11 rounded-full text-foreground hover:bg-accent hover:text-accent-foreground"
     >
       <Sun className="hidden size-5 dark:block" aria-hidden="true" />
       <Moon className="size-5 dark:hidden" aria-hidden="true" />

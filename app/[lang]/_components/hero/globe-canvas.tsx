@@ -73,7 +73,14 @@ export default function GlobeCanvas({ prefersReducedMotion, isPaused }: GlobeCan
     observer.observe(canvas);
     canvas.dataset.ready = "";
 
+    // Os dígitos são pré-renderizados com a fonte do site: refaz quando a Mona Sans carregar.
+    let isMounted = true;
+    document.fonts?.ready.then(() => {
+      if (isMounted) handleResize();
+    });
+
     return () => {
+      isMounted = false;
       observer.disconnect();
       scene.destroy();
       sceneRef.current = null;

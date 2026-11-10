@@ -12,7 +12,7 @@ type PersonJsonLdProps = {
 /** Dados estruturados schema.org/Person para buscadores. */
 export function PersonJsonLd({ locale, dictionary }: PersonJsonLdProps) {
   const knowsAbout = dictionary.technologies.groups
-    .flatMap((group) => group.items)
+    .flatMap((group) => group.items.map((item) => item.id))
     .filter(isTechnologyId)
     .map((id) => TECHNOLOGIES[id].name);
 

@@ -8,6 +8,7 @@ const config = {
   testEnvironment: "jsdom",
   setupFilesAfterEnv: ["<rootDir>/jest.setup.ts"],
   moduleNameMapper: {
+    "^server-only$": "<rootDir>/test-utils/empty-module.ts",
     "^@/(.*)$": "<rootDir>/$1",
   },
   testPathIgnorePatterns: [

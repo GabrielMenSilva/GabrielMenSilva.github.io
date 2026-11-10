@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
 import { ThemeScript } from "@/components/theme-script";
-import { inter } from "@/lib/fonts";
+import { monaSans } from "@/lib/fonts";
 
 export const metadata: Metadata = {
   title: "Gabriel Men Silva",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 /** Root layout só da rota "/", que redireciona para o idioma padrão. */
 export default function RootRedirectLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="pt-BR" className={inter.variable} suppressHydrationWarning>
+    <html lang="pt-BR" className={monaSans.variable} suppressHydrationWarning>
       <head>
         <ThemeScript />
       </head>

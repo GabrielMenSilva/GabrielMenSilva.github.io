@@ -1,11 +1,13 @@
 import type { Dictionary } from "@/content/schema";
 import type { Locale } from "@/lib/i18n";
 
+import { AboutSection } from "./about-section";
 import { Hero } from "./hero/hero";
 import { SECTION_IDS } from "./nav-items";
 import { Section } from "./section";
 import { SiteFooter } from "./site-footer";
 import { SiteHeader } from "./site-header";
+import { SkillsSection } from "./skills/skills-section";
 
 const MAIN_ID = "conteudo";
 
@@ -14,7 +16,10 @@ type ContentProps = {
   dictionary: Dictionary;
 };
 
-/** Composição da página: cabeçalho, seções na ordem do briefing e rodapé. */
+/**
+ * Composição da página: navbar, seções na ordem do plano e rodapé.
+ * Etapa A pronta (Sobre e Habilidades); Projetos e Contato ainda são cascas (etapas B e C).
+ */
 export function Content({ locale, dictionary }: ContentProps) {
   const { ui } = dictionary;
 
@@ -31,38 +36,12 @@ export function Content({ locale, dictionary }: ContentProps) {
 
       <main id={MAIN_ID} tabIndex={-1} className="outline-none">
         <Hero hero={dictionary.hero} />
-
-        <Section id={SECTION_IDS.about} title={dictionary.about.title}>
-          {null}
-        </Section>
-        <Section
-          id={SECTION_IDS.technologies}
-          title={dictionary.technologies.title}
-          intro={dictionary.technologies.intro}
-        >
-          {null}
-        </Section>
-        <Section
-          id={SECTION_IDS.knowledge}
-          title={dictionary.knowledge.title}
-          intro={dictionary.knowledge.intro}
-        >
-          {null}
-        </Section>
-        <Section
-          id={SECTION_IDS.skills}
-          title={dictionary.hardSkills.title}
-          intro={dictionary.hardSkills.intro}
-        >
-          {null}
-        </Section>
-        <Section
-          id={SECTION_IDS.softSkills}
-          title={dictionary.softSkills.title}
-          intro={dictionary.softSkills.intro}
-        >
-          {null}
-        </Section>
+        <AboutSection about={dictionary.about} opensInNewTab={ui.opensInNewTab} />
+        <SkillsSection
+          technologies={dictionary.technologies}
+          knowledge={dictionary.knowledge}
+          softSkills={dictionary.softSkills}
+        />
         <Section
           id={SECTION_IDS.projects}
           title={dictionary.projects.title}

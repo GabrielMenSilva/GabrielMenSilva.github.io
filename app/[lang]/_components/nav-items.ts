@@ -4,22 +4,21 @@ import type { Dictionary } from "@/content/schema";
 export const SECTION_IDS = {
   hero: "inicio",
   about: "sobre",
-  technologies: "tecnologias",
+  skills: "habilidades",
   knowledge: "conhecimentos",
-  skills: "skills",
   softSkills: "soft-skills",
   projects: "projetos",
   contact: "contato",
 } as const;
 
-export type NavItem = { href: `#${string}`; label: string };
+export type NavItem = { id: string; href: `#${string}`; label: string };
 
-/** Itens do menu principal, na ordem das seções. "Habilidades" abre o bloco em Tecnologias. */
+/** Itens do menu principal, na ordem das seções. */
 export function getNavItems(nav: Dictionary["ui"]["nav"]): NavItem[] {
   return [
-    { href: `#${SECTION_IDS.about}`, label: nav.about },
-    { href: `#${SECTION_IDS.technologies}`, label: nav.skills },
-    { href: `#${SECTION_IDS.projects}`, label: nav.projects },
-    { href: `#${SECTION_IDS.contact}`, label: nav.contact },
+    { id: SECTION_IDS.about, href: `#${SECTION_IDS.about}`, label: nav.about },
+    { id: SECTION_IDS.skills, href: `#${SECTION_IDS.skills}`, label: nav.skills },
+    { id: SECTION_IDS.projects, href: `#${SECTION_IDS.projects}`, label: nav.projects },
+    { id: SECTION_IDS.contact, href: `#${SECTION_IDS.contact}`, label: nav.contact },
   ];
 }

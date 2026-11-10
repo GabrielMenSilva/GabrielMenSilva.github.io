@@ -1,23 +1,49 @@
+import {
+  siCss,
+  siGit,
+  siGithub,
+  siHtml5,
+  siJavascript,
+  siMysql,
+  siNestjs,
+  siNextdotjs,
+  siNodedotjs,
+  siOpenjdk,
+  siPython,
+  siReact,
+  siReactrouter,
+  type SimpleIcon,
+} from "simple-icons";
+
 /**
- * Catálogo de tecnologias com ícone (imagens do portfólio v1, otimizadas em public/images/tech).
- * Os grupos e a ordem de exibição ficam no dicionário de cada idioma (technologies.groups).
+ * Catálogo das tecnologias exibidas. Ícones do Simple Icons (CC0), renderizados como SVG
+ * em Server Components (nenhum JS vai para o navegador). Os grupos, a ordem e o "onde usei"
+ * ficam no dicionário de cada idioma (technologies.groups).
+ *
+ * Java: a Oracle pediu a remoção da marca do Simple Icons; usamos o ícone do OpenJDK,
+ * a implementação de referência aberta da plataforma Java.
+ * React Native: o projeto usa a mesma marca do React.
  */
 export type Technology = {
   name: string;
-  /** Caminho em public/. Sem ícone, a UI mostra as iniciais. */
-  icon?: string;
+  icon: SimpleIcon;
 };
 
 export const TECHNOLOGIES = {
-  html: { name: "HTML", icon: "/images/tech/html.webp" },
-  css: { name: "CSS", icon: "/images/tech/css.webp" },
-  javascript: { name: "JavaScript", icon: "/images/tech/javascript.webp" },
-  java: { name: "Java", icon: "/images/tech/java.webp" },
-  python: { name: "Python", icon: "/images/tech/python.webp" },
-  react: { name: "React", icon: "/images/tech/react.webp" },
-  "react-router": { name: "React Router" },
-  mysql: { name: "MySQL", icon: "/images/tech/mysql.webp" },
-  github: { name: "GitHub", icon: "/images/tech/github.webp" },
+  javascript: { name: "JavaScript", icon: siJavascript },
+  java: { name: "Java", icon: siOpenjdk },
+  python: { name: "Python", icon: siPython },
+  sql: { name: "SQL (MySQL)", icon: siMysql },
+  html: { name: "HTML", icon: siHtml5 },
+  css: { name: "CSS", icon: siCss },
+  react: { name: "React", icon: siReact },
+  "react-router": { name: "React Router", icon: siReactrouter },
+  nextjs: { name: "Next.js", icon: siNextdotjs },
+  nodejs: { name: "Node.js", icon: siNodedotjs },
+  nestjs: { name: "NestJS", icon: siNestjs },
+  "react-native": { name: "React Native", icon: siReact },
+  git: { name: "Git", icon: siGit },
+  github: { name: "GitHub", icon: siGithub },
 } as const satisfies Record<string, Technology>;
 
 export type TechnologyId = keyof typeof TECHNOLOGIES;
@@ -27,5 +53,9 @@ export function isTechnologyId(value: string): value is TechnologyId {
   return Object.hasOwn(TECHNOLOGIES, value);
 }
 
-/** Tamanho em que os ícones de tecnologia são exibidos (px). */
-export const TECH_ICON_SIZE = 40;
+type TechnologyGroups = readonly { items: readonly { id: string }[] }[];
+
+/** Quantidade de tecnologias exibidas, calculada a partir dos dados (sem número fixo). */
+export function countTechnologies(groups: TechnologyGroups): number {
+  return new Set(groups.flatMap((group) => group.items.map((item) => item.id))).size;
+}

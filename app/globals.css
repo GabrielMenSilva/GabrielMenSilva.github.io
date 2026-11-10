@@ -119,17 +119,32 @@
   --color-scene-planet-rim: var(--scene-planet-rim);
   --color-scene-atmosphere: var(--scene-atmosphere);
 
-  /* Tipografia: uma família (Inter, eixo óptico). Escala ~1.25 */
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --text-display: clamp(2.75rem, 1.6rem + 5.6vw, 5.75rem);
-  --text-display--line-height: 0.98;
-  --text-display--letter-spacing: -0.035em;
-  --text-title: clamp(1.875rem, 1.45rem + 1.9vw, 2.75rem);
-  --text-title--line-height: 1.08;
-  --text-title--letter-spacing: -0.025em;
-  --text-hero: clamp(2.25rem, 1.3rem + 4.4vw, 5rem);
-  --text-hero--line-height: 1.04;
-  --text-hero--letter-spacing: -0.03em;
+  /*
+   * Tipografia: uma família (Mona Sans) com três larguras de voz:
+   *   títulos  → font-stretch-expanded (125%), peso 800
+   *   texto    → normal (100%), 400/600
+   *   rótulos  → font-stretch-semi-condensed (87.5%), 600
+   * Escala 1.25 a partir de 17px: 14 · 17 · 21 · 26.5 · 33 · 41 · 52 (+ clamps de destaque).
+   */
+  --font-sans: var(--font-mona), ui-sans-serif, system-ui, sans-serif;
+  --text-label: 0.875rem;
+  --text-label--line-height: 1.4;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.6;
+  --text-lead: 1.328rem;
+  --text-lead--line-height: 1.45;
+  --text-h3: 1.66rem;
+  --text-h3--line-height: 1.15;
+  --text-title: clamp(2.075rem, 1.55rem + 2.2vw, 3.25rem);
+  --text-title--line-height: 1.02;
+  --text-title--letter-spacing: -0.02em;
+  --text-hero: clamp(2.1rem, 1.2rem + 4vw, 4.6rem);
+  --text-hero--line-height: 1.02;
+  --text-hero--letter-spacing: -0.025em;
+  /* Título fixo da seção Habilidades (o maior texto depois do hero). */
+  --text-giant: clamp(3rem, 0.6rem + 8.4vw, 8.5rem);
+  --text-giant--line-height: 0.88;
+  --text-giant--letter-spacing: -0.035em;
   --text-micro: 0.625rem;
   --text-micro--line-height: 1.15;
 
@@ -147,6 +162,8 @@
   --container-copy: 42rem;
   --container-headline: 17ch;
   --spacing-header: 4rem;
+  /* Uma tela de altura (seção Habilidades: título fixo + colunas sobrepostas). */
+  --spacing-screen: 100svh;
 
   /* Movimento: um único momento orquestrado (nebulosa do hero) */
   --animate-nebula-in: nebula-in 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -220,6 +237,15 @@
     0 0 42px var(--background);
 }
 
+/*
+ * Seções abaixo da dobra: o navegador pula estilo/layout/pintura até chegarem perto da tela
+ * (menos trabalho no carregamento). O tamanho intrínseco evita saltos na barra de rolagem.
+ */
+@utility defer-render {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 100svh;
+}
+
 /* Distância da base que respeita a barra de gestos/notch (iOS). */
 @utility bottom-safe {
   bottom: max(1.5rem, calc(env(safe-area-inset-bottom) + 0.75rem));
@@ -228,6 +254,42 @@
 /* Esmaece topo e base (cápsula da chamada para rolar). */
 @utility mask-fade-y {
   mask-image: linear-gradient(to bottom, transparent, #000 30%, #000 70%, transparent);
+}
+
+/*
+ * Parallax das colunas da seção Habilidades. As classes não fazem nada por padrão:
+ * só animam em tela grande, com suporte a scroll-driven animations e sem movimento reduzido.
+ * "lead" sobe mais rápido que a rolagem; "lag", mais devagar. Animação ligada à rolagem
+ * (não toca sozinha), apenas transform.
+ */
+@layer components {
+  .parallax-lead {
+    --parallax-shift: 7rem;
+  }
+
+  .parallax-lag {
+    --parallax-shift: -7rem;
+  }
+
+  @media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .parallax-lead,
+      .parallax-lag {
+        animation: parallax-shift linear both;
+        animation-timeline: view();
+        animation-range: cover;
+      }
+    }
+  }
+}
+
+@keyframes parallax-shift {
+  from {
+    translate: 0 var(--parallax-shift);
+  }
+  to {
+    translate: 0 calc(var(--parallax-shift) * -1);
+  }
 }
 
 /* Campo de estrelas discreto (só no tema escuro) */
@@ -249,7 +311,7 @@
   html {
     color-scheme: light;
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 6rem;
     -webkit-text-size-adjust: 100%;
   }
 
@@ -258,8 +320,8 @@
   }
 
   body {
-    @apply bg-background font-sans text-foreground antialiased;
-    font-optical-sizing: auto;
+    @apply bg-background font-sans text-body text-foreground antialiased;
+
     text-rendering: optimizeLegibility;
   }
 

@@ -8,7 +8,7 @@ export const en: Dictionary = {
   meta: {
     title: "Gabriel Men Silva | Full-Stack Developer in training",
     description:
-      "Portfolio of Gabriel Men Silva, an Information Systems student at PUC-PR looking for a tech internship. Projects built with JavaScript, React, Python and Java.",
+      "Portfolio of Gabriel Men Silva, an Information Systems student at PUC-PR and a full-stack developer in training. Web projects and applications in Python and Java.",
     ogImageAlt: "Gabriel Men Silva, full-stack developer in training",
   },
 
@@ -25,6 +25,7 @@ export const en: Dictionary = {
     },
     backToTop: "Back to top",
     opensInNewTab: "(opens in a new tab)",
+    downloadResume: "Download résumé",
     nav: {
       about: "About",
       skills: "Skills",
@@ -50,17 +51,18 @@ export const en: Dictionary = {
   about: {
     title: "About me",
     paragraphs: [
-      "I'm an Information Systems student at PUC-PR and a developer in training, focused on web development and full-stack solutions. I keep building projects to put what I learn into practice and grow as a professional.",
-      "Before university, I served in the Brazilian Army (20th Infantry Battalion) and worked as a Young Apprentice at Bavaresco Supermercados. In 2026 I started as an IT intern at Cohapar, providing technical support to staff and handling level 1 tickets.",
-      "I'm curious and dedicated, and I enjoy solving problems and turning ideas into solutions that work. I'm looking for an internship where I can contribute to real projects and keep growing in tech.",
+      "I'm an Information Systems student at PUC-PR and a developer in training, focused on web and full-stack development.",
+      "I'm curious and dedicated. I like solving problems and turning ideas into solutions that work.",
     ],
     photoAlt: "Gabriel Men Silva sitting at a table, wearing a black T-shirt, surrounded by plants",
     facts: [
-      { label: "Education", value: "Information Systems, PUC-PR (2026 to 2029)" },
-      { label: "Location", value: "Curitiba, Brazil" },
+      { label: "Education", value: "Information Systems, PUC-PR, 2026 to 2029" },
+      { label: "Focus", value: "Full-stack web development" },
+      { label: "City", value: "Curitiba, Brazil" },
       { label: "English", value: "Basic (A2), improving" },
-      { label: "Goal", value: "Tech internship" },
     ],
+    resumeCta: "Download résumé (PDF, in Portuguese)",
+    linkedinCta: "View LinkedIn profile",
     experienceTitle: "Experience",
     experience: [
       {
@@ -97,13 +99,65 @@ export const en: Dictionary = {
   },
 
   technologies: {
-    title: "Technologies",
-    intro: "What I use in my projects, by category.",
+    title: "Skills",
+    countTemplate: "{count} technologies in {groups} groups, each with where I used it.",
+    usageLabel: "Where I used it",
     groups: [
-      { name: "Languages", items: ["html", "css", "javascript", "java", "python"] },
-      { name: "Frameworks and libraries", items: ["react", "react-router"] },
-      { name: "Databases", items: ["mysql"] },
-      { name: "Tools", items: ["github"] },
+      {
+        name: "Languages",
+        items: [
+          {
+            id: "javascript",
+            usage:
+              "Puc Eats (login, search, filters and notifications) and the expandable cards in Portfolio v1.",
+          },
+          {
+            id: "java",
+            usage:
+              "Java RPG: a character created in the terminal, with attributes behind getters and setters.",
+          },
+          {
+            id: "python",
+            usage: "Fitcore: BMI, hydration, calorie expenditure and basal metabolic rate.",
+          },
+          { id: "sql", usage: "[PREENCHER: onde você usou SQL e MySQL (EN)]" },
+        ],
+      },
+      {
+        name: "Front end",
+        items: [
+          { id: "html", usage: "Structure of Puc Eats, Minhas Coleções and Portfolio v1." },
+          {
+            id: "css",
+            usage:
+              "Responsive layout in Portfolio v1 and the look of Puc Eats and Minhas Coleções.",
+          },
+          { id: "react", usage: "[PREENCHER: onde você usou React (EN)]" },
+          { id: "react-router", usage: "[PREENCHER: onde você usou React Router (EN)]" },
+          { id: "nextjs", usage: "[PREENCHER: onde você usou Next.js (EN)]" },
+        ],
+      },
+      {
+        name: "Back end",
+        items: [
+          { id: "nodejs", usage: "[PREENCHER: onde você usou Node.js (EN)]" },
+          { id: "nestjs", usage: "[PREENCHER: onde você usou NestJS (EN)]" },
+        ],
+      },
+      {
+        name: "Mobile",
+        items: [{ id: "react-native", usage: "[PREENCHER: onde você usou React Native (EN)]" }],
+      },
+      {
+        name: "Tools",
+        items: [
+          { id: "git", usage: "[PREENCHER: onde você usou Git (EN)]" },
+          {
+            id: "github",
+            usage: "Every project here lives on GitHub, and the websites run on GitHub Pages.",
+          },
+        ],
+      },
     ],
   },
 
@@ -138,42 +192,6 @@ export const en: Dictionary = {
       {
         name: "Version control and publishing",
         description: "Projects versioned on GitHub and published on GitHub Pages.",
-      },
-    ],
-  },
-
-  hardSkills: {
-    title: "Skills",
-    intro: "Each skill with where I used it.",
-    items: [
-      {
-        name: "HTML, CSS and JavaScript",
-        context:
-          "Puc Eats: login, sign-up, menu, search, filters and promotion notifications. Portfolio v1: expandable project cards.",
-      },
-      {
-        name: "Python",
-        context:
-          "Fitcore: BMI, daily hydration, calorie expenditure and basal metabolic rate, with goals for weight loss, maintenance or muscle gain.",
-      },
-      {
-        name: "Java and OOP",
-        context:
-          "Java RPG: character creation in the terminal with Scanner and attribute editing through getters and setters.",
-      },
-      {
-        name: "React and React Router",
-        context:
-          "[PREENCHER: em que projeto, curso ou trabalho você usou React e React Router (EN)]",
-      },
-      {
-        name: "MySQL",
-        context: "[PREENCHER: em que projeto ou disciplina você usou MySQL (EN)]",
-      },
-      {
-        name: "Technical support",
-        context:
-          "Internship at Cohapar: level 1 tickets, equipment maintenance and system configuration.",
       },
     ],
   },
@@ -338,7 +356,8 @@ export const en: Dictionary = {
 
   contact: {
     title: "Contact",
-    text: "I'm looking for a tech internship. The fastest way to reach me is by email or on LinkedIn.",
+    marquee: "Let's talk.",
+    text: "The fastest way to reach me is by email or on LinkedIn.",
     emailLabel: "Send an email",
     linkedinLabel: "Connect on LinkedIn",
     githubLabel: "See my GitHub",

@@ -1,9 +1,11 @@
 "use client";
 
-import { Menu, X } from "lucide-react";
+import { Download, Menu, X } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 
 import { Button } from "@/components/ui/button";
+import { useActiveSection } from "@/hooks/use-active-section";
+import { cn } from "@/lib/utils";
 
 import type { NavItem } from "./nav-items";
 
@@ -12,13 +14,29 @@ type MobileNavProps = {
   navLabel: string;
   openLabel: string;
   closeLabel: string;
+  /** Link do currículo (já com basePath) e o texto do botão. */
+  resumeHref: string;
+  resumeLabel: string;
+  resumeDownloadName: string;
 };
 
-/** Menu de navegação para telas pequenas (disclosure acessível: Esc fecha e devolve o foco). */
-export function MobileNav({ items, navLabel, openLabel, closeLabel }: MobileNavProps) {
+/**
+ * Menu da pílula em telas menores que `lg`: painel que abre abaixo da navbar.
+ * Disclosure acessível: Esc fecha e devolve o foco ao botão; tocar num link fecha o painel.
+ */
+export function MobileNav({
+  items,
+  navLabel,
+  openLabel,
+  closeLabel,
+  resumeHref,
+  resumeLabel,
+  resumeDownloadName,
+}: MobileNavProps) {
   const [isOpen, setIsOpen] = useState(false);
   const panelId = useId();
   const buttonRef = useRef<HTMLButtonElement>(null);
+  const activeId = useActiveSection(items.map((item) => item.id));
 
   useEffect(() => {
     if (!isOpen) return;
@@ -43,7 +61,7 @@ export function MobileNav({ items, navLabel, openLabel, closeLabel }: MobileNavP
   }
 
   return (
-    <div className="md:hidden">
+    <div className="lg:hidden">
       <Button
         ref={buttonRef}
         type="button"
@@ -53,7 +71,7 @@ export function MobileNav({ items, navLabel, openLabel, closeLabel }: MobileNavP
         aria-controls={panelId}
         aria-label={isOpen ? closeLabel : openLabel}
         onClick={handleToggle}
-        className="size-11 rounded-md text-foreground hover:bg-accent hover:text-accent-foreground"
+        className="size-11 rounded-full text-foreground hover:bg-accent hover:text-accent-foreground"
       >
         {isOpen ? (
           <X className="size-5" aria-hidden="true" />
@@ -66,21 +84,40 @@ export function MobileNav({ items, navLabel, openLabel, closeLabel }: MobileNavP
         id={panelId}
         aria-label={navLabel}
         hidden={!isOpen}
-        className="absolute inset-x-0 top-full border-b border-border bg-background/95 px-4 pt-2 pb-6 shadow-soft backdrop-blur-md"
+        className="absolute inset-x-0 top-full mt-2 rounded-lg border border-border bg-background p-2 shadow-soft"
       >
         <ul className="flex flex-col">
-          {items.map((item) => (
-            <li key={item.href}>
-              <a
-                href={item.href}
-                onClick={handleNavigate}
-                className="block rounded-md px-3 py-3 text-lg font-medium text-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
-              >
-                {item.label}
-              </a>
-            </li>
-          ))}
+          {items.map((item) => {
+            const isActive = item.id === activeId;
+            return (
+              <li key={item.id}>
+                <a
+                  href={item.href}
+                  onClick={handleNavigate}
+                  aria-current={isActive ? "location" : undefined}
+                  className={cn(
+                    "flex items-center justify-between rounded-md px-4 py-3 text-lead font-semibold transition-colors hover:bg-accent hover:text-accent-foreground",
+                    isActive ? "text-foreground" : "text-muted-foreground",
+                  )}
+                >
+                  {item.label}
+                  {isActive ? (
+                    <span aria-hidden="true" className="size-1.5 rounded-full bg-primary" />
+                  ) : null}
+                </a>
+              </li>
+            );
+          })}
         </ul>
+        <a
+          href={resumeHref}
+          download={resumeDownloadName}
+          onClick={handleNavigate}
+          className="mt-2 flex h-12 items-center justify-center gap-2 rounded-md bg-primary px-4 font-semibold text-primary-foreground transition-colors hover:bg-primary-hover"
+        >
+          <Download className="size-4" aria-hidden="true" />
+          {resumeLabel}
+        </a>
       </nav>
     </div>
   );

@@ -1,13 +1,14 @@
-import { Inter } from "next/font/google";
+import { Mona_Sans } from "next/font/google";
 
 /**
- * Família única do site: Inter variável com eixo óptico (opsz).
- * Com `font-optical-sizing: auto`, títulos grandes usam o corte "display" e o corpo, o de texto.
- * next/font hospeda o arquivo junto do build (sem requisição ao Google em produção).
+ * Família única do site: Mona Sans variável (pesos 200–900, largura 75–125).
+ * A largura é a voz tipográfica: títulos expandidos (font-stretch 125%), texto normal (100%)
+ * e rótulos semicondensados (87.5%). Subset latin cobre o português (acentos, ç, ã).
+ * next/font hospeda o arquivo no build e gera um fallback com métricas ajustadas (evita CLS).
  */
-export const inter = Inter({
+export const monaSans = Mona_Sans({
   subsets: ["latin"],
-  axes: ["opsz"],
-  variable: "--font-inter",
+  axes: ["wdth"],
+  variable: "--font-mona",
   display: "swap",
 });

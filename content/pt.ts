@@ -9,7 +9,7 @@ export const pt: Dictionary = {
   meta: {
     title: "Gabriel Men Silva | Desenvolvedor Full-Stack em formação",
     description:
-      "Portfólio de Gabriel Men Silva, estudante de Sistemas de Informação na PUC-PR em busca de estágio em tecnologia. Projetos com JavaScript, React, Python e Java.",
+      "Portfólio de Gabriel Men Silva, estudante de Sistemas de Informação na PUC-PR e desenvolvedor Full Stack em formação. Projetos web e aplicações em Python e Java.",
     ogImageAlt: "Gabriel Men Silva, desenvolvedor full-stack em formação",
   },
 
@@ -26,6 +26,7 @@ export const pt: Dictionary = {
     },
     backToTop: "Voltar ao topo",
     opensInNewTab: "(abre em nova aba)",
+    downloadResume: "Baixar currículo",
     nav: {
       about: "Sobre",
       skills: "Habilidades",
@@ -52,17 +53,18 @@ export const pt: Dictionary = {
   about: {
     title: "Sobre mim",
     paragraphs: [
-      "Sou estudante de Sistemas de Informação na PUC-PR e desenvolvedor em formação, com foco em desenvolvimento web e soluções full-stack. Venho criando projetos para colocar em prática o que aprendo e evoluir como profissional.",
-      "Antes da faculdade, servi no Exército Brasileiro (20º BIB) e fui Jovem Aprendiz no Bavaresco Supermercados. Em 2026 comecei como estagiário de TI na Cohapar, dando suporte técnico aos colaboradores e atendendo chamados de nível 1.",
-      "Sou curioso, dedicado e gosto de resolver problemas e transformar ideias em soluções que funcionam. Busco uma oportunidade de estágio para contribuir com projetos reais e continuar crescendo na área de tecnologia.",
+      "Sou estudante de Sistemas de Informação na PUC-PR e desenvolvedor em formação, com foco em desenvolvimento web e Full Stack.",
+      "Sou curioso e dedicado. Gosto de resolver problemas e de transformar ideias em soluções que funcionam.",
     ],
     photoAlt: "Gabriel Men Silva sentado à mesa, de camiseta preta, em um ambiente com plantas",
     facts: [
-      { label: "Formação", value: "Sistemas de Informação, PUC-PR (2026 a 2029)" },
-      { label: "Localização", value: "Curitiba, PR" },
+      { label: "Formação", value: "Sistemas de Informação, PUC-PR, de 2026 a 2029" },
+      { label: "Foco", value: "Desenvolvimento web Full Stack" },
+      { label: "Cidade", value: "Curitiba, PR" },
       { label: "Inglês", value: "Básico (A2), em aperfeiçoamento" },
-      { label: "Objetivo", value: "Estágio em tecnologia" },
     ],
+    resumeCta: "Baixar currículo (PDF)",
+    linkedinCta: "Ver perfil no LinkedIn",
     experienceTitle: "Experiência",
     experience: [
       {
@@ -99,13 +101,65 @@ export const pt: Dictionary = {
   },
 
   technologies: {
-    title: "Tecnologias",
-    intro: "O que uso nos meus projetos, por categoria.",
+    title: "Habilidades",
+    countTemplate: "{count} tecnologias em {groups} grupos, cada uma com o lugar onde a usei.",
+    usageLabel: "Onde usei",
     groups: [
-      { name: "Linguagens", items: ["html", "css", "javascript", "java", "python"] },
-      { name: "Frameworks e bibliotecas", items: ["react", "react-router"] },
-      { name: "Banco de dados", items: ["mysql"] },
-      { name: "Ferramentas", items: ["github"] },
+      {
+        name: "Linguagens",
+        items: [
+          {
+            id: "javascript",
+            usage:
+              "Puc Eats (login, busca, filtros e notificações) e os cards expansíveis do Portfólio v1.",
+          },
+          {
+            id: "java",
+            usage:
+              "RPG em Java: personagem criado pelo terminal, com atributos em getters e setters.",
+          },
+          {
+            id: "python",
+            usage: "Fitcore: cálculos de IMC, hidratação, gasto calórico e taxa metabólica basal.",
+          },
+          { id: "sql", usage: "[PREENCHER: onde você usou SQL e MySQL]" },
+        ],
+      },
+      {
+        name: "Front-end",
+        items: [
+          { id: "html", usage: "Estrutura do Puc Eats, do Minhas Coleções e do Portfólio v1." },
+          {
+            id: "css",
+            usage: "Layout responsivo do Portfólio v1 e o visual do Puc Eats e do Minhas Coleções.",
+          },
+          { id: "react", usage: "[PREENCHER: onde você usou React]" },
+          { id: "react-router", usage: "[PREENCHER: onde você usou React Router]" },
+          { id: "nextjs", usage: "[PREENCHER: onde você usou Next.js]" },
+        ],
+      },
+      {
+        name: "Back-end",
+        items: [
+          { id: "nodejs", usage: "[PREENCHER: onde você usou Node.js]" },
+          { id: "nestjs", usage: "[PREENCHER: onde você usou NestJS]" },
+        ],
+      },
+      {
+        name: "Mobile",
+        items: [{ id: "react-native", usage: "[PREENCHER: onde você usou React Native]" }],
+      },
+      {
+        name: "Ferramentas",
+        items: [
+          { id: "git", usage: "[PREENCHER: onde você usou Git]" },
+          {
+            id: "github",
+            usage:
+              "Todos os projetos daqui estão no GitHub, e os sites, publicados no GitHub Pages.",
+          },
+        ],
+      },
     ],
   },
 
@@ -140,41 +194,6 @@ export const pt: Dictionary = {
       {
         name: "Versionamento e publicação",
         description: "Projetos versionados no GitHub e publicados no GitHub Pages.",
-      },
-    ],
-  },
-
-  hardSkills: {
-    title: "Skills",
-    intro: "Cada habilidade com o lugar onde eu a usei.",
-    items: [
-      {
-        name: "HTML, CSS e JavaScript",
-        context:
-          "Puc Eats: login, cadastro, cardápio, busca, filtros e notificações de promoções. Portfólio v1: cards de projeto expansíveis.",
-      },
-      {
-        name: "Python",
-        context:
-          "Fitcore: cálculos de IMC, hidratação diária, gasto calórico e taxa metabólica basal, com metas de emagrecimento, manutenção ou ganho de massa.",
-      },
-      {
-        name: "Java e POO",
-        context:
-          "RPG em Java: criação de personagem pelo terminal com Scanner e edição de atributos por getters e setters.",
-      },
-      {
-        name: "React e React Router",
-        context: "[PREENCHER: em que projeto, curso ou trabalho você usou React e React Router]",
-      },
-      {
-        name: "MySQL",
-        context: "[PREENCHER: em que projeto ou disciplina você usou MySQL]",
-      },
-      {
-        name: "Suporte técnico",
-        context:
-          "Estágio na Cohapar: chamados N1, manutenção de equipamentos e configuração de sistemas.",
       },
     ],
   },
@@ -339,7 +358,8 @@ export const pt: Dictionary = {
 
   contact: {
     title: "Contato",
-    text: "Estou em busca de estágio em tecnologia. O jeito mais rápido de falar comigo é por e-mail ou pelo LinkedIn.",
+    marquee: "Vamos conversar?",
+    text: "O jeito mais rápido de falar comigo é por e-mail ou pelo LinkedIn.",
     emailLabel: "Enviar e-mail",
     linkedinLabel: "Conectar no LinkedIn",
     githubLabel: "Ver meu GitHub",

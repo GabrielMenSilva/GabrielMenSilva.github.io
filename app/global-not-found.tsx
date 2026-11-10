@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { ThemeScript } from "@/components/theme-script";
-import { inter } from "@/lib/fonts";
+import { monaSans } from "@/lib/fonts";
 import { localePath } from "@/lib/paths";
 
 export const metadata: Metadata = {
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 /** 404 bilíngue para qualquer URL que não exista (vira out/404.html no GitHub Pages). */
 export default function GlobalNotFound() {
   return (
-    <html lang="pt-BR" className={inter.variable} suppressHydrationWarning>
+    <html lang="pt-BR" className={monaSans.variable} suppressHydrationWarning>
       <head>
         <ThemeScript />
       </head>
