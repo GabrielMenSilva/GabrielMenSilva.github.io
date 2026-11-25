@@ -5,20 +5,18 @@ type TechIconProps = {
   className?: string;
 };
 
-/** Grade padrão dos ícones do Simple Icons. */
-const SIMPLE_ICONS_VIEW_BOX = "0 0 24 24";
-
-/** Logo de tecnologia preenchido, em cor única herdada do texto. Decorativo (aria-hidden). */
+/**
+ * Logo de tecnologia já colorido: cada parte do desenho traz a sua classe fill-tech-*
+ * (tokens do tema). Decorativo: o nome da tecnologia fica em texto ao lado.
+ */
 export function TechIcon({ icon, className }: TechIconProps) {
   return (
-    <svg
-      viewBox={icon.viewBox ?? SIMPLE_ICONS_VIEW_BOX}
-      aria-hidden="true"
-      focusable="false"
-      fill="currentColor"
-      className={className}
-    >
-      <path d={icon.path} />
+    <svg viewBox={icon.viewBox} aria-hidden="true" focusable="false" className={className}>
+      <g transform={icon.transform}>
+        {icon.paths.map((path) => (
+          <path key={path.d.slice(0, 24)} d={path.d} className={path.className} />
+        ))}
+      </g>
     </svg>
   );
 }

@@ -62,10 +62,13 @@ describe("conteúdo (pt e en)", () => {
     ]);
   });
 
-  it("toda tecnologia tem logo próprio e cor de marca no hover", () => {
+  it("toda tecnologia tem logo próprio, colorido por tokens fill-tech-*", () => {
     for (const technology of Object.values(TECHNOLOGIES)) {
-      expect(technology.icon.path.length).toBeGreaterThan(0);
-      expect(technology.hoverClassName).toMatch(/^group-hover:text-tech-[a-z-]+$/);
+      expect(technology.icon.paths.length).toBeGreaterThan(0);
+      for (const path of technology.icon.paths) {
+        expect(path.d.length).toBeGreaterThan(0);
+        expect(path.className).toMatch(/^fill-tech-[a-z-]+$/);
+      }
     }
   });
 

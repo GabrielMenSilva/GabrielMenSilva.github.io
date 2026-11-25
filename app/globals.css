@@ -197,24 +197,37 @@
   --animate-button-shine: button-shine 700ms var(--ease-button) 1 both;
 
   /*
-   * Cor de marca de cada tecnologia (hover na seção Habilidades). Marcas escuras demais para
-   * o fundo usam --color-tech-light; o roxo do CSS é clareado para continuar legível.
+   * Habilidades: quadrados (tiles) de tecnologia. Os logos usam a cor da própria marca; cada
+   * cor tem contraste de pelo menos 3:1 com --color-tile (WCAG 1.4.11, conferido em
+   * content/technologies.test.ts). Ajustes: CSS (#1572B6 → #2A82C4, mais claro), Next.js e
+   * GitHub (pretos na marca → cinza claro) e SQL (sem marca → azul-claro neutro).
    */
+  --color-tile: #26252a;
   --color-tech-javascript: #f7df1e;
-  --color-tech-java: #ea2d2e;
-  --color-tech-python: #4b8bbe;
-  --color-tech-mysql: #4479a1;
+  --color-tech-java: #ed8b00;
+  --color-tech-python-blue: #3776ab;
+  --color-tech-python-yellow: #ffd43b;
+  --color-tech-sql: #8ec5f0;
   --color-tech-postgresql: #4169e1;
   --color-tech-html: #e34f26;
-  --color-tech-css: color-mix(in srgb, #663399 55%, white);
+  --color-tech-css: #2a82c4;
+  --color-tech-css-light: #33a9dc;
+  --color-tech-css-shade: #ebebeb;
+  --color-tech-css-white: #ffffff;
   --color-tech-react: #61dafb;
   --color-tech-react-router: #f44250;
   --color-tech-nodejs: #5fa04e;
   --color-tech-nestjs: #e0234e;
   --color-tech-git: #f05032;
-  --color-tech-light: #ffffff;
-  /* Ícone de tecnologia no hover: inclina -6°, cresce 15% e volta (uma vez). */
-  --animate-tech-pop: tech-pop 450ms var(--ease-button) 1;
+  --color-tech-light: #ededed;
+  --spacing-tile: 6rem;
+  /* Nome no quadrado. "tile-label" (e não "tile") para não colidir com --color-tile. */
+  --text-tile-label: 0.8125rem;
+  --text-tile-label--line-height: 1.2;
+  /* Brilho do quadrado no hover; a cor vem de shadow-tech-* (cor da tecnologia). */
+  --shadow-tile-glow: 0 0 18px 0 rgb(168 85 247 / 0.4);
+  /* Ícone no hover: inclina -6°, cresce 15% e volta, em 250ms. */
+  --animate-tech-pop: tech-pop 250ms var(--ease-button) 1;
 
   /* Movimento: um único momento orquestrado (nebulosa do hero) */
   --animate-nebula-in: nebula-in 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;

@@ -8,6 +8,12 @@ describe("cn", () => {
     );
   });
 
+  it("mantém a sombra do tema junto da cor da sombra", () => {
+    expect(cn("hover:shadow-tile-glow", "hover:shadow-tech-java/40")).toBe(
+      "hover:shadow-tile-glow hover:shadow-tech-java/40",
+    );
+  });
+
   it("continua resolvendo conflitos reais (o último vence)", () => {
     expect(cn("text-label", "text-lead")).toBe("text-lead");
     expect(cn("px-2", "px-4")).toBe("px-4");
