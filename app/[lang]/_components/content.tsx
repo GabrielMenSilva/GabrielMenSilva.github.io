@@ -43,7 +43,6 @@ export function Content({ locale, dictionary }: ContentProps) {
         <SkillsSection
           technologies={dictionary.technologies}
           knowledge={dictionary.knowledge}
-          softSkills={dictionary.softSkills}
         />
         <ProjectsSection projects={dictionary.projects} opensInNewTab={ui.opensInNewTab} />
         <JourneySection journey={dictionary.journey} opensInNewTab={ui.opensInNewTab} />

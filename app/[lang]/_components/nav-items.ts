@@ -6,7 +6,6 @@ export const SECTION_IDS = {
   about: "sobre",
   skills: "habilidades",
   knowledge: "conhecimentos",
-  softSkills: "soft-skills",
   projects: "projetos",
   journey: "trajetoria",
   contact: "contato",

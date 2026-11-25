@@ -40,8 +40,6 @@ export const pt: Dictionary = {
     role: "Estudante de Sistemas de Informação",
     eyebrow: "Gabriel Men Silva - Desenvolvedor Full Stack",
     headline: "Conectando pessoas e transformando ideias em soluções.",
-    subtitle:
-      "Já fiz sites, um RPG em Java e uma calculadora de saúde em Python. Estou na PUC-PR desde março de 2026, em Curitiba.",
     primaryCta: "Ver projetos",
     secondaryCta: "Falar comigo",
     scrollCue: "Role para conhecer",
@@ -55,17 +53,12 @@ export const pt: Dictionary = {
     title: "Sobre mim",
     paragraphs: [
       "Entrei em Sistemas de Informação na PUC-PR em março de 2026. No mesmo mês comecei um estágio de TI na Cohapar, onde fiquei até setembro: atendia chamados N1, instalava e configurava computadores e impressoras e cuidava de contas de usuário, no local e por acesso remoto.",
-      "Programar eu aprendo fazendo. O Puc Eats, um protótipo de delivery para o campus, ganhou Melhor Apresentação da Etapa 1 na disciplina Experiência Criativa. Também fiz um RPG de terminal em Java, para praticar orientação a objetos, e o Fitcore, uma calculadora de saúde em Python.",
-      "Agora estou aprendendo Node.js, NestJS e Next.js.",
     ],
     photoAlt: "Gabriel Men Silva sentado à mesa, de camiseta preta, em um ambiente com plantas",
     facts: [
-      {
-        label: "Formação",
-        value: "Sistemas de Informação, PUC-PR, de março de 2026 a novembro de 2029 (previsão)",
-      },
+      { label: "Formação", value: "Sistemas de Informação, PUC-PR" },
       { label: "Cidade", value: "Curitiba, PR" },
-      { label: "Inglês", value: "Básico (A2), em aperfeiçoamento" },
+      { label: "Idiomas", value: "Português e Inglês" },
     ],
     resumeCta: "Baixar currículo (PDF)",
     linkedinCta: "Ver perfil no LinkedIn",
@@ -74,7 +67,8 @@ export const pt: Dictionary = {
   technologies: {
     title: "Habilidades",
     groups: [
-      { name: "Linguagens", items: ["javascript", "java", "python", "sql"] },
+      { name: "Linguagens", items: ["javascript", "java", "python"] },
+      { name: "Banco de dados", items: ["sql", "postgresql"] },
       { name: "Front-end", items: ["html", "css", "react", "react-router", "nextjs"] },
       { name: "Back-end", items: ["nodejs", "nestjs"] },
       { name: "Mobile", items: ["react-native"] },
@@ -84,74 +78,24 @@ export const pt: Dictionary = {
 
   knowledge: {
     title: "Conhecimentos",
-    intro: "O que já usei no trabalho, no curso ou em projetos.",
-    items: [
-      {
-        name: "Suporte de TI",
-        description:
-          "Estágio na Cohapar, de março a setembro de 2026: chamados N1 e instalação, configuração e manutenção de computadores, impressoras e periféricos, no local e por acesso remoto.",
-      },
-      {
-        name: "Microsoft 365",
-        description: "Configuração de softwares e de contas de usuário no estágio na Cohapar.",
-      },
-      {
-        name: "Programação orientada a objetos",
-        description:
-          "Classes, encapsulamento com getters e setters e entrada de dados pelo terminal, no RPG em Java.",
-      },
-      {
-        name: "Banco de dados e SQL",
-        description: "Noções de MySQL e de bancos de dados relacionais.",
-      },
-      {
-        name: "APIs REST",
-        description: "[PREENCHER: onde você criou ou consumiu APIs REST]",
-      },
-      {
-        name: "Algoritmos e estruturas de dados",
-        description: "[PREENCHER: em que disciplina ou projeto]",
-      },
-      {
-        name: "Metodologias ágeis",
-        description: "[PREENCHER: onde você trabalhou com metodologias ágeis]",
-      },
-      {
-        name: "Testes automatizados",
-        description: "[PREENCHER: onde você escreveu testes automatizados]",
-      },
-      {
-        name: "Fluxo de trabalho com Git",
-        description:
-          "Projetos versionados no GitHub e publicados no GitHub Pages. [PREENCHER: como você usa Git no dia a dia]",
-      },
-    ],
-  },
-
-  softSkills: {
-    title: "Soft skills",
-    intro: "O que aprendi fora do código, e onde.",
-    items: [
-      {
-        name: "Disciplina e responsabilidade",
-        evidence:
-          "Serviço Militar no 20º BIB do Exército Brasileiro, de 2024 a 2025. [PREENCHER: uma situação real]",
-      },
-      {
-        name: "Trabalho em equipe",
-        evidence:
-          "Atividades administrativas e operacionais em equipe no Exército. [PREENCHER: uma situação real]",
-      },
-      {
-        name: "Comunicação",
-        evidence:
-          "O Puc Eats recebeu o prêmio de Melhor Apresentação da Etapa 1 na disciplina Experiência Criativa da PUCPR.",
-      },
-      {
-        name: "Dedicado e curioso",
-        evidence: "[PREENCHER: uma situação real]",
-      },
-    ],
+    hardSkills: {
+      title: "Hard skills",
+      items: [
+        "Programação orientada a objetos",
+        "Banco de dados e SQL",
+        "APIs REST",
+        "Algoritmos e estruturas de dados",
+        "Metodologias ágeis",
+        "Testes automatizados",
+        "Fluxo de trabalho com Git",
+        "Suporte de TI",
+        "Microsoft 365",
+      ],
+    },
+    softSkills: {
+      title: "Soft skills",
+      items: ["Disciplina e responsabilidade", "Trabalho em equipe", "Comunicação", "Dedicado e curioso"],
+    },
   },
 
   journey: {

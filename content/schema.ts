@@ -60,7 +60,6 @@ const heroSchema = z.object({
   eyebrow: nonEmpty,
   /** Frase de efeito sobre o planeta (texto principal do h1). */
   headline: nonEmpty,
-  subtitle: nonEmpty,
   primaryCta: nonEmpty,
   secondaryCta: nonEmpty,
   scrollCue: nonEmpty,
@@ -110,16 +109,17 @@ const technologiesSchema = z.object({
   groups: z.array(z.object({ name: nonEmpty, items: z.array(nonEmpty).min(1) })).min(1),
 });
 
-const knowledgeSchema = z.object({
+/** Lista nomeada de competências (só os nomes, uma linha por item). */
+const skillListSchema = z.object({
   title: nonEmpty,
-  intro: nonEmpty,
-  items: z.array(z.object({ name: nonEmpty, description: nonEmpty })),
+  items: z.array(nonEmpty).min(1),
 });
 
-const softSkillsSchema = z.object({
+/** Conhecimentos: hard skills e soft skills lado a lado, dentro da seção Habilidades. */
+const knowledgeSchema = z.object({
   title: nonEmpty,
-  intro: nonEmpty,
-  items: z.array(z.object({ name: nonEmpty, evidence: nonEmpty })),
+  hardSkills: skillListSchema,
+  softSkills: skillListSchema,
 });
 
 export const projectSchema = z.object({
@@ -198,7 +198,6 @@ export const dictionarySchema = z.object({
   about: aboutSchema,
   technologies: technologiesSchema,
   knowledge: knowledgeSchema,
-  softSkills: softSkillsSchema,
   journey: journeySchema,
   projects: projectsSchema,
   contact: contactSchema,

@@ -39,8 +39,6 @@ export const en: Dictionary = {
     role: "Information Systems student",
     eyebrow: "Gabriel Men Silva - Full Stack Developer",
     headline: "Connecting people and turning ideas into solutions.",
-    subtitle:
-      "So far: websites, a Java RPG and a health calculator in Python. At PUC-PR since March 2026, in Curitiba, Brazil.",
     primaryCta: "See projects",
     secondaryCta: "Get in touch",
     scrollCue: "Scroll to explore",
@@ -54,17 +52,12 @@ export const en: Dictionary = {
     title: "About me",
     paragraphs: [
       "I started Information Systems at PUC-PR in March 2026. That same month I joined Cohapar, the Paraná state housing company, as an IT intern and stayed until September: I handled first-level support tickets, set up computers and printers, and managed user accounts, both on site and remotely.",
-      "I learn to code by building things. Puc Eats, a food delivery prototype for our campus, won Best Presentation in the first stage of the Creative Experience course. I also wrote a terminal RPG in Java to practice object-oriented programming, and Fitcore, a health calculator in Python.",
-      "Right now I'm learning Node.js, NestJS and Next.js.",
     ],
     photoAlt: "Gabriel Men Silva sitting at a table, wearing a black T-shirt, surrounded by plants",
     facts: [
-      {
-        label: "Education",
-        value: "Information Systems, PUC-PR, March 2026 to November 2029 (expected)",
-      },
-      { label: "City", value: "Curitiba, Brazil" },
-      { label: "English", value: "Basic (A2), improving" },
+      { label: "Education", value: "Information Systems, PUC-PR" },
+      { label: "City", value: "Curitiba, PR" },
+      { label: "Languages", value: "Portuguese and English" },
     ],
     resumeCta: "Download résumé (PDF, in Portuguese)",
     linkedinCta: "View LinkedIn profile",
@@ -73,9 +66,10 @@ export const en: Dictionary = {
   technologies: {
     title: "Skills",
     groups: [
-      { name: "Languages", items: ["javascript", "java", "python", "sql"] },
-      { name: "Front end", items: ["html", "css", "react", "react-router", "nextjs"] },
-      { name: "Back end", items: ["nodejs", "nestjs"] },
+      { name: "Languages", items: ["javascript", "java", "python"] },
+      { name: "Databases", items: ["sql", "postgresql"] },
+      { name: "Front-end", items: ["html", "css", "react", "react-router", "nextjs"] },
+      { name: "Back-end", items: ["nodejs", "nestjs"] },
       { name: "Mobile", items: ["react-native"] },
       { name: "Tools", items: ["git", "github"] },
     ],
@@ -83,74 +77,24 @@ export const en: Dictionary = {
 
   knowledge: {
     title: "Knowledge",
-    intro: "What I have used at work, at university or in projects.",
-    items: [
-      {
-        name: "IT support",
-        description:
-          "IT intern at Cohapar, March to September 2026: first-level tickets, plus installing, configuring and maintaining computers, printers and peripherals, on site and remotely.",
-      },
-      {
-        name: "Microsoft 365",
-        description: "Configuring software and user accounts as an IT intern at Cohapar.",
-      },
-      {
-        name: "Object-oriented programming",
-        description:
-          "Classes, encapsulation with getters and setters, and terminal input in the Java RPG.",
-      },
-      {
-        name: "Databases and SQL",
-        description: "Fundamentals of MySQL and relational databases.",
-      },
-      {
-        name: "REST APIs",
-        description: "[PREENCHER: onde você criou ou consumiu APIs REST (EN)]",
-      },
-      {
-        name: "Algorithms and data structures",
-        description: "[PREENCHER: em que disciplina ou projeto (EN)]",
-      },
-      {
-        name: "Agile methods",
-        description: "[PREENCHER: onde você trabalhou com metodologias ágeis (EN)]",
-      },
-      {
-        name: "Automated testing",
-        description: "[PREENCHER: onde você escreveu testes automatizados (EN)]",
-      },
-      {
-        name: "Git workflow",
-        description:
-          "Projects versioned on GitHub and published on GitHub Pages. [PREENCHER: como você usa Git no dia a dia (EN)]",
-      },
-    ],
-  },
-
-  softSkills: {
-    title: "Soft skills",
-    intro: "What I learned outside of code, and where.",
-    items: [
-      {
-        name: "Discipline and responsibility",
-        evidence:
-          "Military service in the Brazilian Army's 20th Infantry Battalion, 2024 to 2025. [PREENCHER: uma situação real (EN)]",
-      },
-      {
-        name: "Teamwork",
-        evidence:
-          "Administrative and operational work as part of a team in the Army. [PREENCHER: uma situação real (EN)]",
-      },
-      {
-        name: "Communication",
-        evidence:
-          "Puc Eats won Best Presentation of Stage 1 in PUCPR's Creative Experience course.",
-      },
-      {
-        name: "Dedicated and curious",
-        evidence: "[PREENCHER: uma situação real (EN)]",
-      },
-    ],
+    hardSkills: {
+      title: "Hard skills",
+      items: [
+        "Object-oriented programming",
+        "Databases and SQL",
+        "REST APIs",
+        "Algorithms and data structures",
+        "Agile methods",
+        "Automated testing",
+        "Git workflow",
+        "IT support",
+        "Microsoft 365",
+      ],
+    },
+    softSkills: {
+      title: "Soft skills",
+      items: ["Discipline and responsibility", "Teamwork", "Communication", "Dedicated and curious"],
+    },
   },
 
   journey: {

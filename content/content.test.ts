@@ -30,10 +30,10 @@ describe("conteúdo (pt e en)", () => {
     expect(() => getDictionary(locale)).not.toThrow();
   });
 
-  it("exibe 14 tecnologias, contadas a partir dos dados", () => {
-    expect(countTechnologies(pt.technologies.groups)).toBe(14);
-    expect(countTechnologies(en.technologies.groups)).toBe(14);
-    expect(Object.keys(TECHNOLOGIES)).toHaveLength(14);
+  it("exibe 15 tecnologias, contadas a partir dos dados", () => {
+    expect(countTechnologies(pt.technologies.groups)).toBe(15);
+    expect(countTechnologies(en.technologies.groups)).toBe(15);
+    expect(Object.keys(TECHNOLOGIES)).toHaveLength(15);
   });
 
   it("pt e en têm as mesmas tecnologias, na mesma ordem e nos mesmos grupos", () => {
@@ -43,21 +43,30 @@ describe("conteúdo (pt e en)", () => {
     );
   });
 
-  it("agrupa as tecnologias por área, na ordem combinada", () => {
-    expect(pt.technologies.groups.map((group) => group.name)).toEqual([
-      "Linguagens",
-      "Front-end",
-      "Back-end",
-      "Mobile",
-      "Ferramentas",
+  it("agrupa as tecnologias por tópico, na ordem combinada", () => {
+    expect(pt.technologies.groups.map((group) => [group.name, group.items])).toEqual([
+      ["Linguagens", ["javascript", "java", "python"]],
+      ["Banco de dados", ["sql", "postgresql"]],
+      ["Front-end", ["html", "css", "react", "react-router", "nextjs"]],
+      ["Back-end", ["nodejs", "nestjs"]],
+      ["Mobile", ["react-native"]],
+      ["Ferramentas", ["git", "github"]],
     ]);
     expect(en.technologies.groups.map((group) => group.name)).toEqual([
       "Languages",
-      "Front end",
-      "Back end",
+      "Databases",
+      "Front-end",
+      "Back-end",
       "Mobile",
       "Tools",
     ]);
+  });
+
+  it("toda tecnologia tem logo próprio e cor de marca no hover", () => {
+    for (const technology of Object.values(TECHNOLOGIES)) {
+      expect(technology.icon.path.length).toBeGreaterThan(0);
+      expect(technology.hoverClassName).toMatch(/^group-hover:text-tech-[a-z-]+$/);
+    }
   });
 
   it.each([
@@ -71,19 +80,13 @@ describe("conteúdo (pt e en)", () => {
     expect(journey.items.length).toBeGreaterThan(0);
   });
 
-  it("lista as soft skills que o Gabriel escolheu", () => {
-    expect(pt.softSkills.items.map((item) => item.name)).toEqual([
-      "Disciplina e responsabilidade",
-      "Trabalho em equipe",
-      "Comunicação",
-      "Dedicado e curioso",
-    ]);
-  });
-
-  it("lista os conhecimentos que o Gabriel escolheu", () => {
-    expect(pt.knowledge.items.map((item) => item.name)).toEqual([
-      "Suporte de TI",
-      "Microsoft 365",
+  it("Conhecimentos tem hard skills e soft skills, só os nomes", () => {
+    expect(pt.knowledge.title).toBe("Conhecimentos");
+    expect(pt.knowledge.hardSkills.title).toBe("Hard skills");
+    expect(pt.knowledge.softSkills.title).toBe("Soft skills");
+    expect(en.knowledge.hardSkills.title).toBe("Hard skills");
+    expect(en.knowledge.softSkills.title).toBe("Soft skills");
+    expect(pt.knowledge.hardSkills.items).toEqual([
       "Programação orientada a objetos",
       "Banco de dados e SQL",
       "APIs REST",
@@ -91,7 +94,30 @@ describe("conteúdo (pt e en)", () => {
       "Metodologias ágeis",
       "Testes automatizados",
       "Fluxo de trabalho com Git",
+      "Suporte de TI",
+      "Microsoft 365",
     ]);
+    expect(pt.knowledge.softSkills.items).toEqual([
+      "Disciplina e responsabilidade",
+      "Trabalho em equipe",
+      "Comunicação",
+      "Dedicado e curioso",
+    ]);
+    expect(en.knowledge.hardSkills.items).toHaveLength(pt.knowledge.hardSkills.items.length);
+    expect(en.knowledge.softSkills.items).toHaveLength(pt.knowledge.softSkills.items.length);
+    expect(JSON.stringify(pt.knowledge)).not.toMatch(/PREENCHER|situação/);
+  });
+
+  it("o hero não tem parágrafo de apoio e o Sobre tem um parágrafo e três fatos sem datas", () => {
+    expect(pt.hero).not.toHaveProperty("subtitle");
+    expect(pt.about.paragraphs).toHaveLength(1);
+    expect(pt.about.facts).toEqual([
+      { label: "Formação", value: "Sistemas de Informação, PUC-PR" },
+      { label: "Cidade", value: "Curitiba, PR" },
+      { label: "Idiomas", value: "Português e Inglês" },
+    ]);
+    expect(en.about.facts.map((fact) => fact.label)).toEqual(["Education", "City", "Languages"]);
+    expect(JSON.stringify(pt.about.facts)).not.toMatch(/d{4}/);
   });
 
   describe("Trajetória", () => {

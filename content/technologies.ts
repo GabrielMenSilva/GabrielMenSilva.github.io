@@ -7,51 +7,68 @@ import {
   siNestjs,
   siNextdotjs,
   siNodedotjs,
-  siOpenjdk,
   siPython,
   siReact,
-  siReactrouter,
   type SimpleIcon,
 } from "simple-icons";
 
+import { JAVA_ICON, MYSQL_ICON, POSTGRESQL_ICON, REACT_ROUTER_ICON } from "@/content/tech-icons";
+
 /**
- * Catálogo das tecnologias exibidas. Ícones do Simple Icons (CC0), renderizados como SVG
- * em Server Components (nenhum JS vai para o navegador). Os grupos e a ordem ficam no
- * dicionário de cada idioma (technologies.groups).
+ * Catálogo das tecnologias exibidas: nome, logo e cor da marca no hover.
+ * Logos do Simple Icons (CC0) e, onde ele não serve, do devicon (MIT, ver content/tech-icons.ts),
+ * renderizados como SVG em currentColor. Os grupos e a ordem ficam no dicionário de cada idioma.
  *
- * Java: a Oracle pediu a remoção da marca do Simple Icons; usamos o ícone do OpenJDK,
- * a implementação de referência aberta da plataforma Java.
+ * SQL: não existe logo de "SQL"; usamos o golfinho do MySQL, o banco que o Gabriel usou.
  * React Native: o projeto usa a mesma marca do React.
- * SQL: o logotipo do MySQL é largo e fica ilegível no tamanho do ícone; usamos um banco de
- * dados genérico preenchido (ícone "database" do Pictogrammers/Material Design Icons,
- * licença Apache 2.0), com o mesmo peso visual das marcas.
+ *
+ * `hoverClassName` é uma classe literal (o Tailwind precisa ver o nome no código) que aponta
+ * para o token de cor da marca em app/globals.css (--color-tech-*). Marcas escuras demais
+ * para o fundo escuro (GitHub, Next.js, o roxo do CSS) usam uma variante clara.
  */
-export type TechnologyIcon = Pick<SimpleIcon, "path">;
+export type TechnologyIcon = Pick<SimpleIcon, "path"> & {
+  /** Grade do desenho; o padrão do Simple Icons é 0 0 24 24. */
+  viewBox?: string;
+};
 
 export type Technology = {
   name: string;
   icon: TechnologyIcon;
-};
-
-const DATABASE_ICON: TechnologyIcon = {
-  path: "M12 3C7.58 3 4 4.79 4 7s3.58 4 8 4 8-1.79 8-4-3.58-4-8-4M4 9v3c0 2.21 3.58 4 8 4s8-1.79 8-4V9c0 2.21-3.58 4-8 4s-8-1.79-8-4m0 5v3c0 2.21 3.58 4 8 4s8-1.79 8-4v-3c0 2.21-3.58 4-8 4s-8-1.79-8-4",
+  hoverClassName: string;
 };
 
 export const TECHNOLOGIES = {
-  javascript: { name: "JavaScript", icon: siJavascript },
-  java: { name: "Java", icon: siOpenjdk },
-  python: { name: "Python", icon: siPython },
-  sql: { name: "SQL (MySQL)", icon: DATABASE_ICON },
-  html: { name: "HTML", icon: siHtml5 },
-  css: { name: "CSS", icon: siCss },
-  react: { name: "React", icon: siReact },
-  "react-router": { name: "React Router", icon: siReactrouter },
-  nextjs: { name: "Next.js", icon: siNextdotjs },
-  nodejs: { name: "Node.js", icon: siNodedotjs },
-  nestjs: { name: "NestJS", icon: siNestjs },
-  "react-native": { name: "React Native", icon: siReact },
-  git: { name: "Git", icon: siGit },
-  github: { name: "GitHub", icon: siGithub },
+  javascript: {
+    name: "JavaScript",
+    icon: siJavascript,
+    hoverClassName: "group-hover:text-tech-javascript",
+  },
+  java: { name: "Java", icon: JAVA_ICON, hoverClassName: "group-hover:text-tech-java" },
+  python: { name: "Python", icon: siPython, hoverClassName: "group-hover:text-tech-python" },
+  sql: { name: "SQL (MySQL)", icon: MYSQL_ICON, hoverClassName: "group-hover:text-tech-mysql" },
+  postgresql: {
+    name: "PostgreSQL",
+    icon: POSTGRESQL_ICON,
+    hoverClassName: "group-hover:text-tech-postgresql",
+  },
+  html: { name: "HTML", icon: siHtml5, hoverClassName: "group-hover:text-tech-html" },
+  css: { name: "CSS", icon: siCss, hoverClassName: "group-hover:text-tech-css" },
+  react: { name: "React", icon: siReact, hoverClassName: "group-hover:text-tech-react" },
+  "react-router": {
+    name: "React Router",
+    icon: REACT_ROUTER_ICON,
+    hoverClassName: "group-hover:text-tech-react-router",
+  },
+  nextjs: { name: "Next.js", icon: siNextdotjs, hoverClassName: "group-hover:text-tech-light" },
+  nodejs: { name: "Node.js", icon: siNodedotjs, hoverClassName: "group-hover:text-tech-nodejs" },
+  nestjs: { name: "NestJS", icon: siNestjs, hoverClassName: "group-hover:text-tech-nestjs" },
+  "react-native": {
+    name: "React Native",
+    icon: siReact,
+    hoverClassName: "group-hover:text-tech-react",
+  },
+  git: { name: "Git", icon: siGit, hoverClassName: "group-hover:text-tech-git" },
+  github: { name: "GitHub", icon: siGithub, hoverClassName: "group-hover:text-tech-light" },
 } as const satisfies Record<string, Technology>;
 
 export type TechnologyId = keyof typeof TECHNOLOGIES;

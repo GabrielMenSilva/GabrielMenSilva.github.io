@@ -196,6 +196,26 @@
   --color-button-secondary-hover: rgb(168 85 247 / 0.22);
   --animate-button-shine: button-shine 700ms var(--ease-button) 1 both;
 
+  /*
+   * Cor de marca de cada tecnologia (hover na seção Habilidades). Marcas escuras demais para
+   * o fundo usam --color-tech-light; o roxo do CSS é clareado para continuar legível.
+   */
+  --color-tech-javascript: #f7df1e;
+  --color-tech-java: #ea2d2e;
+  --color-tech-python: #4b8bbe;
+  --color-tech-mysql: #4479a1;
+  --color-tech-postgresql: #4169e1;
+  --color-tech-html: #e34f26;
+  --color-tech-css: color-mix(in srgb, #663399 55%, white);
+  --color-tech-react: #61dafb;
+  --color-tech-react-router: #f44250;
+  --color-tech-nodejs: #5fa04e;
+  --color-tech-nestjs: #e0234e;
+  --color-tech-git: #f05032;
+  --color-tech-light: #ffffff;
+  /* Ícone de tecnologia no hover: inclina -6°, cresce 15% e volta (uma vez). */
+  --animate-tech-pop: tech-pop 450ms var(--ease-button) 1;
+
   /* Movimento: um único momento orquestrado (nebulosa do hero) */
   --animate-nebula-in: nebula-in 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-rise-in: rise-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -254,6 +274,15 @@
     }
     to {
       transform: translateX(250%) skewX(-20deg);
+    }
+  }
+
+  @keyframes tech-pop {
+    40% {
+      transform: rotate(-6deg) scale(1.15);
+    }
+    to {
+      transform: rotate(0deg) scale(1);
     }
   }
 

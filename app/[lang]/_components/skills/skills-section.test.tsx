@@ -7,16 +7,15 @@ import { SkillsSection } from "./skills-section";
 
 function renderSkills(dictionary = pt) {
   return render(
-    <SkillsSection
-      technologies={dictionary.technologies}
-      knowledge={dictionary.knowledge}
-      softSkills={dictionary.softSkills}
-    />,
+    <SkillsSection technologies={dictionary.technologies} knowledge={dictionary.knowledge} />,
   );
 }
 
-function technologyList() {
-  return screen.getAllByRole("group").flatMap((group) => within(group).getAllByRole("listitem"));
+/** Grupos de tecnologia (os de conhecimentos têm id lista-*). */
+function technologyGroups() {
+  return screen
+    .getAllByRole("group")
+    .filter((group) => group.getAttribute("aria-labelledby")?.startsWith("grupo-"));
 }
 
 describe("SkillsSection", () => {
@@ -25,37 +24,57 @@ describe("SkillsSection", () => {
     expect(screen.getByRole("heading", { level: 2, name: "Habilidades" })).toBeInTheDocument();
   });
 
-  it("mostra as 14 tecnologias só com nome, sem texto de contexto", () => {
+  it("mostra as 15 tecnologias com logo (decorativo) e nome em texto", () => {
     renderSkills();
-    const items = technologyList();
-    expect(items).toHaveLength(14);
-    expect(items.map((item) => item.textContent)).toContain("React Native");
-    expect(screen.queryByText(/Onde usei/)).not.toBeInTheDocument();
-    expect(screen.queryByText(/tecnologias em \d+ grupos/)).not.toBeInTheDocument();
-    for (const item of items) expect(item.textContent).not.toMatch(/PREENCHER/);
+    const items = technologyGroups().flatMap((group) => within(group).getAllByRole("listitem"));
+    expect(items).toHaveLength(15);
+    for (const item of items) {
+      const icon = item.querySelector("svg");
+      expect(icon).toHaveAttribute("aria-hidden", "true");
+      expect(icon?.querySelector("path")?.getAttribute("d")).toBeTruthy();
+      expect(item.textContent?.trim().length).toBeGreaterThan(0);
+    }
+    expect(items.map((item) => item.textContent)).toContain("PostgreSQL");
+    expect(screen.queryByText(/Onde usei|PREENCHER/)).not.toBeInTheDocument();
   });
 
-  it("agrupa as tecnologias por área, com o nome do grupo como título", () => {
+  it("agrupa por tópico, com o rótulo do tópico como título", () => {
     renderSkills();
-    expect(screen.getAllByRole("group")).toHaveLength(5);
-    const backEnd = screen.getByRole("group", { name: "Back-end" });
+    expect(technologyGroups()).toHaveLength(6);
+    const databases = screen.getByRole("group", { name: "Banco de dados" });
     expect(
-      within(backEnd)
+      within(databases)
         .getAllByRole("listitem")
         .map((item) => item.textContent),
-    ).toEqual(["Node.js", "NestJS"]);
+    ).toEqual(["SQL (MySQL)", "PostgreSQL"]);
   });
 
-  it("usa os nomes de grupo do inglês na página em inglês", () => {
-    renderSkills(en);
-    expect(screen.getByRole("group", { name: "Tools" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { level: 2, name: "Skills" })).toBeInTheDocument();
+  it("o hover muda a cor do ícone e o movimento fica atrás de motion-safe", () => {
+    renderSkills();
+    const java = screen.getByText("Java").closest("li");
+    const icon = java?.querySelector("svg");
+    expect(java).toHaveClass("group");
+    expect(icon).toHaveClass("group-hover:text-tech-java");
+    expect(icon).toHaveClass("motion-safe:group-hover:animate-tech-pop");
+    expect(icon?.getAttribute("class")).not.toMatch(/(^|\s)group-hover:animate-/);
   });
 
-  it("traz conhecimentos e soft skills como pares nome → evidência", () => {
+  it("Conhecimentos tem as listas Hard skills e Soft skills, só com nomes", () => {
     renderSkills();
     expect(screen.getByRole("heading", { level: 3, name: "Conhecimentos" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { level: 3, name: "Soft skills" })).toBeInTheDocument();
-    expect(screen.getByText("Comunicação")).toBeInTheDocument();
+    const hard = screen.getByRole("group", { name: "Hard skills" });
+    const soft = screen.getByRole("group", { name: "Soft skills" });
+    expect(within(hard).getAllByRole("listitem")).toHaveLength(9);
+    expect(
+      within(soft)
+        .getAllByRole("listitem")
+        .map((item) => item.textContent),
+    ).toEqual(pt.knowledge.softSkills.items);
+  });
+
+  it("usa os nomes do inglês na página em inglês", () => {
+    renderSkills(en);
+    expect(screen.getByRole("group", { name: "Databases" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 3, name: "Knowledge" })).toBeInTheDocument();
   });
 });

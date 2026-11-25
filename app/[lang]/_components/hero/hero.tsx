@@ -46,19 +46,13 @@ export function Hero({ hero }: HeroProps) {
             />
           </h1>
 
-          <div className="flex flex-col items-center motion-safe:animate-rise-in">
-            <p className="mt-6 max-w-copy text-base text-pretty text-foreground/85 text-halo sm:text-lg">
-              {hero.subtitle}
-            </p>
-
-            <div className="mt-9 flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center">
-              <HeroCta href={`#${SECTION_IDS.projects}`} variant="primary">
-                {hero.primaryCta}
-              </HeroCta>
-              <HeroCta href={`#${SECTION_IDS.contact}`} variant="secondary">
-                {hero.secondaryCta}
-              </HeroCta>
-            </div>
+          <div className="mt-8 flex w-full flex-col items-stretch gap-3 motion-safe:animate-rise-in sm:mt-10 sm:w-auto sm:flex-row sm:items-center">
+            <HeroCta href={`#${SECTION_IDS.projects}`} variant="primary">
+              {hero.primaryCta}
+            </HeroCta>
+            <HeroCta href={`#${SECTION_IDS.contact}`} variant="secondary">
+              {hero.secondaryCta}
+            </HeroCta>
           </div>
         </div>
       </div>

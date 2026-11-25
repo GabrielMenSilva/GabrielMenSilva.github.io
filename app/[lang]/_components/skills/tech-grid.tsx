@@ -1,5 +1,6 @@
 import type { Dictionary } from "@/content/schema";
 import { isTechnologyId, TECHNOLOGIES } from "@/content/technologies";
+import { cn } from "@/lib/utils";
 
 import { TechIcon } from "./tech-icon";
 
@@ -16,7 +17,10 @@ function toSlug(text: string): string {
 /**
  * Tecnologias por área, uma linha por grupo separada por divisória: o nome do grupo à esquerda
  * e os itens (ícone + nome) numa grade de colunas fixas, para que os nomes fiquem alinhados
- * entre os grupos e dê para ler tudo de relance. Sem cartões nem movimento.
+ * entre os grupos e dê para ler tudo de relance. Sem cartões.
+ *
+ * Hover (o variant hover do Tailwind já exige @media (hover: hover)): o ícone troca do tom
+ * apagado para a cor da marca e dá um "pop" curto (só com motion-safe); o nome clareia.
  */
 export function TechGrid({ groups }: TechGridProps) {
   return (
@@ -41,12 +45,18 @@ export function TechGrid({ groups }: TechGridProps) {
                 if (!isTechnologyId(id)) return [];
                 const technology = TECHNOLOGIES[id];
                 return [
-                  <li key={id} className="flex items-center gap-2.5 font-semibold">
+                  <li key={id} className="group flex items-center gap-2.5 font-semibold">
                     <TechIcon
                       icon={technology.icon}
-                      className="size-5 shrink-0 text-muted-foreground"
+                      className={cn(
+                        "size-5 shrink-0 text-muted-foreground transition-colors duration-200 ease-button",
+                        technology.hoverClassName,
+                        "motion-safe:group-hover:animate-tech-pop",
+                      )}
                     />
-                    {technology.name}
+                    <span className="text-foreground/80 transition-colors duration-200 ease-button group-hover:text-foreground">
+                      {technology.name}
+                    </span>
                   </li>,
                 ];
               })}
