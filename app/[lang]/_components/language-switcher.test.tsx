@@ -49,6 +49,19 @@ describe("LanguageSwitcher", () => {
     expect(screen.getByRole("link", { name: /Inglês/ })).toHaveAttribute("href", "/en/#projetos");
   });
 
+  it("prefere a seção ativa do scroll-spy ao hash da URL", () => {
+    window.location.hash = "#sobre";
+    render(
+      <LanguageSwitcher
+        currentLocale="pt"
+        labels={pt.ui.languages}
+        groupLabel={pt.ui.languageSwitcher}
+        activeSectionId="trajetoria"
+      />,
+    );
+    expect(screen.getByRole("link", { name: /Inglês/ })).toHaveAttribute("href", "/en/#trajetoria");
+  });
+
   it("atualiza o link quando o usuário navega para outra seção", () => {
     renderSwitcher();
     act(() => {

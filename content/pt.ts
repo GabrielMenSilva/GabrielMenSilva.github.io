@@ -14,11 +14,10 @@ export const pt: Dictionary = {
   },
 
   ui: {
-    skipToContent: "Pular para o conteúdo",
+    skipToContent: "Ir para o conteúdo",
     primaryNavigation: "Navegação principal",
     openMenu: "Abrir menu",
     closeMenu: "Fechar menu",
-    toggleTheme: "Alternar tema claro e escuro",
     languageSwitcher: "Idioma",
     languages: {
       pt: { short: "PT", name: "Português" },
@@ -28,10 +27,12 @@ export const pt: Dictionary = {
     opensInNewTab: "(abre em nova aba)",
     downloadResume: "Baixar currículo",
     nav: {
+      home: "Início",
       about: "Sobre",
       skills: "Habilidades",
       projects: "Projetos",
-      contact: "Contatos",
+      journey: "Trajetória",
+      contact: "Contato",
     },
   },
 

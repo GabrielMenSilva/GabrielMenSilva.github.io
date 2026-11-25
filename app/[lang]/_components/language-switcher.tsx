@@ -14,6 +14,11 @@ type LanguageSwitcherProps = {
   labels: Dictionary["ui"]["languages"];
   /** Rótulo acessível do grupo. */
   groupLabel: string;
+  /**
+   * Seção ativa no scroll-spy. Tem prioridade sobre o hash da URL: quem rolou até Projetos
+   * sem clicar no menu também continua em Projetos ao trocar de idioma.
+   */
+  activeSectionId?: string | null;
 };
 
 /**
@@ -21,12 +26,18 @@ type LanguageSwitcherProps = {
  * atual (hash). É um <a> comum: trocar de root layout recarrega a página de qualquer forma,
  * e sem JavaScript o link continua funcionando (só sem o hash).
  */
-export function LanguageSwitcher({ currentLocale, labels, groupLabel }: LanguageSwitcherProps) {
-  const hash = useLocationHash();
+export function LanguageSwitcher({
+  currentLocale,
+  labels,
+  groupLabel,
+  activeSectionId = null,
+}: LanguageSwitcherProps) {
+  const locationHash = useLocationHash();
+  const hash = activeSectionId ? `#${activeSectionId}` : locationHash;
 
   return (
     <nav aria-label={groupLabel}>
-      <ul className="flex items-center rounded-full border border-border p-0.5">
+      <ul className="flex items-center rounded-md border border-nav-border p-0.5 font-mono">
         {LOCALES.map((locale) => {
           const isCurrent = locale === currentLocale;
           return (
@@ -37,10 +48,11 @@ export function LanguageSwitcher({ currentLocale, labels, groupLabel }: Language
                 lang={HTML_LANG[locale]}
                 aria-current={isCurrent ? "page" : undefined}
                 className={cn(
-                  "flex h-9 min-w-11 items-center justify-center rounded-full px-2 text-label font-semibold transition-colors",
+                  "flex h-9 min-w-11 items-center justify-center rounded-sm px-2 text-label font-medium transition-colors",
+                  "outline-none focus-visible:ring-2 focus-visible:ring-glow",
                   isCurrent
-                    ? "bg-primary text-primary-foreground"
-                    : "text-muted-foreground hover:bg-accent hover:text-accent-foreground",
+                    ? "bg-nav-active text-nav-foreground shadow-nav-active"
+                    : "text-nav-muted hover:text-nav-foreground",
                 )}
               >
                 {labels[locale].short}

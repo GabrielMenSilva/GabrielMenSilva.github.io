@@ -17,7 +17,6 @@ export const en: Dictionary = {
     primaryNavigation: "Main navigation",
     openMenu: "Open menu",
     closeMenu: "Close menu",
-    toggleTheme: "Toggle light and dark theme",
     languageSwitcher: "Language",
     languages: {
       pt: { short: "PT", name: "Portuguese" },
@@ -27,9 +26,11 @@ export const en: Dictionary = {
     opensInNewTab: "(opens in a new tab)",
     downloadResume: "Download résumé",
     nav: {
+      home: "Home",
       about: "About",
       skills: "Skills",
       projects: "Projects",
+      journey: "Journey",
       contact: "Contact",
     },
   },

@@ -127,6 +127,8 @@
    * Escala 1.25 a partir de 17px: 14 · 17 · 21 · 26.5 · 33 · 41 · 52 (+ clamps de destaque).
    */
   --font-sans: var(--font-mona), ui-sans-serif, system-ui, sans-serif;
+  /* Mono (Fira Code): rótulos pequenos e o caminho da seção atual na barra (~/sobre). */
+  --font-mono: var(--font-fira), ui-monospace, "SFMono-Regular", Consolas, monospace;
   --text-label: 0.875rem;
   --text-label--line-height: 1.4;
   --text-body: 1.0625rem;
@@ -158,6 +160,32 @@
   --container-copy: 42rem;
   --container-headline: 17ch;
   --spacing-header: 4rem;
+  /* Altura da barra de navegação fixa (também o scroll-padding das âncoras). */
+  --spacing-nav: 4.25rem;
+  /* Primeira dobra descontando a barra fixa. */
+  --spacing-hero-min: calc(100svh - var(--spacing-nav));
+
+  /*
+   * Barra de navegação (vidro fosco violeta). Cores fixas: a barra é sempre escura.
+   * nav-glass-solid é o fallback sem backdrop-filter (quase opaco, mantém o contraste).
+   */
+  --color-nav-glass: rgb(10 8 20 / 0.85);
+  --color-nav-glass-solid: rgb(10 8 20 / 0.97);
+  --color-nav-border: rgb(168 85 247 / 0.15);
+  --color-nav-foreground: #ffffff;
+  /* Texto secundário da barra (~/secao): AA mesmo com fundo claro passando atrás do vidro. */
+  --color-nav-muted: #c4bdd6;
+  --color-nav-active: rgb(168 85 247 / 0.1);
+  --color-nav-active-ring: rgb(168 85 247 / 0.18);
+  --color-nav-overlay: rgb(5 4 10 / 0.6);
+  --color-violet-light: #a855f7;
+  --blur-nav: 14px;
+  --radius-nav-item: 14px;
+  --shadow-nav-sheen: 0 0 12px #a855f7;
+  --shadow-nav-underline: 0 0 8px rgb(168 85 247 / 0.5);
+  --shadow-nav-active: inset 0 0 0 1px rgb(168 85 247 / 0.18);
+  /* Linha de brilho que percorre a base da barra. */
+  --animate-nav-sheen: nav-sheen 8s linear infinite;
 
   /* Movimento: um único momento orquestrado (nebulosa do hero) */
   --animate-nebula-in: nebula-in 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -191,6 +219,19 @@
     to {
       opacity: 1;
       transform: scale(1) rotate(0deg);
+    }
+  }
+
+  /*
+   * A linha tem 30% da largura da barra: vai de -100% (fora, à esquerda) a 100/30 da própria
+   * largura (fora, à direita). Só transform, sem layout.
+   */
+  @keyframes nav-sheen {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(333.34%);
     }
   }
 
@@ -240,6 +281,15 @@
   contain-intrinsic-size: auto 100svh;
 }
 
+/* Fundo de vidro da barra; sem suporte a backdrop-filter, vira quase opaco. */
+@utility bg-nav-glass {
+  background-color: var(--color-nav-glass);
+
+  @supports not (backdrop-filter: blur(1px)) {
+    background-color: var(--color-nav-glass-solid);
+  }
+}
+
 /* Distância da base que respeita a barra de gestos/notch (iOS). */
 @utility bottom-safe {
   bottom: max(1.5rem, calc(env(safe-area-inset-bottom) + 0.75rem));
@@ -269,7 +319,7 @@
   html {
     color-scheme: light;
     scroll-behavior: smooth;
-    scroll-padding-top: 6rem;
+    scroll-padding-top: var(--spacing-nav);
     -webkit-text-size-adjust: 100%;
   }
 

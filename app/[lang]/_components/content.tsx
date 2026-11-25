@@ -31,7 +31,7 @@ export function Content({ locale, dictionary }: ContentProps) {
         {ui.skipToContent}
       </a>
 
-      <SiteHeader locale={locale} ui={ui} hasResume={HAS_RESUME} />
+      <SiteHeader locale={locale} ui={ui} />
 
       <main id={MAIN_ID} tabIndex={-1} className="outline-none">
         <Hero hero={dictionary.hero} />

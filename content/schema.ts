@@ -16,11 +16,16 @@ export const imageSchema = z.object({
   height: z.number().int().positive(),
 });
 
-/** Itens do menu principal (Habilidades leva à seção Tecnologias, início do bloco de habilidades). */
+/**
+ * Itens do menu principal, na ordem das seções. Conhecimentos e soft skills ficam dentro de
+ * Habilidades. O rótulo também vira o caminho mostrado na barra ("~/sobre", "~/about").
+ */
 const navSchema = z.object({
+  home: nonEmpty,
   about: nonEmpty,
   skills: nonEmpty,
   projects: nonEmpty,
+  journey: nonEmpty,
   contact: nonEmpty,
 });
 
@@ -29,7 +34,6 @@ const uiSchema = z.object({
   primaryNavigation: nonEmpty,
   openMenu: nonEmpty,
   closeMenu: nonEmpty,
-  toggleTheme: nonEmpty,
   languageSwitcher: nonEmpty,
   /** Rótulo curto e nome completo de cada idioma, na língua da página atual. */
   languages: z.object({

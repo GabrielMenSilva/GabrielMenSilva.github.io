@@ -21,7 +21,7 @@ export function Hero({ hero }: HeroProps) {
     <section
       id={SECTION_IDS.hero}
       aria-labelledby={HEADING_ID}
-      className="dark relative isolate flex min-h-svh flex-col overflow-hidden bg-background text-foreground"
+      className="dark relative isolate flex min-h-hero-min flex-col overflow-hidden bg-background text-foreground"
     >
       <HeroScene
         description={hero.sceneDescription}
@@ -29,7 +29,7 @@ export function Hero({ hero }: HeroProps) {
         playLabel={hero.playAnimation}
       />
 
-      <div className="relative mx-auto flex w-full max-w-page flex-1 flex-col items-center px-4 pt-28 pb-32 text-center sm:px-6 sm:pt-32 md:justify-center md:pt-24 lg:px-8">
+      <div className="relative mx-auto flex w-full max-w-page flex-1 flex-col items-center px-4 pt-14 pb-32 text-center sm:px-6 sm:pt-16 md:justify-center md:pt-10 lg:px-8">
         <div className="relative flex flex-col items-center">
           <div
             aria-hidden="true"

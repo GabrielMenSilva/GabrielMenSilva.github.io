@@ -35,7 +35,7 @@ function Ledger({ id, title, intro, rows }: LedgerProps) {
   if (publishableRows.length === 0) return null;
 
   return (
-    <div id={id} className="scroll-mt-28">
+    <div id={id}>
       <h3 className="text-h3 font-extrabold font-stretch-expanded">{title}</h3>
       <p className="mt-2 max-w-copy text-pretty text-muted-foreground">{intro}</p>
       <dl className="mt-6 divide-y divide-border border-y border-border">

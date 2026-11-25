@@ -12,14 +12,41 @@ export const SECTION_IDS = {
   contact: "contato",
 } as const;
 
-export type NavItem = { id: string; href: `#${string}`; label: string };
+export type NavItem = {
+  id: string;
+  href: `#${string}`;
+  label: string;
+  /** Caminho mostrado na barra quando a seção está ativa ("~/sobre", "~/about"). */
+  path: string;
+};
 
-/** Itens do menu principal, na ordem das seções. */
+const DIACRITICS = /\p{Diacritic}/gu;
+const NON_SLUG_CHARACTERS = /[^a-z0-9]+/g;
+
+/** "Trajetória" → "~/trajetoria": o caminho segue o idioma da página. */
+export function toSectionPath(label: string): string {
+  const slug = label
+    .normalize("NFD")
+    .replace(DIACRITICS, "")
+    .toLowerCase()
+    .replace(NON_SLUG_CHARACTERS, "-");
+  return `~/${slug}`;
+}
+
+/** Itens do menu principal, na ordem das seções (6 links). */
 export function getNavItems(nav: Dictionary["ui"]["nav"]): NavItem[] {
-  return [
-    { id: SECTION_IDS.about, href: `#${SECTION_IDS.about}`, label: nav.about },
-    { id: SECTION_IDS.skills, href: `#${SECTION_IDS.skills}`, label: nav.skills },
-    { id: SECTION_IDS.projects, href: `#${SECTION_IDS.projects}`, label: nav.projects },
-    { id: SECTION_IDS.contact, href: `#${SECTION_IDS.contact}`, label: nav.contact },
+  const entries: [string, string][] = [
+    [SECTION_IDS.hero, nav.home],
+    [SECTION_IDS.about, nav.about],
+    [SECTION_IDS.skills, nav.skills],
+    [SECTION_IDS.projects, nav.projects],
+    [SECTION_IDS.journey, nav.journey],
+    [SECTION_IDS.contact, nav.contact],
   ];
+  return entries.map(([id, label]) => ({
+    id,
+    href: `#${id}`,
+    label,
+    path: toSectionPath(label),
+  }));
 }
