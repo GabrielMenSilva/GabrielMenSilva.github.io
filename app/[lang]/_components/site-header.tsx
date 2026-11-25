@@ -15,15 +15,23 @@ import { ThemeToggle } from "./theme-toggle";
 type SiteHeaderProps = {
   locale: Locale;
   ui: Dictionary["ui"];
+  /** Se o PDF do currículo existe (ver lib/resume.ts); sem ele, o botão não aparece. */
+  hasResume: boolean;
 };
 
 /**
  * Navbar flutuante em pílula: monograma, links (com a seção atual marcada),
  * idioma, tema e currículo. Fica sobre o hero e acompanha a rolagem.
  */
-export function SiteHeader({ locale, ui }: SiteHeaderProps) {
+export function SiteHeader({ locale, ui, hasResume }: SiteHeaderProps) {
   const navItems = getNavItems(ui.nav);
-  const resumeHref = withBasePath(PROFILE.resumePath);
+  const resume = hasResume
+    ? {
+        href: withBasePath(PROFILE.resumePath),
+        label: ui.downloadResume,
+        downloadName: PROFILE.resumeDownloadName,
+      }
+    : null;
 
   return (
     <header className="fixed inset-x-0 top-3 z-40 px-3 sm:top-4">
@@ -46,22 +54,22 @@ export function SiteHeader({ locale, ui }: SiteHeaderProps) {
             groupLabel={ui.languageSwitcher}
           />
           <ThemeToggle label={ui.toggleTheme} />
-          <a
-            href={resumeHref}
-            download={PROFILE.resumeDownloadName}
-            className="hidden h-11 items-center gap-2 rounded-full border border-border bg-secondary px-5 text-label font-semibold text-secondary-foreground transition-colors hover:border-glow lg:inline-flex"
-          >
-            <Download className="size-4" aria-hidden="true" />
-            {ui.downloadResume}
-          </a>
+          {resume ? (
+            <a
+              href={resume.href}
+              download={resume.downloadName}
+              className="hidden h-11 items-center gap-2 rounded-full border border-border bg-secondary px-5 text-label font-semibold text-secondary-foreground transition-colors hover:border-glow lg:inline-flex"
+            >
+              <Download className="size-4" aria-hidden="true" />
+              {resume.label}
+            </a>
+          ) : null}
           <MobileNav
             items={navItems}
             navLabel={ui.primaryNavigation}
             openLabel={ui.openMenu}
             closeLabel={ui.closeMenu}
-            resumeHref={resumeHref}
-            resumeLabel={ui.downloadResume}
-            resumeDownloadName={PROFILE.resumeDownloadName}
+            resume={resume}
           />
         </div>
       </div>

@@ -19,7 +19,7 @@ const JOB_SEEKING = [
 ];
 
 function technologyIds(dictionary: Dictionary): string[] {
-  return dictionary.technologies.groups.flatMap((group) => group.items.map((item) => item.id));
+  return dictionary.technologies.groups.flatMap((group) => group.items);
 }
 
 describe("conteúdo (pt e en)", () => {
@@ -43,14 +43,21 @@ describe("conteúdo (pt e en)", () => {
     );
   });
 
-  it("tecnologias de projetos pessoais dizem isso e pedem nome e link", () => {
-    const personal = ["nodejs", "nestjs", "nextjs", "react-router", "react-native", "git"];
-    const usageById = new Map(
-      pt.technologies.groups.flatMap((group) => group.items.map((item) => [item.id, item.usage])),
-    );
-    for (const id of personal) {
-      expect(usageById.get(id)).toMatch(/^Em projetos pessoais\. \[PREENCHER:/);
-    }
+  it("agrupa as tecnologias por área, na ordem combinada", () => {
+    expect(pt.technologies.groups.map((group) => group.name)).toEqual([
+      "Linguagens",
+      "Front-end",
+      "Back-end",
+      "Mobile",
+      "Ferramentas",
+    ]);
+    expect(en.technologies.groups.map((group) => group.name)).toEqual([
+      "Languages",
+      "Front end",
+      "Back end",
+      "Mobile",
+      "Tools",
+    ]);
   });
 
   it.each([
@@ -75,6 +82,8 @@ describe("conteúdo (pt e en)", () => {
 
   it("lista os conhecimentos que o Gabriel escolheu", () => {
     expect(pt.knowledge.items.map((item) => item.name)).toEqual([
+      "Suporte de TI",
+      "Microsoft 365",
       "Programação orientada a objetos",
       "Banco de dados e SQL",
       "APIs REST",
@@ -89,13 +98,13 @@ describe("conteúdo (pt e en)", () => {
     const ids = (dictionary: Dictionary) => dictionary.journey.items.map((item) => item.id);
     const byId = (id: string) => pt.journey.items.find((item) => item.id === id);
 
-    it("tem tudo do currículo e o certificado, em ordem cronológica", () => {
+    it("tem tudo do currículo e o certificado, do mais recente para o mais antigo", () => {
       expect(ids(pt)).toEqual([
-        "jovem-aprendiz",
-        "servico-militar",
         "puc-pr",
         "cohapar",
         "certificado-puc-eats",
+        "servico-militar",
+        "jovem-aprendiz",
       ]);
       expect(ids(en)).toEqual(ids(pt));
     });
@@ -103,8 +112,9 @@ describe("conteúdo (pt e en)", () => {
     it("usa as datas do currículo e deixa [PREENCHER] no que não está nele", () => {
       expect(byId("jovem-aprendiz")?.period).toBe("2022 a 2023");
       expect(byId("servico-militar")?.period).toBe("2024 a 2025");
-      expect(byId("puc-pr")?.period).toMatch(/março de 2026.*novembro de 2029/);
-      expect(byId("cohapar")?.period).toMatch(/^2026 \(\[PREENCHER:/);
+      expect(byId("puc-pr")?.period).toBe("Desde março de 2026");
+      expect(byId("puc-pr")?.highlights).toContain("Previsão de conclusão: novembro de 2029");
+      expect(byId("cohapar")?.period).toBe("Março a setembro de 2026");
       expect(byId("certificado-puc-eats")?.period).toMatch(/^\[PREENCHER:/);
     });
 
@@ -122,10 +132,7 @@ describe("conteúdo (pt e en)", () => {
         groups: [
           {
             name: "X",
-            items: [
-              { id: "cobol", usage: "x" },
-              { id: "git", usage: "x" },
-            ],
+            items: ["cobol", "git"],
           },
         ],
       },
@@ -139,10 +146,7 @@ describe("conteúdo (pt e en)", () => {
         groups: [
           {
             name: "X",
-            items: [
-              { id: "git", usage: "x" },
-              { id: "git", usage: "y" },
-            ],
+            items: ["git", "git"],
           },
         ],
       },

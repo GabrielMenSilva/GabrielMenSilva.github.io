@@ -1,10 +1,12 @@
 import type { Dictionary } from "@/content/schema";
 import type { Locale } from "@/lib/i18n";
+import { HAS_RESUME } from "@/lib/resume";
 
 import { AboutSection } from "./about-section";
+import { ContactSection } from "./contact-section";
 import { Hero } from "./hero/hero";
-import { SECTION_IDS } from "./nav-items";
-import { Section } from "./section";
+import { JourneySection } from "./journey-section";
+import { ProjectsSection } from "./projects/projects-section";
 import { SiteFooter } from "./site-footer";
 import { SiteHeader } from "./site-header";
 import { SkillsSection } from "./skills/skills-section";
@@ -16,10 +18,7 @@ type ContentProps = {
   dictionary: Dictionary;
 };
 
-/**
- * Composição da página: navbar, seções na ordem do plano e rodapé.
- * Etapa A pronta (Sobre e Habilidades); Projetos e Contato ainda são cascas (etapas B e C).
- */
+/** Composição da página: navbar, seções na ordem de leitura e rodapé. */
 export function Content({ locale, dictionary }: ContentProps) {
   const { ui } = dictionary;
 
@@ -32,26 +31,27 @@ export function Content({ locale, dictionary }: ContentProps) {
         {ui.skipToContent}
       </a>
 
-      <SiteHeader locale={locale} ui={ui} />
+      <SiteHeader locale={locale} ui={ui} hasResume={HAS_RESUME} />
 
       <main id={MAIN_ID} tabIndex={-1} className="outline-none">
         <Hero hero={dictionary.hero} />
-        <AboutSection about={dictionary.about} opensInNewTab={ui.opensInNewTab} />
+        <AboutSection
+          about={dictionary.about}
+          opensInNewTab={ui.opensInNewTab}
+          hasResume={HAS_RESUME}
+        />
         <SkillsSection
           technologies={dictionary.technologies}
           knowledge={dictionary.knowledge}
           softSkills={dictionary.softSkills}
         />
-        <Section
-          id={SECTION_IDS.projects}
-          title={dictionary.projects.title}
-          intro={dictionary.projects.intro}
-        >
-          {null}
-        </Section>
-        <Section id={SECTION_IDS.contact} title={dictionary.contact.title}>
-          {null}
-        </Section>
+        <ProjectsSection projects={dictionary.projects} opensInNewTab={ui.opensInNewTab} />
+        <JourneySection journey={dictionary.journey} opensInNewTab={ui.opensInNewTab} />
+        <ContactSection
+          contact={dictionary.contact}
+          opensInNewTab={ui.opensInNewTab}
+          hasResume={HAS_RESUME}
+        />
       </main>
 
       <SiteFooter footer={dictionary.footer} ui={ui} />

@@ -15,7 +15,7 @@ const DICTIONARIES: Record<Locale, Dictionary> = { pt, en };
  * e nenhuma aparece duas vezes (a contagem exibida é calculada a partir desta lista).
  */
 export function assertTechnologiesAreValid(dictionary: Dictionary, label: string): void {
-  const ids = dictionary.technologies.groups.flatMap((group) => group.items.map((item) => item.id));
+  const ids = dictionary.technologies.groups.flatMap((group) => group.items);
   const unknown = ids.filter((id) => !isTechnologyId(id));
   if (unknown.length > 0) {
     throw new Error(

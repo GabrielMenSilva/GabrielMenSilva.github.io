@@ -52,7 +52,7 @@ const metaSchema = z.object({
 const heroSchema = z.object({
   /** Cargo usado nos dados estruturados (schema.org jobTitle). */
   role: nonEmpty,
-  /** Linha acima da frase: "Nome · Cargo". */
+  /** Linha acima da frase: o nome. */
   eyebrow: nonEmpty,
   /** Frase de efeito sobre o planeta (texto principal do h1). */
   headline: nonEmpty,
@@ -76,8 +76,8 @@ const aboutSchema = z.object({
 });
 
 /**
- * Trajetória: fatos reais em ordem cronológica (currículo e certificado).
- * `kind` diz o que o item é (trabalho, formação ou reconhecimento) e vira o ícone/rótulo na UI.
+ * Trajetória: fatos reais do currículo e do certificado, do mais recente para o mais antigo.
+ * `kind` diz o que o item é (trabalho, formação ou reconhecimento).
  */
 const journeyItemSchema = z.object({
   id: nonEmpty,
@@ -94,24 +94,16 @@ const journeyItemSchema = z.object({
 const journeySchema = z.object({
   title: nonEmpty,
   intro: nonEmpty,
-  kindLabels: z.object({ work: nonEmpty, education: nonEmpty, award: nonEmpty }),
   items: z.array(journeyItemSchema).min(1),
 });
 
-/** Tecnologia exibida: id do catálogo (content/technologies.ts) + onde foi usada (hard skill com contexto). */
-const technologyUsageSchema = z.object({
-  id: nonEmpty,
-  usage: nonEmpty,
-});
-
+/**
+ * Tecnologias agrupadas por área. Cada item é só o id do catálogo (content/technologies.ts):
+ * a seção mostra ícone e nome, sem texto de contexto.
+ */
 const technologiesSchema = z.object({
   title: nonEmpty,
-  /** Frase com a contagem calculada: "{count}" e "{groups}" são substituídos no render. */
-  countTemplate: nonEmpty.includes("{count}"),
-  usageLabel: nonEmpty,
-  groups: z
-    .array(z.object({ name: nonEmpty, items: z.array(technologyUsageSchema).min(1) }))
-    .min(1),
+  groups: z.array(z.object({ name: nonEmpty, items: z.array(nonEmpty).min(1) })).min(1),
 });
 
 const knowledgeSchema = z.object({
@@ -135,7 +127,11 @@ export const projectSchema = z.object({
   stack: z.array(nonEmpty).min(1),
   result: nonEmpty,
   image: imageSchema,
-  isFeatured: z.boolean(),
+  /**
+   * Peso na seção: "featured" (um só, cartão largo), "standard" (cartão com captura)
+   * ou "compact" (linha na lista "Também fiz", sem imagem).
+   */
+  prominence: z.enum(["featured", "standard", "compact"]),
   links: z.object({
     code: z.url().optional(),
     demo: z.url().optional(),
@@ -162,14 +158,21 @@ const projectsSchema = z.object({
     demo: nonEmpty,
     award: nonEmpty,
     viewCertificate: nonEmpty,
+    moreProjects: nonEmpty,
+    allOnGithub: nonEmpty,
   }),
   /** 3 a 10: os projetos pessoais (Node.js, NestJS, Next.js, React Native) ainda vão entrar. */
-  items: z.array(projectSchema).min(3).max(10),
+  items: z
+    .array(projectSchema)
+    .min(3)
+    .max(10)
+    .refine((items) => items.filter((item) => item.prominence === "featured").length === 1, {
+      message: "Exatamente um projeto deve ter prominence: featured.",
+    }),
 });
 
 const contactSchema = z.object({
-  title: nonEmpty,
-  /** Frase do marquee gigante (só contato, sem status de disponibilidade). */
+  /** Título visível da seção (só contato, sem status de disponibilidade). */
   marquee: nonEmpty,
   text: nonEmpty,
   emailLabel: nonEmpty,

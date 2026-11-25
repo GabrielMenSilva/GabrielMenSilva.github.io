@@ -141,10 +141,6 @@
   --text-hero: clamp(2.1rem, 1.2rem + 4vw, 4.6rem);
   --text-hero--line-height: 1.02;
   --text-hero--letter-spacing: -0.025em;
-  /* Título fixo da seção Habilidades (o maior texto depois do hero). */
-  --text-giant: clamp(3rem, 0.6rem + 8.4vw, 8.5rem);
-  --text-giant--line-height: 0.88;
-  --text-giant--letter-spacing: -0.035em;
   --text-micro: 0.625rem;
   --text-micro--line-height: 1.15;
 
@@ -162,8 +158,6 @@
   --container-copy: 42rem;
   --container-headline: 17ch;
   --spacing-header: 4rem;
-  /* Uma tela de altura (seção Habilidades: título fixo + colunas sobrepostas). */
-  --spacing-screen: 100svh;
 
   /* Movimento: um único momento orquestrado (nebulosa do hero) */
   --animate-nebula-in: nebula-in 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -254,42 +248,6 @@
 /* Esmaece topo e base (cápsula da chamada para rolar). */
 @utility mask-fade-y {
   mask-image: linear-gradient(to bottom, transparent, #000 30%, #000 70%, transparent);
-}
-
-/*
- * Parallax das colunas da seção Habilidades. As classes não fazem nada por padrão:
- * só animam em tela grande, com suporte a scroll-driven animations e sem movimento reduzido.
- * "lead" sobe mais rápido que a rolagem; "lag", mais devagar. Animação ligada à rolagem
- * (não toca sozinha), apenas transform.
- */
-@layer components {
-  .parallax-lead {
-    --parallax-shift: 7rem;
-  }
-
-  .parallax-lag {
-    --parallax-shift: -7rem;
-  }
-
-  @media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      .parallax-lead,
-      .parallax-lag {
-        animation: parallax-shift linear both;
-        animation-timeline: view();
-        animation-range: cover;
-      }
-    }
-  }
-}
-
-@keyframes parallax-shift {
-  from {
-    translate: 0 var(--parallax-shift);
-  }
-  to {
-    translate: 0 calc(var(--parallax-shift) * -1);
-  }
 }
 
 /* Campo de estrelas discreto (só no tema escuro) */

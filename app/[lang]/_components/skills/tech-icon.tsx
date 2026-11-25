@@ -1,11 +1,11 @@
-import type { SimpleIcon } from "simple-icons";
+import type { TechnologyIcon } from "@/content/technologies";
 
 type TechIconProps = {
-  icon: SimpleIcon;
+  icon: TechnologyIcon;
   className?: string;
 };
 
-/** Ícone de marca (Simple Icons, viewBox 24×24) em cor única, herdada do texto. Decorativo. */
+/** Ícone de tecnologia (viewBox 24×24, preenchido) em cor única, herdada do texto. Decorativo. */
 export function TechIcon({ icon, className }: TechIconProps) {
   return (
     <svg

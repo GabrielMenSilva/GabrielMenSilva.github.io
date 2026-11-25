@@ -17,7 +17,7 @@ Portfólio profissional de Gabriel Men Silva (estudante de SI na PUC-PR) para re
 
 ## Commands
 - `npm run dev` — servidor local (porta 3000)
-- `npm run build` — export estático em `out/`
+- `npm run build` — export estático em `out/`; em seguida roda `verify:export` (lista o que ficou escondido e bloqueia `[PREENCHER]` visível, contato incompleto e link para currículo inexistente)
 - `npm run preview` — serve `out/` localmente
 - `npm run type-check` — `next typegen && tsc --noEmit`
 - `npm run lint` · `npm run format`

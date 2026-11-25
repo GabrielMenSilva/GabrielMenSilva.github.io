@@ -7,10 +7,10 @@ import type { Dictionary } from "@/content/schema";
  */
 export const pt: Dictionary = {
   meta: {
-    title: "Gabriel Men Silva | Desenvolvedor Full-Stack em formação",
+    title: "Gabriel Men Silva | Estudante de Sistemas de Informação",
     description:
-      "Portfólio de Gabriel Men Silva, estudante de Sistemas de Informação na PUC-PR e desenvolvedor Full Stack em formação. Projetos web e aplicações em Python e Java.",
-    ogImageAlt: "Gabriel Men Silva, desenvolvedor full-stack em formação",
+      "Portfólio de Gabriel Men Silva, estudante de Sistemas de Informação na PUC-PR, em Curitiba. Projetos em HTML, CSS, JavaScript, Java e Python.",
+    ogImageAlt: "Gabriel Men Silva, estudante de Sistemas de Informação na PUC-PR",
   },
 
   ui: {
@@ -36,11 +36,11 @@ export const pt: Dictionary = {
   },
 
   hero: {
-    role: "Desenvolvedor Full-Stack em formação",
-    eyebrow: "Gabriel Men Silva · Desenvolvedor Full-Stack",
-    headline: "Código que conecta pessoas e transforma ideias em soluções.",
+    role: "Estudante de Sistemas de Informação",
+    eyebrow: "Gabriel Men Silva",
+    headline: "Estudo Sistemas de Informação e aprendo construindo: web, Java e Python.",
     subtitle:
-      "Estudante de Sistemas de Informação na PUC-PR, desenvolvo aplicações web full stack.",
+      "Já fiz sites, um RPG em Java e uma calculadora de saúde em Python. Estou na PUC-PR desde março de 2026, em Curitiba.",
     primaryCta: "Ver projetos",
     secondaryCta: "Falar comigo",
     scrollCue: "Role para conhecer",
@@ -53,14 +53,16 @@ export const pt: Dictionary = {
   about: {
     title: "Sobre mim",
     paragraphs: [
-      "Sou estudante de Sistemas de Informação na PUC-PR e desenvolvedor em formação, com foco em desenvolvimento web e Full Stack.",
-      "Sou curioso e dedicado. Gosto de resolver problemas e de transformar ideias em soluções que funcionam.",
-      "[PREENCHER: o que te move e te diferencia, em 1 ou 2 frases]",
+      "Entrei em Sistemas de Informação na PUC-PR em março de 2026. No mesmo mês comecei um estágio de TI na Cohapar, onde fiquei até setembro: atendia chamados N1, instalava e configurava computadores e impressoras e cuidava de contas de usuário, no local e por acesso remoto.",
+      "Programar eu aprendo fazendo. O Puc Eats, um protótipo de delivery para o campus, ganhou Melhor Apresentação da Etapa 1 na disciplina Experiência Criativa. Também fiz um RPG de terminal em Java, para praticar orientação a objetos, e o Fitcore, uma calculadora de saúde em Python.",
+      "Agora estou aprendendo Node.js, NestJS e Next.js.",
     ],
     photoAlt: "Gabriel Men Silva sentado à mesa, de camiseta preta, em um ambiente com plantas",
     facts: [
-      { label: "Formação", value: "Sistemas de Informação, PUC-PR, de 2026 a 2029" },
-      { label: "Foco", value: "Desenvolvimento web Full Stack" },
+      {
+        label: "Formação",
+        value: "Sistemas de Informação, PUC-PR, de março de 2026 a novembro de 2029 (previsão)",
+      },
       { label: "Cidade", value: "Curitiba, PR" },
       { label: "Inglês", value: "Básico (A2), em aperfeiçoamento" },
     ],
@@ -70,79 +72,28 @@ export const pt: Dictionary = {
 
   technologies: {
     title: "Habilidades",
-    countTemplate: "{count} tecnologias em {groups} grupos, cada uma com o lugar onde a usei.",
-    usageLabel: "Onde usei",
     groups: [
-      {
-        name: "Linguagens",
-        items: [
-          {
-            id: "javascript",
-            usage:
-              "Puc Eats (login, busca, filtros e notificações) e os cards expansíveis do Portfólio v1.",
-          },
-          {
-            id: "java",
-            usage:
-              "RPG em Java: personagem criado pelo terminal, com atributos em getters e setters.",
-          },
-          {
-            id: "python",
-            usage: "Fitcore: cálculos de IMC, hidratação, gasto calórico e taxa metabólica basal.",
-          },
-          { id: "sql", usage: "[PREENCHER: onde você usou SQL e MySQL]" },
-        ],
-      },
-      {
-        name: "Front-end",
-        items: [
-          { id: "html", usage: "Estrutura do Puc Eats, do Minhas Coleções e do Portfólio v1." },
-          {
-            id: "css",
-            usage: "Layout responsivo do Portfólio v1 e o visual do Puc Eats e do Minhas Coleções.",
-          },
-          { id: "react", usage: "[PREENCHER: onde você usou React]" },
-          {
-            id: "react-router",
-            usage: "Em projetos pessoais. [PREENCHER: nome e link do projeto]",
-          },
-          { id: "nextjs", usage: "Em projetos pessoais. [PREENCHER: nome e link do projeto]" },
-        ],
-      },
-      {
-        name: "Back-end",
-        items: [
-          { id: "nodejs", usage: "Em projetos pessoais. [PREENCHER: nome e link do projeto]" },
-          { id: "nestjs", usage: "Em projetos pessoais. [PREENCHER: nome e link do projeto]" },
-        ],
-      },
-      {
-        name: "Mobile",
-        items: [
-          {
-            id: "react-native",
-            usage: "Em projetos pessoais. [PREENCHER: nome e link do projeto]",
-          },
-        ],
-      },
-      {
-        name: "Ferramentas",
-        items: [
-          { id: "git", usage: "Em projetos pessoais. [PREENCHER: nome e link do projeto]" },
-          {
-            id: "github",
-            usage:
-              "Todos os projetos daqui estão no GitHub, e os sites, publicados no GitHub Pages.",
-          },
-        ],
-      },
+      { name: "Linguagens", items: ["javascript", "java", "python", "sql"] },
+      { name: "Front-end", items: ["html", "css", "react", "react-router", "nextjs"] },
+      { name: "Back-end", items: ["nodejs", "nestjs"] },
+      { name: "Mobile", items: ["react-native"] },
+      { name: "Ferramentas", items: ["git", "github"] },
     ],
   },
 
   knowledge: {
     title: "Conhecimentos",
-    intro: "Áreas e conceitos que já apliquei em projetos, no curso ou no trabalho.",
+    intro: "O que já usei no trabalho, no curso ou em projetos.",
     items: [
+      {
+        name: "Suporte de TI",
+        description:
+          "Estágio na Cohapar, de março a setembro de 2026: chamados N1 e instalação, configuração e manutenção de computadores, impressoras e periféricos, no local e por acesso remoto.",
+      },
+      {
+        name: "Microsoft 365",
+        description: "Configuração de softwares e de contas de usuário no estágio na Cohapar.",
+      },
       {
         name: "Programação orientada a objetos",
         description:
@@ -178,7 +129,7 @@ export const pt: Dictionary = {
 
   softSkills: {
     title: "Soft skills",
-    intro: "Comportamentos que já foram postos à prova, com a evidência de cada um.",
+    intro: "O que aprendi fora do código, e onde.",
     items: [
       {
         name: "Disciplina e responsabilidade",
@@ -204,45 +155,20 @@ export const pt: Dictionary = {
 
   journey: {
     title: "Trajetória",
-    intro: "Do primeiro trabalho à faculdade, em ordem cronológica.",
-    kindLabels: { work: "Trabalho", education: "Formação", award: "Reconhecimento" },
+    intro: "Do mais recente para o mais antigo.",
     items: [
-      {
-        id: "jovem-aprendiz",
-        kind: "work",
-        period: "2022 a 2023",
-        title: "Jovem Aprendiz",
-        organization: "Bavaresco Supermercados",
-        highlights: [
-          "Apoio em atividades administrativas e operacionais",
-          "Atendimento ao público e suporte à equipe",
-          "Organização de tarefas e cumprimento de rotinas",
-        ],
-      },
-      {
-        id: "servico-militar",
-        kind: "work",
-        period: "2024 a 2025",
-        title: "Serviço Militar",
-        organization: "Exército Brasileiro, 20º BIB",
-        highlights: [
-          "Atividades administrativas e operacionais",
-          "Disciplina, pontualidade e cumprimento de normas",
-          "Trabalho em equipe e organização",
-        ],
-      },
       {
         id: "puc-pr",
         kind: "education",
-        period: "Desde março de 2026, com previsão de conclusão em novembro de 2029",
+        period: "Desde março de 2026",
         title: "Bacharelado em Sistemas de Informação",
         organization: "Pontifícia Universidade Católica do Paraná (PUC-PR)",
-        highlights: [],
+        highlights: ["Previsão de conclusão: novembro de 2029"],
       },
       {
         id: "cohapar",
         kind: "work",
-        period: "2026 ([PREENCHER: meses de início e fim])",
+        period: "Março a setembro de 2026",
         title: "Estágio em TI",
         organization: "Cohapar",
         highlights: [
@@ -268,21 +194,47 @@ export const pt: Dictionary = {
         },
         link: { href: "https://lnkd.in/p/dAYDXcTc", label: "Ver certificado" },
       },
+      {
+        id: "servico-militar",
+        kind: "work",
+        period: "2024 a 2025",
+        title: "Serviço Militar",
+        organization: "Exército Brasileiro, 20º BIB",
+        highlights: [
+          "Atividades administrativas e operacionais",
+          "Disciplina, pontualidade e cumprimento de normas",
+          "Trabalho em equipe e organização",
+        ],
+      },
+      {
+        id: "jovem-aprendiz",
+        kind: "work",
+        period: "2022 a 2023",
+        title: "Jovem Aprendiz",
+        organization: "Bavaresco Supermercados",
+        highlights: [
+          "Apoio em atividades administrativas e operacionais",
+          "Atendimento ao público e suporte à equipe",
+          "Organização de tarefas e cumprimento de rotinas",
+        ],
+      },
     ],
   },
 
   projects: {
     title: "Projetos",
-    intro: "Cinco projetos que mostram como eu penso, construo e apresento soluções.",
+    intro: "Projetos do curso e pessoais, todos com o código no GitHub.",
     labels: {
       problem: "Problema",
-      role: "Meu papel",
-      stack: "Stack",
+      role: "O que fiz",
+      stack: "Feito com",
       result: "Resultado",
       code: "Código",
       demo: "Ver online",
       award: "Reconhecimento",
       viewCertificate: "Ver certificado",
+      moreProjects: "Também fiz",
+      allOnGithub: "Todos no GitHub",
     },
     items: [
       {
@@ -302,7 +254,7 @@ export const pt: Dictionary = {
           width: 1200,
           height: 594,
         },
-        isFeatured: true,
+        prominence: "featured",
         links: {
           code: "https://github.com/GabrielMenSilva/Puc-Eats-Delivery-universitario",
           demo: "https://gabrielmensilva.github.io/Puc-Eats-Delivery-universitario/",
@@ -337,7 +289,7 @@ export const pt: Dictionary = {
           width: 1200,
           height: 769,
         },
-        isFeatured: false,
+        prominence: "standard",
         links: { code: "https://github.com/GabrielMenSilva/Calculadora-Fitcore" },
       },
       {
@@ -355,7 +307,7 @@ export const pt: Dictionary = {
           width: 1200,
           height: 757,
         },
-        isFeatured: false,
+        prominence: "standard",
         links: { code: "https://github.com/GabrielMenSilva/rpg" },
       },
       {
@@ -373,7 +325,7 @@ export const pt: Dictionary = {
           width: 1200,
           height: 749,
         },
-        isFeatured: false,
+        prominence: "compact",
         links: {
           code: "https://github.com/GabrielMenSilva/Minhas-Colecoes",
           demo: "https://gabrielmensilva.github.io/Minhas-Colecoes/",
@@ -394,7 +346,7 @@ export const pt: Dictionary = {
           width: 1200,
           height: 749,
         },
-        isFeatured: false,
+        prominence: "compact",
         links: {
           code: "https://github.com/GabrielMenSilva/Portifolio-Gabriel-Men-Silva",
           demo: "https://gabrielmensilva.github.io/Portifolio-Gabriel-Men-Silva/",
@@ -404,7 +356,6 @@ export const pt: Dictionary = {
   },
 
   contact: {
-    title: "Contato",
     marquee: "Vamos conversar?",
     text: "O jeito mais rápido de falar comigo é por e-mail ou pelo LinkedIn.",
     emailLabel: "Enviar e-mail",

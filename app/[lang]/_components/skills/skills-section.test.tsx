@@ -15,31 +15,41 @@ function renderSkills(dictionary = pt) {
   );
 }
 
+function technologyList() {
+  return screen.getAllByRole("group").flatMap((group) => within(group).getAllByRole("listitem"));
+}
+
 describe("SkillsSection", () => {
-  it("mostra as 14 tecnologias, cada uma com um título", () => {
+  it("abre com o título da seção como h2", () => {
     renderSkills();
-    expect(screen.getAllByRole("heading", { level: 4 })).toHaveLength(14);
+    expect(screen.getByRole("heading", { level: 2, name: "Habilidades" })).toBeInTheDocument();
   });
 
-  it("calcula a frase de contagem a partir dos dados", () => {
+  it("mostra as 14 tecnologias só com nome, sem texto de contexto", () => {
     renderSkills();
-    expect(screen.getByText(/^14 tecnologias em 5 grupos/)).toBeInTheDocument();
-    renderSkills(en);
-    expect(screen.getByText(/^14 technologies in 5 groups/)).toBeInTheDocument();
+    const items = technologyList();
+    expect(items).toHaveLength(14);
+    expect(items.map((item) => item.textContent)).toContain("React Native");
+    expect(screen.queryByText(/Onde usei/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/tecnologias em \d+ grupos/)).not.toBeInTheDocument();
+    for (const item of items) expect(item.textContent).not.toMatch(/PREENCHER/);
   });
 
-  it("agrupa as tecnologias com o nome do grupo como título", () => {
+  it("agrupa as tecnologias por área, com o nome do grupo como título", () => {
     renderSkills();
+    expect(screen.getAllByRole("group")).toHaveLength(5);
     const backEnd = screen.getByRole("group", { name: "Back-end" });
-    expect(within(backEnd).getAllByRole("listitem")).toHaveLength(2);
-    expect(within(backEnd).getByRole("heading", { name: "NestJS" })).toBeInTheDocument();
+    expect(
+      within(backEnd)
+        .getAllByRole("listitem")
+        .map((item) => item.textContent),
+    ).toEqual(["Node.js", "NestJS"]);
   });
 
-  it("destaca o que ainda falta preencher", () => {
-    renderSkills();
-    const card = screen.getByRole("heading", { name: "React Native" }).closest("li");
-    expect(card).not.toBeNull();
-    expect(within(card as HTMLElement).getByText(/\[PREENCHER:/).tagName).toBe("MARK");
+  it("usa os nomes de grupo do inglês na página em inglês", () => {
+    renderSkills(en);
+    expect(screen.getByRole("group", { name: "Tools" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: "Skills" })).toBeInTheDocument();
   });
 
   it("traz conhecimentos e soft skills como pares nome → evidência", () => {

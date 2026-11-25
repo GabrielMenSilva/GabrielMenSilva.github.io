@@ -8,6 +8,7 @@ export const SECTION_IDS = {
   knowledge: "conhecimentos",
   softSkills: "soft-skills",
   projects: "projetos",
+  journey: "trajetoria",
   contact: "contato",
 } as const;
 

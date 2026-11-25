@@ -14,10 +14,8 @@ type MobileNavProps = {
   navLabel: string;
   openLabel: string;
   closeLabel: string;
-  /** Link do currículo (já com basePath) e o texto do botão. */
-  resumeHref: string;
-  resumeLabel: string;
-  resumeDownloadName: string;
+  /** Link do currículo (já com basePath), texto do botão e nome do arquivo; null sem PDF. */
+  resume: { href: string; label: string; downloadName: string } | null;
 };
 
 /**
@@ -29,9 +27,7 @@ export function MobileNav({
   navLabel,
   openLabel,
   closeLabel,
-  resumeHref,
-  resumeLabel,
-  resumeDownloadName,
+  resume,
 }: MobileNavProps) {
   const [isOpen, setIsOpen] = useState(false);
   const panelId = useId();
@@ -109,15 +105,17 @@ export function MobileNav({
             );
           })}
         </ul>
-        <a
-          href={resumeHref}
-          download={resumeDownloadName}
-          onClick={handleNavigate}
-          className="mt-2 flex h-12 items-center justify-center gap-2 rounded-md bg-primary px-4 font-semibold text-primary-foreground transition-colors hover:bg-primary-hover"
-        >
-          <Download className="size-4" aria-hidden="true" />
-          {resumeLabel}
-        </a>
+        {resume ? (
+          <a
+            href={resume.href}
+            download={resume.downloadName}
+            onClick={handleNavigate}
+            className="mt-2 flex h-12 items-center justify-center gap-2 rounded-md bg-primary px-4 font-semibold text-primary-foreground transition-colors hover:bg-primary-hover"
+          >
+            <Download className="size-4" aria-hidden="true" />
+            {resume.label}
+          </a>
+        ) : null}
       </nav>
     </div>
   );

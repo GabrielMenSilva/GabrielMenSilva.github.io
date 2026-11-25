@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "postbuild": "node --experimental-strip-types --no-warnings scripts/verify-export.mjs",
+    "verify:export": "node --experimental-strip-types --no-warnings scripts/verify-export.mjs",
     "preview": "npx serve out",
     "type-check": "next typegen && tsc --noEmit",
     "lint": "eslint .",
