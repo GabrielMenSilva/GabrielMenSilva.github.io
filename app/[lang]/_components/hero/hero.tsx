@@ -2,6 +2,7 @@ import type { Dictionary } from "@/content/schema";
 
 import { SECTION_IDS } from "../nav-items";
 import { BinaryHeadline } from "./binary-headline";
+import { HeroCta } from "./hero-cta";
 import { HeroScene } from "./hero-scene";
 import { ScrollCue } from "./scroll-cue";
 
@@ -41,7 +42,7 @@ export function Hero({ hero }: HeroProps) {
             <span className="sr-only">{hero.headline}</span>
             <BinaryHeadline
               text={hero.headline}
-              className="mt-5 block max-w-headline text-hero font-extrabold text-balance text-foreground font-stretch-expanded"
+              className="mt-5 block max-w-headline text-hero font-extrabold text-balance text-foreground font-stretch-normal sm:font-stretch-expanded"
             />
           </h1>
 
@@ -51,18 +52,12 @@ export function Hero({ hero }: HeroProps) {
             </p>
 
             <div className="mt-9 flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center">
-              <a
-                href={`#${SECTION_IDS.projects}`}
-                className="inline-flex h-12 items-center justify-center rounded-md bg-primary px-7 text-base font-semibold text-primary-foreground shadow-glow transition-colors hover:bg-primary-hover"
-              >
+              <HeroCta href={`#${SECTION_IDS.projects}`} variant="primary">
                 {hero.primaryCta}
-              </a>
-              <a
-                href={`#${SECTION_IDS.contact}`}
-                className="inline-flex h-12 items-center justify-center rounded-md border border-border bg-secondary px-7 text-base font-semibold text-secondary-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
-              >
+              </HeroCta>
+              <HeroCta href={`#${SECTION_IDS.contact}`} variant="secondary">
                 {hero.secondaryCta}
-              </a>
+              </HeroCta>
             </div>
           </div>
         </div>

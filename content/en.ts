@@ -37,8 +37,8 @@ export const en: Dictionary = {
 
   hero: {
     role: "Information Systems student",
-    eyebrow: "Gabriel Men Silva",
-    headline: "I study Information Systems and learn by building: web, Java and Python.",
+    eyebrow: "Gabriel Men Silva - Full Stack Developer",
+    headline: "Connecting people and turning ideas into solutions.",
     subtitle:
       "So far: websites, a Java RPG and a health calculator in Python. At PUC-PR since March 2026, in Curitiba, Brazil.",
     primaryCta: "See projects",

@@ -187,6 +187,15 @@
   /* Linha de brilho que percorre a base da barra. */
   --animate-nav-sheen: nav-sheen 8s linear infinite;
 
+  /*
+   * Botões do hero: subida + escala com uma curva suave (200ms) e, no primário, um brilho
+   * claro que atravessa o botão uma vez (button-shine). Tudo desligado com movimento reduzido.
+   */
+  --ease-button: cubic-bezier(0.22, 1, 0.36, 1);
+  --color-button-shine: rgb(255 255 255 / 0.35);
+  --color-button-secondary-hover: rgb(168 85 247 / 0.22);
+  --animate-button-shine: button-shine 700ms var(--ease-button) 1 both;
+
   /* Movimento: um único momento orquestrado (nebulosa do hero) */
   --animate-nebula-in: nebula-in 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-rise-in: rise-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -232,6 +241,19 @@
     }
     to {
       transform: translateX(333.34%);
+    }
+  }
+
+  /*
+   * Faixa de brilho com metade da largura do botão: começa fora à esquerda (-150% dela)
+   * e termina fora à direita (250%), inclinada para parecer um reflexo.
+   */
+  @keyframes button-shine {
+    from {
+      transform: translateX(-150%) skewX(-20deg);
+    }
+    to {
+      transform: translateX(250%) skewX(-20deg);
     }
   }
 

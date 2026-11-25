@@ -38,8 +38,8 @@ export const pt: Dictionary = {
 
   hero: {
     role: "Estudante de Sistemas de Informação",
-    eyebrow: "Gabriel Men Silva",
-    headline: "Estudo Sistemas de Informação e aprendo construindo: web, Java e Python.",
+    eyebrow: "Gabriel Men Silva - Desenvolvedor Full Stack",
+    headline: "Conectando pessoas e transformando ideias em soluções.",
     subtitle:
       "Já fiz sites, um RPG em Java e uma calculadora de saúde em Python. Estou na PUC-PR desde março de 2026, em Curitiba.",
     primaryCta: "Ver projetos",

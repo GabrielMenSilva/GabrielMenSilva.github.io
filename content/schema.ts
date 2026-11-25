@@ -56,7 +56,7 @@ const metaSchema = z.object({
 const heroSchema = z.object({
   /** Cargo usado nos dados estruturados (schema.org jobTitle). */
   role: nonEmpty,
-  /** Linha acima da frase: o nome. */
+  /** Linha acima da frase: nome e cargo. */
   eyebrow: nonEmpty,
   /** Frase de efeito sobre o planeta (texto principal do h1). */
   headline: nonEmpty,
