@@ -61,6 +61,11 @@ export const en: Dictionary = {
     ],
     resumeCta: "Download résumé (PDF, in Portuguese)",
     linkedinCta: "View LinkedIn profile",
+    badge: {
+      role: "Full Stack Developer",
+      flip: "Flip badge",
+      hint: "Drag to swing",
+    },
   },
 
   technologies: {

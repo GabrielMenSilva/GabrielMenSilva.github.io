@@ -229,6 +229,14 @@
   /* Ícone no hover: inclina -6°, cresce 15% e volta, em 250ms. */
   --animate-tech-pop: tech-pop 250ms var(--ease-button) 1;
 
+  /*
+   * Crachá da seção Sobre (sempre escuro, como o hero). O clipe é metálico (claro → escuro);
+   * a sombra violeta difusa "descola" o cartão do fundo. A física escreve --badge-* no elemento.
+   */
+  --color-badge-clip: #ddd8e4;
+  --color-badge-clip-shade: #7d7686;
+  --shadow-badge: 0 0 0 1px rgb(217 111 250 / 0.18), 0 32px 60px -28px rgb(132 0 255 / 0.7);
+
   /* Movimento: um único momento orquestrado (nebulosa do hero) */
   --animate-nebula-in: nebula-in 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-rise-in: rise-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -352,6 +360,16 @@
   @supports not (backdrop-filter: blur(1px)) {
     background-color: var(--color-nav-glass-solid);
   }
+}
+
+/* Reflexo do crachá: um brilho claro que segue o ponteiro (posição e força vêm da física). */
+@utility bg-badge-glare {
+  background: radial-gradient(
+    circle at var(--badge-glare-x, 50%) var(--badge-glare-y, 30%),
+    rgb(255 255 255 / 0.22),
+    transparent 60%
+  );
+  opacity: var(--badge-glare-opacity, 0);
 }
 
 /* Distância da base que respeita a barra de gestos/notch (iOS). */

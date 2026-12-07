@@ -76,6 +76,12 @@ const aboutSchema = z.object({
   facts: z.array(z.object({ label: nonEmpty, value: nonEmpty })),
   resumeCta: nonEmpty,
   linkedinCta: nonEmpty,
+  /** Crachá 3D: cargo abaixo do nome, botão de virar e dica de interação. */
+  badge: z.object({
+    role: nonEmpty,
+    flip: nonEmpty,
+    hint: nonEmpty,
+  }),
 });
 
 /**

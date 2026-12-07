@@ -1,11 +1,11 @@
 import { Download } from "lucide-react";
-import Image from "next/image";
 
 import type { Dictionary } from "@/content/schema";
 import { PROFILE } from "@/content/profile";
 import { toPublishableText } from "@/lib/fill-marker";
 import { withBasePath } from "@/lib/paths";
 
+import { IdBadge } from "./about/id-badge";
 import { LinkedInIcon } from "./brand-icons";
 import { FillText } from "./fill-text";
 import { SECTION_IDS } from "./nav-items";
@@ -19,14 +19,17 @@ type AboutSectionProps = {
   hasResume: boolean;
 };
 
-/** Larguras em que a foto aparece, para o navegador escolher o tamanho certo. */
-const PHOTO_SIZES = "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw";
-
 /**
- * Sobre mim: foto à esquerda (5 colunas); título, texto em primeira pessoa e fatos à direita
- * (7 colunas). No celular a ordem é título, foto e texto. Os fatos são um <dl> (rótulo → valor).
+ * Sobre mim: crachá 3D com a foto à esquerda (5 colunas); título, texto em primeira pessoa e
+ * fatos à direita (7 colunas). No celular a ordem é título, crachá e texto. Os fatos são um <dl>.
  */
 export function AboutSection({ about, opensInNewTab, hasResume }: AboutSectionProps) {
+  // O crachá é client: os fatos vão limpos daqui para o código dos marcadores ficar no servidor.
+  const badgeFacts = about.facts.flatMap((fact) => {
+    const value = toPublishableText(fact.value);
+    return value === null ? [] : [{ label: fact.label, value }];
+  });
+
   return (
     <Section id={SECTION_IDS.about} title={about.title} hasOwnHeading>
       <div className="grid gap-10 md:grid-cols-12 md:gap-x-12 md:gap-y-10 lg:gap-x-16">
@@ -37,14 +40,7 @@ export function AboutSection({ about, opensInNewTab, hasResume }: AboutSectionPr
         />
 
         <div className="md:col-span-5 md:col-start-1 md:row-span-2 md:row-start-1">
-          <Image
-            src={withBasePath(PROFILE.photo.src)}
-            alt={about.photoAlt}
-            width={PROFILE.photo.width}
-            height={PROFILE.photo.height}
-            sizes={PHOTO_SIZES}
-            className="aspect-4/5 w-48 rounded-lg object-cover sm:w-64 md:w-full"
-          />
+          <IdBadge photoAlt={about.photoAlt} facts={badgeFacts} badge={about.badge} />
         </div>
 
         <div className="md:col-span-7 md:col-start-6">

@@ -62,6 +62,11 @@ export const pt: Dictionary = {
     ],
     resumeCta: "Baixar currículo (PDF)",
     linkedinCta: "Ver perfil no LinkedIn",
+    badge: {
+      role: "Desenvolvedor Full Stack",
+      flip: "Virar crachá",
+      hint: "Arraste para balançar",
+    },
   },
 
   technologies: {
