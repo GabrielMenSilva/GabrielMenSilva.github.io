@@ -8,7 +8,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/optional/typecheck-on-edit.js\"",
+            "command": "node",
+            "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/optional/typecheck-on-edit.js"],
             "timeout": 90
           }
         ]
@@ -22,7 +23,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/optional/secret-scan.js\""
+            "command": "node",
+            "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/optional/secret-scan.js"]
           }
         ]
       }
