@@ -9,6 +9,8 @@ import { FONT_VARIABLES } from "@/lib/fonts";
 import { HTML_LANG, isLocale, LOCALES, OG_LOCALE } from "@/lib/i18n";
 import { absoluteUrl, localePath, SITE_URL } from "@/lib/paths";
 
+import { BinaryTrail } from "./_components/binary-trail";
+
 /** Só os idiomas listados são gerados; qualquer outro segmento vira 404. */
 export const dynamicParams = false;
 
@@ -83,7 +85,10 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
 
   return (
     <html lang={HTML_LANG[lang]} className={`${FONT_VARIABLES} dark`}>
-      <body className="min-h-dvh">{children}</body>
+      <body className="min-h-dvh">
+        {children}
+        <BinaryTrail />
+      </body>
     </html>
   );
 }
