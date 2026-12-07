@@ -12,6 +12,8 @@ paths:
 - Nunca retornar dados sensíveis. Tratar erros com `try/catch` e mensagem genérica ao usuário.
 - Cache: após mutar, use `updateTag(tag)` (invalidação imediata) ou `revalidateTag(tag, 'max')` / `revalidatePath(path)`.
 - Exporte os tipos `Input` e `Result` ao lado da action.
+- Zod 4: use `z.flattenError(err).fieldErrors` (o método `.flatten()` está depreciado).
+- Para formulários com estado de envio, combine com `useActionState` (React 19) ou com o `handleSubmit` do React Hook Form.
 
 ```ts
 "use server"
@@ -34,7 +36,7 @@ export async function updateAction(input: UpdateInput): Promise<UpdateResult> {
 
     const validation = schema.safeParse(input)
     if (!validation.success) {
-      return { success: false, errors: validation.error.flatten().fieldErrors }
+      return { success: false, errors: z.flattenError(validation.error).fieldErrors }
     }
 
     // operação no banco (via _data-access ou ORM), usando session.user.id

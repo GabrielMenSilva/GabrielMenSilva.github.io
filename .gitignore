@@ -20,3 +20,4 @@ npm-debug.log*
 
 # Capturas e logs do Playwright MCP
 .playwright-mcp/
+.claude/.base-backup/

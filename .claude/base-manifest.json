@@ -1,6 +1,7 @@
 {
-  "baseVersion": "2026-11-06",
+  "baseVersion": "2026-12-07",
   "installedAt": "2026-11-10T13:53:55.955Z",
+  "updatedAt": "2026-12-07T20:14:19.557Z",
   "modules": [
     "base",
     "nextjs",
@@ -16,6 +17,9 @@
     "web-design-guidelines",
     "ui-ux-pro-max",
     "copywriting",
+    "cro",
+    "seo-audit",
+    "schema",
     "agent-browser"
   ],
   "mcps": [
@@ -32,6 +36,7 @@
     "server-actions.md",
     "data-access.md",
     "forms.md",
+    "seo.md",
     "ui-styling.md"
   ]
 }
