@@ -83,7 +83,7 @@ export const pt: Dictionary = {
 
   knowledge: {
     title: "Conhecimentos",
-    hint: "Clique em um card para ver do que se trata.",
+    hint: "Passe o mouse ou toque em um card para ver do que se trata.",
     hardSkills: {
       title: "Hard skills",
       items: [

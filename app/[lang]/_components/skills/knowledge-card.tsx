@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { type PointerEvent, useId, useRef, useState } from "react";
 
 import { cn } from "@/lib/utils";
 
@@ -17,18 +17,45 @@ type KnowledgeCardProps = {
 const FACE_CLASS =
   "absolute inset-0 flex flex-col rounded-nav-item border p-3 backface-hidden sm:p-4 transition-[border-color,box-shadow] duration-250 ease-button";
 
+/** Só o mouse vira o card ao passar por cima; toque e caneta continuam virando ao tocar. */
+function isMouse(event: PointerEvent<HTMLButtonElement>) {
+  return event.pointerType === "mouse";
+}
+
 /**
- * Card de competência que vira ao clicar. Frente: ícone e nome. Verso: a explicação.
- * É um único <button>: o nome é sempre o rótulo, `aria-expanded` diz se está virado e, virado,
- * a explicação vira a descrição do botão (leitores de tela leem ao focar). Com movimento
- * reduzido troca de face sem girar.
+ * Card de competência. Frente: ícone e nome. Verso: a explicação.
+ * Com mouse, vira ao passar por cima e desvira ao sair. No toque e no teclado (Enter/Espaço),
+ * vira e desvira ao clicar. É um único <button>: o nome é sempre o rótulo, `aria-expanded` diz
+ * se está virado e, virado, a explicação vira a descrição do botão (leitores de tela leem ao
+ * focar). Com movimento reduzido troca de face sem girar.
  */
 export function KnowledgeCard({ id, name, description }: KnowledgeCardProps) {
   const [isOpen, setIsOpen] = useState(false);
   const nameId = useId();
   const descriptionId = useId();
+  /** O clique que vem do mouse não desvira: quem usa mouse já viu o verso ao passar por cima. */
+  const isMouseClick = useRef(false);
 
-  function handleToggle() {
+  function handlePointerEnter(event: PointerEvent<HTMLButtonElement>) {
+    if (isMouse(event)) setIsOpen(true);
+  }
+
+  function handlePointerLeave(event: PointerEvent<HTMLButtonElement>) {
+    if (!isMouse(event)) return;
+    setIsOpen(false);
+    // Apertou e soltou fora: não houve clique, e o próximo Enter do teclado não pode ser ignorado.
+    isMouseClick.current = false;
+  }
+
+  function handlePointerDown(event: PointerEvent<HTMLButtonElement>) {
+    isMouseClick.current = isMouse(event);
+  }
+
+  function handleClick() {
+    if (isMouseClick.current) {
+      isMouseClick.current = false;
+      return;
+    }
     setIsOpen((open) => !open);
   }
 
@@ -39,7 +66,10 @@ export function KnowledgeCard({ id, name, description }: KnowledgeCardProps) {
         aria-expanded={isOpen}
         aria-labelledby={nameId}
         aria-describedby={isOpen ? descriptionId : undefined}
-        onClick={handleToggle}
+        onPointerEnter={handlePointerEnter}
+        onPointerLeave={handlePointerLeave}
+        onPointerDown={handlePointerDown}
+        onClick={handleClick}
         className="group relative size-full rounded-nav-item text-left outline-none focus-visible:ring-2 focus-visible:ring-glow focus-visible:ring-offset-2 focus-visible:ring-offset-background"
       >
         <span

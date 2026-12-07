@@ -98,21 +98,84 @@ describe("SkillsSection", () => {
     for (const card of softCards) expect(card).toHaveAttribute("aria-expanded", "false");
   });
 
-  it("clicar no card vira para a explicação e clicar de novo desvira", () => {
-    renderSkills();
+  describe("card de competência", () => {
     const [git] = pt.knowledge.hardSkills.items.filter((item) => item.id === "git");
-    const card = screen.getByRole("button", { name: git.name });
-    expect(card).toHaveAttribute("aria-expanded", "false");
-    expect(card).not.toHaveAccessibleDescription();
 
-    fireEvent.click(card);
-    expect(card).toHaveAttribute("aria-expanded", "true");
-    expect(card).toHaveAccessibleDescription(git.description);
-    expect(card.querySelector(".rotate-y-180")).not.toBeNull();
+    beforeAll(() => {
+      // O jsdom não tem PointerEvent; sem ele o pointerType dos eventos se perde.
+      class TestPointerEvent extends MouseEvent {
+        pointerType: string;
+        constructor(type: string, init: PointerEventInit = {}) {
+          super(type, init);
+          this.pointerType = init.pointerType ?? "";
+        }
+      }
+      Object.defineProperty(window, "PointerEvent", {
+        configurable: true,
+        writable: true,
+        value: TestPointerEvent,
+      });
+    });
 
-    fireEvent.click(card);
-    expect(card).toHaveAttribute("aria-expanded", "false");
-    expect(card).not.toHaveAccessibleDescription();
+    /** A peça que gira é o primeiro filho do botão. */
+    function isFlipped(card: HTMLElement) {
+      return card.firstElementChild?.classList.contains("rotate-y-180") ?? false;
+    }
+
+    function expectClosed(card: HTMLElement) {
+      expect(card).toHaveAttribute("aria-expanded", "false");
+      expect(card).not.toHaveAccessibleDescription();
+      expect(isFlipped(card)).toBe(false);
+    }
+
+    function expectOpen(card: HTMLElement) {
+      expect(card).toHaveAttribute("aria-expanded", "true");
+      expect(card).toHaveAccessibleDescription(git.description);
+      expect(isFlipped(card)).toBe(true);
+    }
+
+    it("com mouse, vira ao passar por cima e desvira ao sair, sem precisar clicar", () => {
+      renderSkills();
+      const card = screen.getByRole("button", { name: git.name });
+      expectClosed(card);
+
+      fireEvent.pointerEnter(card, { pointerType: "mouse" });
+      expectOpen(card);
+
+      // Clicar com o mouse não desvira enquanto ele está em cima.
+      fireEvent.pointerDown(card, { pointerType: "mouse" });
+      fireEvent.click(card);
+      expectOpen(card);
+
+      fireEvent.pointerLeave(card, { pointerType: "mouse" });
+      expectClosed(card);
+
+      // Apertou o mouse e soltou fora do card: o Enter seguinte do teclado ainda vira.
+      fireEvent.pointerEnter(card, { pointerType: "mouse" });
+      fireEvent.pointerDown(card, { pointerType: "mouse" });
+      fireEvent.pointerLeave(card, { pointerType: "mouse" });
+      fireEvent.click(card);
+      expectOpen(card);
+    });
+
+    it("no toque e no teclado, vira ao clicar e desvira ao clicar de novo", () => {
+      renderSkills();
+      const card = screen.getByRole("button", { name: git.name });
+
+      // O toque também dispara pointerenter/leave, mas não deve virar sozinho.
+      fireEvent.pointerEnter(card, { pointerType: "touch" });
+      expectClosed(card);
+
+      fireEvent.pointerDown(card, { pointerType: "touch" });
+      fireEvent.click(card);
+      expectOpen(card);
+      fireEvent.pointerLeave(card, { pointerType: "touch" });
+      expectOpen(card);
+
+      // Enter/Espaço chegam como clique sem pointerdown.
+      fireEvent.click(card);
+      expectClosed(card);
+    });
   });
 
   it("usa os nomes do inglês na página em inglês", () => {

@@ -82,7 +82,7 @@ export const en: Dictionary = {
 
   knowledge: {
     title: "Knowledge",
-    hint: "Click a card to see what it covers.",
+    hint: "Hover over or tap a card to see what it covers.",
     hardSkills: {
       title: "Hard skills",
       items: [
