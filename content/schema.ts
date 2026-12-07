@@ -134,8 +134,6 @@ const skillListSchema = z.object({
 /** Conhecimentos: hard skills e soft skills lado a lado, dentro da seção Habilidades. */
 const knowledgeSchema = z.object({
   title: nonEmpty,
-  /** Dica curta de que os cards viram ao clicar. */
-  hint: nonEmpty,
   hardSkills: skillListSchema,
   softSkills: skillListSchema,
 });

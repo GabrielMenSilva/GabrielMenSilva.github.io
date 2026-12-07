@@ -87,7 +87,8 @@ describe("SkillsSection", () => {
   it("Conhecimentos tem as listas Hard skills e Soft skills, um card-botão por competência", () => {
     renderSkills();
     expect(screen.getByRole("heading", { level: 3, name: "Conhecimentos" })).toBeInTheDocument();
-    expect(screen.getByText(pt.knowledge.hint)).toBeInTheDocument();
+    // Sem legenda abaixo do título: o card se explica ao passar o mouse ou tocar.
+    expect(screen.queryByText(/Passe o mouse|toque em um card/)).not.toBeInTheDocument();
     const hard = screen.getByRole("group", { name: "Hard skills" });
     const soft = screen.getByRole("group", { name: "Soft skills" });
     expect(within(hard).getAllByRole("listitem")).toHaveLength(9);

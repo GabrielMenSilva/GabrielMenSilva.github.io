@@ -243,8 +243,14 @@
    */
   --animate-cta-halo: cta-halo 2.8s ease-in-out infinite;
 
-  /* Cards de Conhecimentos: altura fixa (as duas faces se sobrepõem) e ícone no hover. */
-  --spacing-skill-card: 15rem;
+  /*
+   * Cards de Conhecimentos: altura fixa (as duas faces se sobrepõem). No celular o card é
+   * estreito e precisa de altura para a explicação; a partir de xl ele é largo e baixo.
+   * O bloco usa a largura "wide", maior que a da página, para ocupar a tela.
+   */
+  --spacing-skill-card: 14rem;
+  --spacing-skill-card-wide: 10rem;
+  --container-wide: 92rem;
 
   /* Movimento: um único momento orquestrado (nebulosa do hero) */
   --animate-nebula-in: nebula-in 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;

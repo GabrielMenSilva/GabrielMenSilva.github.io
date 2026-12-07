@@ -15,7 +15,7 @@ type KnowledgeCardProps = {
 
 /** As duas faces ocupam o mesmo lugar; o card tem altura fixa para caber a explicação. */
 const FACE_CLASS =
-  "absolute inset-0 flex flex-col rounded-nav-item border p-3 backface-hidden sm:p-4 transition-[border-color,box-shadow] duration-250 ease-button";
+  "absolute inset-0 flex flex-col rounded-nav-item border bg-tile p-3 backface-hidden sm:p-4 transition-colors duration-250 ease-button";
 
 /** Só o mouse vira o card ao passar por cima; toque e caneta continuam virando ao tocar. */
 function isMouse(event: PointerEvent<HTMLButtonElement>) {
@@ -60,7 +60,7 @@ export function KnowledgeCard({ id, name, description }: KnowledgeCardProps) {
   }
 
   return (
-    <li className="h-skill-card perspective-midrange">
+    <li className="h-skill-card perspective-midrange xl:h-skill-card-wide">
       <button
         type="button"
         aria-expanded={isOpen}
@@ -78,37 +78,27 @@ export function KnowledgeCard({ id, name, description }: KnowledgeCardProps) {
             isOpen && "rotate-y-180",
           )}
         >
-          {/* Frente: ícone grande e o nome embaixo. */}
+          {/* Frente: ícone no canto e o nome embaixo, alinhados à esquerda. */}
           <span
             className={cn(
               FACE_CLASS,
-              "items-center justify-center gap-4 border-border bg-tile text-center",
-              "group-hover:border-violet-light motion-safe:group-hover:shadow-tile-glow",
+              "justify-between border-border group-hover:border-violet-light",
             )}
           >
+            <KnowledgeIcon id={id} className="size-6 text-violet-light" />
             <span
-              aria-hidden="true"
-              className="grid size-14 place-items-center rounded-lg bg-accent text-violet-light"
+              id={nameId}
+              className="text-label font-semibold text-balance sm:text-body sm:leading-snug"
             >
-              <KnowledgeIcon id={id} className="size-7 motion-safe:group-hover:animate-tech-pop" />
-            </span>
-            <span id={nameId} className="text-label font-semibold text-balance">
               {name}
             </span>
           </span>
 
-          {/* Verso: o nome pequeno no topo e a explicação. */}
+          {/* Verso: só a explicação (o nome já estava na frente, no mesmo lugar). */}
           <span
             aria-hidden={!isOpen}
-            className={cn(
-              FACE_CLASS,
-              "rotate-y-180 gap-1.5 border-violet-light/60 bg-linear-to-b from-accent to-tile",
-            )}
+            className={cn(FACE_CLASS, "rotate-y-180 border-violet-light")}
           >
-            <span className="flex items-start gap-2 text-label font-semibold text-brand">
-              <KnowledgeIcon id={id} className="mt-0.5 size-4 shrink-0" />
-              <span className="line-clamp-3">{name}</span>
-            </span>
             <span id={descriptionId} className="text-label text-pretty text-card-foreground">
               {description}
             </span>

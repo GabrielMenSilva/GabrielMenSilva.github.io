@@ -14,6 +14,10 @@ describe("cn", () => {
     );
   });
 
+  it("troca a largura máxima do tema pela que vem depois", () => {
+    expect(cn("mx-auto max-w-page px-4", "max-w-wide")).toBe("mx-auto px-4 max-w-wide");
+  });
+
   it("continua resolvendo conflitos reais (o último vence)", () => {
     expect(cn("text-label", "text-lead")).toBe("text-lead");
     expect(cn("px-2", "px-4")).toBe("px-4");

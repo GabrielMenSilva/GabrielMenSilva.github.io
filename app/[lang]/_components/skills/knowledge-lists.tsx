@@ -40,16 +40,16 @@ function SkillList({ id, list, gridClassName }: SkillListProps) {
 }
 
 /**
- * Conhecimentos, dentro da seção Habilidades: cards com ícone e nome que viram ao clicar para
- * mostrar do que se trata. Hard skills em 3×3 e soft skills em 2×2, lado a lado a partir de `lg`
- * (colunas 3fr/2fr para os cards terem quase a mesma largura); empilhadas no celular.
+ * Conhecimentos, dentro da seção Habilidades: cards com ícone e nome que viram (mouse por cima,
+ * toque ou teclado) para mostrar do que se trata. Ocupa a largura "wide" da seção, maior que a da
+ * página. Hard skills em 3×3 e soft skills em 2×2, lado a lado a partir de `lg` (colunas 3fr/2fr
+ * para os cards terem quase a mesma largura); empilhadas no celular.
  */
 export function KnowledgeLists({ knowledge }: KnowledgeListsProps) {
   return (
     <div id={SECTION_IDS.knowledge} className="mt-20 sm:mt-24">
       <h3 className="text-h3 font-extrabold font-stretch-expanded">{knowledge.title}</h3>
-      <p className="mt-3 text-label text-muted-foreground">{knowledge.hint}</p>
-      <div className="mt-8 grid gap-10 lg:grid-cols-[3fr_2fr] lg:gap-12">
+      <div className="mt-10 grid gap-10 lg:grid-cols-[3fr_2fr] lg:gap-12">
         <SkillList
           id="lista-hard-skills"
           list={knowledge.hardSkills}
