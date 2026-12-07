@@ -30,7 +30,7 @@ export function IdBadge({ photoAlt, facts, badge }: IdBadgeProps) {
   const [isFlipped, setIsFlipped] = useState(false);
   const prefersReducedMotion = usePrefersReducedMotion();
   const handleFlip = useCallback(() => setIsFlipped((flipped) => !flipped), []);
-  const { rootRef, pivotRef, cardHandlers } = useBadgeMotion({
+  const { rootRef, pivotRef, pendulumRef, cardHandlers } = useBadgeMotion({
     isEnabled: !prefersReducedMotion,
     onTap: handleFlip,
   });
@@ -38,7 +38,7 @@ export function IdBadge({ photoAlt, facts, badge }: IdBadgeProps) {
   return (
     <div
       ref={rootRef}
-      className="mx-auto flex w-60 flex-col items-center sm:w-64 md:w-full md:max-w-72 lg:max-w-80"
+      className="mx-auto flex w-56 flex-col items-center sm:w-60 md:w-full md:max-w-60 lg:max-w-64 xl:max-w-72"
     >
       <div
         aria-hidden="true"
@@ -46,7 +46,10 @@ export function IdBadge({ photoAlt, facts, badge }: IdBadgeProps) {
         className="dark relative z-20 size-4 rounded-full bg-linear-to-b from-badge-clip to-badge-clip-shade shadow-soft"
       />
 
-      <div className="dark -mt-2 flex w-full origin-top rotate-(--badge-swing) flex-col items-center perspective-midrange">
+      <div
+        ref={pendulumRef}
+        className="dark -mt-2 flex w-full origin-top rotate-(--badge-swing) flex-col items-center perspective-midrange"
+      >
         {/* Fita: duas bordas claras e o nome repetido na vertical. */}
         <div
           aria-hidden="true"

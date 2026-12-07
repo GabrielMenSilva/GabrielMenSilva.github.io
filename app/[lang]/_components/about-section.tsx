@@ -5,8 +5,9 @@ import { PROFILE } from "@/content/profile";
 import { toPublishableText } from "@/lib/fill-marker";
 import { withBasePath } from "@/lib/paths";
 
+import { AboutFacts } from "./about/about-facts";
 import { IdBadge } from "./about/id-badge";
-import { LinkedInIcon } from "./brand-icons";
+import { LinkedInCta } from "./about/linkedin-cta";
 import { FillText } from "./fill-text";
 import { SECTION_IDS } from "./nav-items";
 import { Section, SectionHeading } from "./section";
@@ -31,7 +32,8 @@ export function AboutSection({ about, opensInNewTab, hasResume }: AboutSectionPr
   });
 
   return (
-    <Section id={SECTION_IDS.about} title={about.title} hasOwnHeading>
+    // Sem defer-render: content-visibility cortaria o crachá quando ele balança para fora da seção.
+    <Section id={SECTION_IDS.about} title={about.title} hasOwnHeading isRenderDeferred={false}>
       <div className="grid gap-10 md:grid-cols-12 md:gap-x-12 md:gap-y-10 lg:gap-x-16">
         <SectionHeading
           sectionId={SECTION_IDS.about}
@@ -43,57 +45,37 @@ export function AboutSection({ about, opensInNewTab, hasResume }: AboutSectionPr
           <IdBadge photoAlt={about.photoAlt} facts={badgeFacts} badge={about.badge} />
         </div>
 
-        <div className="md:col-span-7 md:col-start-6">
-          <div className="max-w-copy space-y-5">
+        <div className="max-w-copy md:col-span-7 md:col-start-6">
+          {/* Texto em tamanho de abertura: é a apresentação, lida antes de qualquer detalhe. */}
+          <div className="space-y-5">
             {about.paragraphs
               .flatMap((paragraph) => {
                 const text = toPublishableText(paragraph);
                 return text === null ? [] : [text];
               })
               .map((paragraph) => (
-                <p key={paragraph} className="text-body text-pretty">
+                <p key={paragraph} className="animate-reveal text-lead text-pretty">
                   <FillText text={paragraph} />
                 </p>
               ))}
           </div>
 
-          <dl className="mt-10 max-w-copy divide-y divide-border border-y border-border">
-            {about.facts.map((fact) => (
-              <div
-                key={fact.label}
-                className="grid gap-1 py-4 sm:grid-cols-4 sm:items-baseline sm:gap-6"
-              >
-                <dt className="text-label font-semibold text-muted-foreground font-stretch-semi-condensed">
-                  {fact.label}
-                </dt>
-                <dd className="font-semibold sm:col-span-3">
-                  <FillText text={fact.value} />
-                </dd>
-              </div>
-            ))}
-          </dl>
+          <div className="mt-10">
+            <AboutFacts facts={about.facts} />
+          </div>
 
-          <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-10 flex animate-reveal flex-col gap-4 sm:flex-row sm:items-center">
+            <LinkedInCta label={about.linkedinCta} opensInNewTab={opensInNewTab} />
             {hasResume ? (
               <a
                 href={withBasePath(PROFILE.resumePath)}
                 download={PROFILE.resumeDownloadName}
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-md bg-primary px-6 font-semibold text-primary-foreground transition-colors hover:bg-primary-hover"
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-md border border-border bg-secondary px-6 font-semibold text-secondary-foreground transition-colors outline-none hover:border-violet-light hover:bg-button-secondary-hover focus-visible:ring-2 focus-visible:ring-glow"
               >
                 <Download className="size-4" aria-hidden="true" />
                 {about.resumeCta}
               </a>
             ) : null}
-            <a
-              href={PROFILE.links.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-md border border-border bg-secondary px-6 font-semibold text-secondary-foreground transition-colors hover:border-glow"
-            >
-              <LinkedInIcon className="size-4" />
-              {about.linkedinCta}
-              <span className="sr-only"> {opensInNewTab}</span>
-            </a>
           </div>
         </div>
       </div>

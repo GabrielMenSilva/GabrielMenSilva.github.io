@@ -45,6 +45,11 @@ type SectionProps = {
    * no ponto do layout que fizer sentido (ex.: ao lado da foto, numa coluna lateral).
    */
   hasOwnHeading?: boolean;
+  /**
+   * Adia a renderização até a seção chegar perto da tela (defer-render). Desligue quando algo
+   * precisa se mover para fora da caixa da seção: content-visibility corta o que passa dela.
+   */
+  isRenderDeferred?: boolean;
   children: ReactNode;
   className?: string;
 };
@@ -55,6 +60,7 @@ export function Section({
   title,
   intro,
   hasOwnHeading = false,
+  isRenderDeferred = true,
   children,
   className,
 }: SectionProps) {
@@ -63,7 +69,8 @@ export function Section({
       id={id}
       aria-labelledby={sectionHeadingId(id)}
       className={cn(
-        "mx-auto max-w-page px-4 py-24 defer-render sm:px-6 sm:py-32 lg:px-8",
+        "mx-auto max-w-page px-4 py-24 sm:px-6 sm:py-32 lg:px-8",
+        isRenderDeferred && "defer-render",
         className,
       )}
     >

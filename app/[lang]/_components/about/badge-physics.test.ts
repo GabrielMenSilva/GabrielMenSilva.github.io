@@ -2,6 +2,7 @@ import {
   angleFromPivot,
   approach,
   dragAngle,
+  limitsFromRoom,
   REST_STATE,
   stepSwing,
   SWING,
@@ -38,15 +39,34 @@ describe("stepSwing", () => {
     expect(halfSwing.angle).toBeLessThan(0);
   });
 
-  it("não passa do ângulo máximo, mesmo com um empurrão forte", () => {
+  it("não passa do ângulo máximo e quica de volta com parte da velocidade", () => {
     const pushed = stepSwing({ angle: SWING.maxAngle - 0.01, velocity: 50 }, FRAME);
     expect(pushed.angle).toBe(SWING.maxAngle);
-    expect(pushed.velocity).toBe(0);
+    expect(pushed.velocity).toBeLessThan(0);
+    expect(Math.abs(pushed.velocity)).toBeLessThan(50);
+  });
+
+  it("respeita limites diferentes para cada lado", () => {
+    const limits = { min: -0.05, max: 0.3 };
+    expect(stepSwing({ angle: -0.04, velocity: -20 }, FRAME, limits).angle).toBe(-0.05);
+    expect(stepSwing({ angle: 0.29, velocity: 20 }, FRAME, limits).angle).toBe(0.3);
   });
 
   it("limita passos longos (aba que volta do fundo) para não explodir", () => {
     const afterLongPause = stepSwing({ angle: 0.3, velocity: 0 }, 5);
     expect(Math.abs(afterLongPause.angle)).toBeLessThanOrEqual(0.3);
+  });
+});
+
+describe("limitsFromRoom", () => {
+  it("dá a cada lado o ângulo em que a base do cartão encosta na folga", () => {
+    const limits = limitsFromRoom(50, 100, 500);
+    expect(Math.sin(-limits.min) * 500).toBeCloseTo(50);
+    expect(Math.sin(limits.max) * 500).toBeCloseTo(100);
+  });
+
+  it("não passa do teto com muito espaço e trava o lado sem espaço", () => {
+    expect(limitsFromRoom(5000, -20, 500)).toEqual({ min: -SWING.maxAngle, max: 0 });
   });
 });
 
@@ -60,7 +80,7 @@ describe("angleFromPivot", () => {
 
 describe("dragAngle", () => {
   it("soma ao ângulo inicial quanto o ponteiro girou em volta do pivô", () => {
-    expect(dragAngle(0.1, 0.2, 0.5)).toBeCloseTo(0.4);
+    expect(dragAngle(0.1, 0.2, 0.3)).toBeCloseTo(0.2);
   });
 
   it("respeita o ângulo máximo", () => {

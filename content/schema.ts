@@ -115,15 +115,27 @@ const technologiesSchema = z.object({
   groups: z.array(z.object({ name: nonEmpty, items: z.array(nonEmpty).min(1) })).min(1),
 });
 
-/** Lista nomeada de competências (só os nomes, uma linha por item). */
+/**
+ * Uma competência: `id` estável (escolhe o ícone, igual nos dois idiomas), o nome no card e
+ * uma explicação curta que aparece quando o card vira. A explicação usa só fatos do currículo.
+ */
+const skillSchema = z.object({
+  id: nonEmpty,
+  name: nonEmpty,
+  description: nonEmpty,
+});
+
+/** Lista nomeada de competências (um card por item). */
 const skillListSchema = z.object({
   title: nonEmpty,
-  items: z.array(nonEmpty).min(1),
+  items: z.array(skillSchema).min(1),
 });
 
 /** Conhecimentos: hard skills e soft skills lado a lado, dentro da seção Habilidades. */
 const knowledgeSchema = z.object({
   title: nonEmpty,
+  /** Dica curta de que os cards viram ao clicar. */
+  hint: nonEmpty,
   hardSkills: skillListSchema,
   softSkills: skillListSchema,
 });

@@ -9,10 +9,13 @@ import {
   angleFromPivot,
   approach,
   clamp,
+  DEFAULT_LIMITS,
   dragAngle,
+  limitsFromRoom,
   REST_STATE,
   stepSwing,
   tiltFromPointer,
+  type SwingLimits,
   type SwingState,
 } from "./badge-physics";
 
@@ -35,6 +38,26 @@ const GLARE_OPACITY = 1;
 const GLARE_RATE = 6;
 const IDLE_FADE_RATE = 3;
 const RAD_TO_DEG = 180 / Math.PI;
+/**
+ * Folga (px) até a borda da tela que o crachá nunca ocupa: cobre o balanço sozinho, a inclinação
+ * 3D e a sombra, para nada ser cortado nem criar rolagem lateral.
+ */
+const EDGE_MARGIN_PX = 20;
+
+/**
+ * Quanto o crachá pode balançar para cada lado sem sair da tela. Sem layout (antes de pintar ou
+ * fora do navegador) fica com os limites padrão.
+ */
+function measureLimits(root: HTMLElement, pendulum: HTMLElement): SwingLimits {
+  const rect = root.getBoundingClientRect();
+  const viewportWidth = document.documentElement.clientWidth;
+  if (viewportWidth === 0 || pendulum.offsetHeight === 0) return DEFAULT_LIMITS;
+  return limitsFromRoom(
+    rect.left - EDGE_MARGIN_PX,
+    viewportWidth - rect.right - EDGE_MARGIN_PX,
+    pendulum.offsetHeight,
+  );
+}
 
 type DragState = {
   pointerId: number;
@@ -51,6 +74,8 @@ type DragState = {
 
 type MotionState = {
   swing: SwingState;
+  /** Medidos pelo espaço livre até a borda da tela (ver measureLimits). */
+  limits: SwingLimits;
   time: number;
   idle: number;
   tiltX: number;
@@ -68,6 +93,7 @@ type MotionState = {
 function createMotionState(): MotionState {
   return {
     swing: REST_STATE,
+    limits: DEFAULT_LIMITS,
     time: 0,
     idle: 0,
     tiltX: 0,
@@ -121,7 +147,7 @@ function clearStyle(element: HTMLElement): void {
 function advance(state: MotionState, seconds: number): void {
   const isDragging = state.drag?.isActive === true;
   state.time += seconds;
-  if (!isDragging) state.swing = stepSwing(state.swing, seconds);
+  if (!isDragging) state.swing = stepSwing(state.swing, seconds, state.limits);
   state.idle = approach(state.idle, isDragging ? 0 : 1, seconds, IDLE_FADE_RATE);
   state.tiltX = approach(state.tiltX, state.targetTiltX, seconds, TILT_RATE);
   state.tiltY = approach(state.tiltY, state.targetTiltY, seconds, TILT_RATE);
@@ -140,6 +166,8 @@ type BadgeMotion = {
   rootRef: RefObject<HTMLDivElement | null>;
   /** Pino onde a fita está presa: o pivô do pêndulo. */
   pivotRef: RefObject<HTMLDivElement | null>;
+  /** Parte que gira (fita + cartão): a altura dela é o comprimento do pêndulo. */
+  pendulumRef: RefObject<HTMLDivElement | null>;
   /** Handlers do cartão (arrastar, inclinar, tocar). */
   cardHandlers: {
     onPointerDown: (event: PointerEvent<HTMLElement>) => void;
@@ -159,10 +187,25 @@ type BadgeMotion = {
 export function useBadgeMotion({ isEnabled, onTap }: UseBadgeMotionOptions): BadgeMotion {
   const rootRef = useRef<HTMLDivElement>(null);
   const pivotRef = useRef<HTMLDivElement>(null);
+  const pendulumRef = useRef<HTMLDivElement>(null);
   const stateRef = useRef<MotionState>(createMotionState());
   const isInView = useInView(rootRef);
   const isPageVisible = usePageVisibility();
   const isRunning = isEnabled && isInView && isPageVisible;
+
+  const updateLimits = useCallback(() => {
+    const root = rootRef.current;
+    const pendulum = pendulumRef.current;
+    if (root && pendulum) stateRef.current.limits = measureLimits(root, pendulum);
+  }, []);
+
+  // Remede o espaço quando a tela muda de tamanho (girar o celular, redimensionar a janela).
+  useEffect(() => {
+    if (!isEnabled) return;
+    updateLimits();
+    window.addEventListener("resize", updateLimits);
+    return () => window.removeEventListener("resize", updateLimits);
+  }, [isEnabled, updateLimits]);
 
   useEffect(() => {
     const element = rootRef.current;
@@ -218,6 +261,7 @@ export function useBadgeMotion({ isEnabled, onTap }: UseBadgeMotionOptions): Bad
       const pivotRect = pivot.getBoundingClientRect();
       const pivotX = pivotRect.left + pivotRect.width / 2;
       const pivotY = pivotRect.top + pivotRect.height / 2;
+      updateLimits();
       const state = stateRef.current;
       const startAngle = displayedAngle(state);
       state.didDrag = false;
@@ -240,7 +284,7 @@ export function useBadgeMotion({ isEnabled, onTap }: UseBadgeMotionOptions): Bad
         // Sem captura o arrasto ainda funciona enquanto o ponteiro estiver sobre o cartão.
       }
     },
-    [isEnabled],
+    [isEnabled, updateLimits],
   );
 
   const handlePointerMove = useCallback(
@@ -265,6 +309,7 @@ export function useBadgeMotion({ isEnabled, onTap }: UseBadgeMotionOptions): Bad
         drag.startAngle,
         drag.pointerStartAngle,
         angleFromPivot(drag.pivotX, drag.pivotY, event.clientX, event.clientY),
+        state.limits,
       );
       const seconds = (event.timeStamp - drag.lastTime) / 1000;
       const measured = seconds > 0 ? (angle - drag.lastAngle) / seconds : state.swing.velocity;
@@ -306,6 +351,7 @@ export function useBadgeMotion({ isEnabled, onTap }: UseBadgeMotionOptions): Bad
   return {
     rootRef,
     pivotRef,
+    pendulumRef,
     cardHandlers: {
       onPointerDown: handlePointerDown,
       onPointerMove: handlePointerMove,

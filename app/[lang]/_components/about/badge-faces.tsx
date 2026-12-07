@@ -123,9 +123,7 @@ export function BadgeBack({ facts }: BadgeBackProps) {
         <dl className="mt-8 space-y-4">
           {facts.map((fact) => (
             <div key={fact.label}>
-              <dt className="font-mono text-micro tracking-widest text-muted-foreground uppercase">
-                {fact.label}
-              </dt>
+              <dt className="text-micro text-muted-foreground">{fact.label}</dt>
               <dd className="mt-1 text-label font-semibold">{fact.value}</dd>
             </div>
           ))}

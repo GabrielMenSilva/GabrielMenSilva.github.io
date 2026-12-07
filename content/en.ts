@@ -51,7 +51,7 @@ export const en: Dictionary = {
   about: {
     title: "About me",
     paragraphs: [
-      "I started Information Systems at PUC-PR in March 2026. That same month I joined Cohapar, the Paraná state housing company, as an IT intern and stayed until September: I handled first-level support tickets, set up computers and printers, and managed user accounts, both on site and remotely.",
+      "I'm an Information Systems student at PUC-PR focused on full stack web development with JavaScript, React, Next.js, Node.js and NestJS. From March to September 2026, I worked as an IT intern at Cohapar, the Paraná state housing company: I handled first-level support tickets on site and remotely, set up computers and printers, and managed user accounts. In my program, I received the Best Presentation award for Stage 1 with Puc Eats, a university food delivery prototype.",
     ],
     photoAlt: "Gabriel Men Silva sitting at a table, wearing a black T-shirt, surrounded by plants",
     facts: [
@@ -60,7 +60,7 @@ export const en: Dictionary = {
       { label: "Languages", value: "Portuguese and English" },
     ],
     resumeCta: "Download résumé (PDF, in Portuguese)",
-    linkedinCta: "View LinkedIn profile",
+    linkedinCta: "Connect on LinkedIn",
     badge: {
       role: "Full Stack Developer",
       flip: "Flip badge",
@@ -82,23 +82,94 @@ export const en: Dictionary = {
 
   knowledge: {
     title: "Knowledge",
+    hint: "Click a card to see what it covers.",
     hardSkills: {
       title: "Hard skills",
       items: [
-        "Object-oriented programming",
-        "Databases and SQL",
-        "REST APIs",
-        "Algorithms and data structures",
-        "Agile methods",
-        "Automated testing",
-        "Git workflow",
-        "IT support",
-        "Microsoft 365",
+        {
+          id: "oop",
+          name: "Object-oriented programming",
+          description:
+            "Organizing code into classes and objects with encapsulation, inheritance and polymorphism. Applied in my Java RPG.",
+        },
+        {
+          id: "sql",
+          name: "Databases and SQL",
+          description:
+            "Modeling tables and relationships and querying data with SQL on PostgreSQL.",
+        },
+        {
+          id: "rest-apis",
+          name: "REST APIs",
+          description:
+            "Building and consuming HTTP APIs with clear routes, methods and status codes, in Node.js and NestJS.",
+        },
+        {
+          id: "algorithms",
+          name: "Algorithms and data structures",
+          description:
+            "Choosing the right data structure and algorithm for each problem, weighing running time and memory.",
+        },
+        {
+          id: "agile",
+          name: "Agile methods",
+          description:
+            "Working in short cycles with prioritized tasks and frequent deliveries, as in Scrum and Kanban.",
+        },
+        {
+          id: "testing",
+          name: "Automated testing",
+          description:
+            "Writing tests that check how the code behaves after every change. This portfolio is tested with Jest and Testing Library.",
+        },
+        {
+          id: "git",
+          name: "Git workflow",
+          description:
+            "Versioning code with branches, small commits and pull requests. All my projects are on GitHub.",
+        },
+        {
+          id: "it-support",
+          name: "IT support",
+          description:
+            "Handling first-level tickets and setting up computers, printers and user accounts, as I did as an IT intern at Cohapar.",
+        },
+        {
+          id: "microsoft-365",
+          name: "Microsoft 365",
+          description:
+            "Microsoft's productivity suite: Word, Excel, Outlook and Teams for documents, spreadsheets and communication.",
+        },
       ],
     },
     softSkills: {
       title: "Soft skills",
-      items: ["Discipline and responsibility", "Teamwork", "Communication", "Dedicated and curious"],
+      items: [
+        {
+          id: "discipline",
+          name: "Discipline and responsibility",
+          description:
+            "Punctuality and following rules, reinforced during military service in the Brazilian Army (20th BIB).",
+        },
+        {
+          id: "teamwork",
+          name: "Teamwork",
+          description:
+            "Organization and supporting the team, built in the Army and as a young apprentice at Bavaresco Supermercados.",
+        },
+        {
+          id: "communication",
+          name: "Communication",
+          description:
+            "Serving customers as a young apprentice and supporting staff as an IT intern.",
+        },
+        {
+          id: "curiosity",
+          name: "Dedicated and curious",
+          description:
+            "I started university and began working as an IT intern in the same month, March 2026.",
+        },
+      ],
     },
   },
 

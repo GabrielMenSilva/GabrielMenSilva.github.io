@@ -1,6 +1,8 @@
 import type { Dictionary } from "@/content/schema";
+import { cn } from "@/lib/utils";
 
 import { SECTION_IDS } from "../nav-items";
+import { KnowledgeCard } from "./knowledge-card";
 
 type KnowledgeListsProps = {
   knowledge: Dictionary["knowledge"];
@@ -9,10 +11,12 @@ type KnowledgeListsProps = {
 type SkillListProps = {
   id: string;
   list: Dictionary["knowledge"]["hardSkills"];
+  /** Colunas da grade de cards (as hard skills têm mais itens que as soft skills). */
+  gridClassName: string;
 };
 
-/** Uma lista de competências: título (h4) e um nome por linha, com divisórias finas. */
-function SkillList({ id, list }: SkillListProps) {
+/** Um grupo de competências: título (h4) e a grade de cards que viram. */
+function SkillList({ id, list, gridClassName }: SkillListProps) {
   return (
     <div role="group" aria-labelledby={id}>
       <h4
@@ -21,11 +25,14 @@ function SkillList({ id, list }: SkillListProps) {
       >
         {list.title}
       </h4>
-      <ul className="mt-3 divide-y divide-border border-y border-border">
+      <ul className={cn("mt-4 grid gap-3 sm:gap-4", gridClassName)}>
         {list.items.map((item) => (
-          <li key={item} className="py-3 font-semibold">
-            {item}
-          </li>
+          <KnowledgeCard
+            key={item.id}
+            id={item.id}
+            name={item.name}
+            description={item.description}
+          />
         ))}
       </ul>
     </div>
@@ -33,16 +40,26 @@ function SkillList({ id, list }: SkillListProps) {
 }
 
 /**
- * Conhecimentos, dentro da seção Habilidades: hard skills e soft skills lado a lado a partir
- * de `lg` e empilhadas no celular. Só os nomes (uma lista por coluna, por isso <ul>, não <table>).
+ * Conhecimentos, dentro da seção Habilidades: cards com ícone e nome que viram ao clicar para
+ * mostrar do que se trata. Hard skills em 3×3 e soft skills em 2×2, lado a lado a partir de `lg`
+ * (colunas 3fr/2fr para os cards terem quase a mesma largura); empilhadas no celular.
  */
 export function KnowledgeLists({ knowledge }: KnowledgeListsProps) {
   return (
     <div id={SECTION_IDS.knowledge} className="mt-20 sm:mt-24">
       <h3 className="text-h3 font-extrabold font-stretch-expanded">{knowledge.title}</h3>
-      <div className="mt-8 grid gap-10 lg:grid-cols-2 lg:gap-16">
-        <SkillList id="lista-hard-skills" list={knowledge.hardSkills} />
-        <SkillList id="lista-soft-skills" list={knowledge.softSkills} />
+      <p className="mt-3 text-label text-muted-foreground">{knowledge.hint}</p>
+      <div className="mt-8 grid gap-10 lg:grid-cols-[3fr_2fr] lg:gap-12">
+        <SkillList
+          id="lista-hard-skills"
+          list={knowledge.hardSkills}
+          gridClassName="grid-cols-2 sm:grid-cols-3"
+        />
+        <SkillList
+          id="lista-soft-skills"
+          list={knowledge.softSkills}
+          gridClassName="grid-cols-2 sm:grid-cols-4 lg:grid-cols-2"
+        />
       </div>
     </div>
   );

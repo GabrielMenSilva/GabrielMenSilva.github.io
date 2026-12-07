@@ -11,12 +11,21 @@ export type SwingState = {
   velocity: number;
 };
 
-/** Mola (s⁻²), amortecimento (s⁻¹) e ângulo máximo (rad, ~40°). */
+/**
+ * Mola (s⁻²), amortecimento (s⁻¹), teto do ângulo (rad, ~20°) e quanto da velocidade sobra
+ * quando o crachá bate no limite e volta (quique leve, sem parada seca).
+ */
 export const SWING = {
   stiffness: 26,
   damping: 2.4,
-  maxAngle: 0.7,
+  maxAngle: 0.35,
+  bounce: 0.35,
 } as const;
+
+/** Ângulos permitidos: `min` (negativo, ponta para a esquerda) e `max` (positivo, direita). */
+export type SwingLimits = { min: number; max: number };
+
+export const DEFAULT_LIMITS: SwingLimits = { min: -SWING.maxAngle, max: SWING.maxAngle };
 
 /** Passo máximo de integração: abas que voltam do fundo não fazem o crachá "explodir". */
 const MAX_STEP_SECONDS = 1 / 30;
@@ -28,17 +37,34 @@ export function clamp(value: number, min: number, max: number): number {
 }
 
 /**
- * Avança o pêndulo `seconds` segundos (Euler semi-implícito, estável para esta mola).
- * Ao bater no limite, o ângulo para e a velocidade zera, como uma fita esticada.
+ * Limites a partir do espaço livre (px) de cada lado e do comprimento do pêndulo (px, do pivô à
+ * base do cartão): a ponta de baixo anda ~comprimento·sen(ângulo). Nunca passa do teto.
  */
-export function stepSwing(state: SwingState, seconds: number): SwingState {
+export function limitsFromRoom(leftRoom: number, rightRoom: number, length: number): SwingLimits {
+  const toAngle = (room: number) =>
+    Math.min(SWING.maxAngle, Math.asin(clamp(room / Math.max(1, length), 0, 1)));
+  return { min: -toAngle(leftRoom), max: toAngle(rightRoom) };
+}
+
+/**
+ * Avança o pêndulo `seconds` segundos (Euler semi-implícito, estável para esta mola).
+ * Ao bater no limite, o crachá para ali e volta com parte da velocidade (quique leve).
+ */
+export function stepSwing(
+  state: SwingState,
+  seconds: number,
+  limits: SwingLimits = DEFAULT_LIMITS,
+): SwingState {
   const dt = clamp(seconds, 0, MAX_STEP_SECONDS);
   const acceleration = -SWING.stiffness * Math.sin(state.angle) - SWING.damping * state.velocity;
   const velocity = state.velocity + acceleration * dt;
   const angle = state.angle + velocity * dt;
 
-  if (Math.abs(angle) > SWING.maxAngle) {
-    return { angle: Math.sign(angle) * SWING.maxAngle, velocity: 0 };
+  if (angle > limits.max) {
+    return { angle: limits.max, velocity: -Math.abs(velocity) * SWING.bounce };
+  }
+  if (angle < limits.min) {
+    return { angle: limits.min, velocity: Math.abs(velocity) * SWING.bounce };
   }
   return { angle, velocity };
 }
@@ -52,8 +78,13 @@ export function angleFromPivot(pivotX: number, pivotY: number, x: number, y: num
  * Ângulo enquanto o usuário arrasta: o ângulo que o crachá tinha ao ser pego mais quanto o
  * ponteiro girou em volta do pivô desde então.
  */
-export function dragAngle(startAngle: number, pointerStartAngle: number, pointerAngle: number) {
-  return clamp(startAngle + pointerAngle - pointerStartAngle, -SWING.maxAngle, SWING.maxAngle);
+export function dragAngle(
+  startAngle: number,
+  pointerStartAngle: number,
+  pointerAngle: number,
+  limits: SwingLimits = DEFAULT_LIMITS,
+): number {
+  return clamp(startAngle + pointerAngle - pointerStartAngle, limits.min, limits.max);
 }
 
 /** Aproxima `current` de `target` de forma independente da taxa de quadros. */

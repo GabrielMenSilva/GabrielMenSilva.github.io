@@ -83,13 +83,15 @@ describe("conteúdo (pt e en)", () => {
     expect(journey.items.length).toBeGreaterThan(0);
   });
 
-  it("Conhecimentos tem hard skills e soft skills, só os nomes", () => {
+  it("Conhecimentos tem hard skills e soft skills, cada uma com ícone e explicação", () => {
     expect(pt.knowledge.title).toBe("Conhecimentos");
     expect(pt.knowledge.hardSkills.title).toBe("Hard skills");
     expect(pt.knowledge.softSkills.title).toBe("Soft skills");
     expect(en.knowledge.hardSkills.title).toBe("Hard skills");
     expect(en.knowledge.softSkills.title).toBe("Soft skills");
-    expect(pt.knowledge.hardSkills.items).toEqual([
+    const names = (list: Dictionary["knowledge"]["hardSkills"]) =>
+      list.items.map((item) => item.name);
+    expect(names(pt.knowledge.hardSkills)).toEqual([
       "Programação orientada a objetos",
       "Banco de dados e SQL",
       "APIs REST",
@@ -100,15 +102,29 @@ describe("conteúdo (pt e en)", () => {
       "Suporte de TI",
       "Microsoft 365",
     ]);
-    expect(pt.knowledge.softSkills.items).toEqual([
+    expect(names(pt.knowledge.softSkills)).toEqual([
       "Disciplina e responsabilidade",
       "Trabalho em equipe",
       "Comunicação",
       "Dedicado e curioso",
     ]);
-    expect(en.knowledge.hardSkills.items).toHaveLength(pt.knowledge.hardSkills.items.length);
-    expect(en.knowledge.softSkills.items).toHaveLength(pt.knowledge.softSkills.items.length);
-    expect(JSON.stringify(pt.knowledge)).not.toMatch(/PREENCHER|situação/);
+    // Os ids escolhem o ícone e são os mesmos nos dois idiomas.
+    const ids = (dictionary: Dictionary) =>
+      [...dictionary.knowledge.hardSkills.items, ...dictionary.knowledge.softSkills.items].map(
+        (item) => item.id,
+      );
+    expect(ids(en)).toEqual(ids(pt));
+    expect(new Set(ids(pt)).size).toBe(ids(pt).length);
+    for (const dictionary of [pt, en]) {
+      for (const item of [
+        ...dictionary.knowledge.hardSkills.items,
+        ...dictionary.knowledge.softSkills.items,
+      ]) {
+        expect(item.description.length).toBeGreaterThan(0);
+      }
+      expect(JSON.stringify(dictionary.knowledge)).not.toMatch(/PREENCHER/);
+    }
+    expect(JSON.stringify(pt.knowledge)).not.toMatch(/situação/);
   });
 
   it("o hero não tem parágrafo de apoio e o Sobre tem um parágrafo e três fatos sem datas", () => {

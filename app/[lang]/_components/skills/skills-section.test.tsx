@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 
 import { en } from "@/content/en";
 import { pt } from "@/content/pt";
@@ -16,6 +16,12 @@ function topicCards() {
   return screen
     .getAllByRole("region")
     .filter((card) => card.getAttribute("aria-labelledby")?.startsWith("grupo-"));
+}
+
+/** Nome acessível de um card (vem do aria-labelledby). */
+function accessibleName(button: HTMLElement) {
+  const id = button.getAttribute("aria-labelledby");
+  return id ? document.getElementById(id)?.textContent : null;
 }
 
 function tileNames(card: HTMLElement) {
@@ -72,21 +78,41 @@ describe("SkillsSection", () => {
     );
     const movement = (javascript?.className ?? "")
       .split(/\s+/)
-      .filter((name) => !name.startsWith("transition-") && /translate|shadow-tile|animate/.test(name));
+      .filter(
+        (name) => !name.startsWith("transition-") && /translate|shadow-tile|animate/.test(name),
+      );
     for (const name of movement) expect(name).toMatch(/^motion-safe:/);
   });
 
-  it("Conhecimentos tem as listas Hard skills e Soft skills, só com nomes", () => {
+  it("Conhecimentos tem as listas Hard skills e Soft skills, um card-botão por competência", () => {
     renderSkills();
     expect(screen.getByRole("heading", { level: 3, name: "Conhecimentos" })).toBeInTheDocument();
+    expect(screen.getByText(pt.knowledge.hint)).toBeInTheDocument();
     const hard = screen.getByRole("group", { name: "Hard skills" });
     const soft = screen.getByRole("group", { name: "Soft skills" });
     expect(within(hard).getAllByRole("listitem")).toHaveLength(9);
-    expect(
-      within(soft)
-        .getAllByRole("listitem")
-        .map((item) => item.textContent),
-    ).toEqual(pt.knowledge.softSkills.items);
+    const softCards = within(soft).getAllByRole("button");
+    expect(softCards.map(accessibleName)).toEqual(
+      pt.knowledge.softSkills.items.map((item) => item.name),
+    );
+    for (const card of softCards) expect(card).toHaveAttribute("aria-expanded", "false");
+  });
+
+  it("clicar no card vira para a explicação e clicar de novo desvira", () => {
+    renderSkills();
+    const [git] = pt.knowledge.hardSkills.items.filter((item) => item.id === "git");
+    const card = screen.getByRole("button", { name: git.name });
+    expect(card).toHaveAttribute("aria-expanded", "false");
+    expect(card).not.toHaveAccessibleDescription();
+
+    fireEvent.click(card);
+    expect(card).toHaveAttribute("aria-expanded", "true");
+    expect(card).toHaveAccessibleDescription(git.description);
+    expect(card.querySelector(".rotate-y-180")).not.toBeNull();
+
+    fireEvent.click(card);
+    expect(card).toHaveAttribute("aria-expanded", "false");
+    expect(card).not.toHaveAccessibleDescription();
   });
 
   it("usa os nomes do inglês na página em inglês", () => {

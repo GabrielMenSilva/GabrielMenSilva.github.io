@@ -52,7 +52,7 @@ export const pt: Dictionary = {
   about: {
     title: "Sobre mim",
     paragraphs: [
-      "Entrei em Sistemas de Informação na PUC-PR em março de 2026. No mesmo mês comecei um estágio de TI na Cohapar, onde fiquei até setembro: atendia chamados N1, instalava e configurava computadores e impressoras e cuidava de contas de usuário, no local e por acesso remoto.",
+      "Sou estudante de Sistemas de Informação na PUC-PR e me dedico ao desenvolvimento web full stack, com JavaScript, React, Next.js, Node.js e NestJS. De março a setembro de 2026, atuei como estagiário de TI na Cohapar: atendi chamados de suporte N1, presencialmente e por acesso remoto, configurei computadores e impressoras e administrei contas de usuários. No curso, recebi o reconhecimento de Melhor Apresentação da Etapa 1 com o Puc Eats, protótipo de delivery universitário.",
     ],
     photoAlt: "Gabriel Men Silva sentado à mesa, de camiseta preta, em um ambiente com plantas",
     facts: [
@@ -61,7 +61,7 @@ export const pt: Dictionary = {
       { label: "Idiomas", value: "Português e Inglês" },
     ],
     resumeCta: "Baixar currículo (PDF)",
-    linkedinCta: "Ver perfil no LinkedIn",
+    linkedinCta: "Conectar no LinkedIn",
     badge: {
       role: "Desenvolvedor Full Stack",
       flip: "Virar crachá",
@@ -83,23 +83,93 @@ export const pt: Dictionary = {
 
   knowledge: {
     title: "Conhecimentos",
+    hint: "Clique em um card para ver do que se trata.",
     hardSkills: {
       title: "Hard skills",
       items: [
-        "Programação orientada a objetos",
-        "Banco de dados e SQL",
-        "APIs REST",
-        "Algoritmos e estruturas de dados",
-        "Metodologias ágeis",
-        "Testes automatizados",
-        "Fluxo de trabalho com Git",
-        "Suporte de TI",
-        "Microsoft 365",
+        {
+          id: "oop",
+          name: "Programação orientada a objetos",
+          description:
+            "Organizar o código em classes e objetos, com encapsulamento, herança e polimorfismo. Aplicada no RPG em Java.",
+        },
+        {
+          id: "sql",
+          name: "Banco de dados e SQL",
+          description:
+            "Modelar tabelas e relacionamentos e consultar dados com SQL, usando PostgreSQL.",
+        },
+        {
+          id: "rest-apis",
+          name: "APIs REST",
+          description:
+            "Criar e consumir APIs HTTP com rotas, métodos e códigos de status bem definidos, em Node.js e NestJS.",
+        },
+        {
+          id: "algorithms",
+          name: "Algoritmos e estruturas de dados",
+          description:
+            "Escolher a estrutura de dados e o algoritmo adequados a cada problema, considerando tempo de execução e memória.",
+        },
+        {
+          id: "agile",
+          name: "Metodologias ágeis",
+          description:
+            "Trabalhar em ciclos curtos, com tarefas priorizadas e entregas frequentes, como no Scrum e no Kanban.",
+        },
+        {
+          id: "testing",
+          name: "Testes automatizados",
+          description:
+            "Escrever testes que verificam o comportamento do código a cada mudança. Este portfólio é testado com Jest e Testing Library.",
+        },
+        {
+          id: "git",
+          name: "Fluxo de trabalho com Git",
+          description:
+            "Versionar o código com branches, commits pequenos e pull requests. Todos os meus projetos estão no GitHub.",
+        },
+        {
+          id: "it-support",
+          name: "Suporte de TI",
+          description:
+            "Atender chamados N1 e configurar computadores, impressoras e contas de usuários, como no estágio na Cohapar.",
+        },
+        {
+          id: "microsoft-365",
+          name: "Microsoft 365",
+          description:
+            "Pacote de produtividade da Microsoft: Word, Excel, Outlook e Teams para documentos, planilhas e comunicação.",
+        },
       ],
     },
     softSkills: {
       title: "Soft skills",
-      items: ["Disciplina e responsabilidade", "Trabalho em equipe", "Comunicação", "Dedicado e curioso"],
+      items: [
+        {
+          id: "discipline",
+          name: "Disciplina e responsabilidade",
+          description:
+            "Pontualidade e cumprimento de normas, reforçados no serviço militar no Exército Brasileiro (20º BIB).",
+        },
+        {
+          id: "teamwork",
+          name: "Trabalho em equipe",
+          description:
+            "Organização e apoio ao time, desenvolvidos no Exército e como jovem aprendiz no Bavaresco Supermercados.",
+        },
+        {
+          id: "communication",
+          name: "Comunicação",
+          description:
+            "Atendimento ao público como jovem aprendiz e suporte a colaboradores no estágio em TI.",
+        },
+        {
+          id: "curiosity",
+          name: "Dedicado e curioso",
+          description: "Comecei a faculdade e o estágio em TI no mesmo mês, em março de 2026.",
+        },
+      ],
     },
   },
 
