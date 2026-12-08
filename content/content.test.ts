@@ -30,10 +30,10 @@ describe("conteúdo (pt e en)", () => {
     expect(() => getDictionary(locale)).not.toThrow();
   });
 
-  it("exibe 15 tecnologias, contadas a partir dos dados", () => {
-    expect(countTechnologies(pt.technologies.groups)).toBe(15);
-    expect(countTechnologies(en.technologies.groups)).toBe(15);
-    expect(Object.keys(TECHNOLOGIES)).toHaveLength(15);
+  it("exibe 16 tecnologias, contadas a partir dos dados", () => {
+    expect(countTechnologies(pt.technologies.groups)).toBe(16);
+    expect(countTechnologies(en.technologies.groups)).toBe(16);
+    expect(Object.keys(TECHNOLOGIES)).toHaveLength(16);
   });
 
   it("pt e en têm as mesmas tecnologias, na mesma ordem e nos mesmos grupos", () => {
@@ -45,7 +45,7 @@ describe("conteúdo (pt e en)", () => {
 
   it("agrupa as tecnologias por tópico, na ordem combinada", () => {
     expect(pt.technologies.groups.map((group) => [group.name, group.items])).toEqual([
-      ["Linguagens", ["javascript", "java", "python"]],
+      ["Linguagens", ["javascript", "java", "python", "php"]],
       ["Banco de dados", ["sql", "postgresql"]],
       ["Front-end", ["html", "css", "react", "react-router", "nextjs"]],
       ["Back-end", ["nodejs", "nestjs"]],
