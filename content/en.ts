@@ -71,7 +71,7 @@ export const en: Dictionary = {
   technologies: {
     title: "Skills",
     groups: [
-      { name: "Languages", items: ["javascript", "java", "python"] },
+      { name: "Languages", items: ["javascript", "java", "python", "php"] },
       { name: "Databases", items: ["sql", "postgresql"] },
       { name: "Front-end", items: ["html", "css", "react", "react-router", "nextjs"] },
       { name: "Back-end", items: ["nodejs", "nestjs"] },

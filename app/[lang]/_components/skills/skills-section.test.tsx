@@ -48,7 +48,7 @@ describe("SkillsSection", () => {
   it("cada card tem as tecnologias certas, em quadrados", () => {
     renderSkills();
     const byName = (name: string) => tileNames(screen.getByRole("region", { name }));
-    expect(byName("Linguagens")).toEqual(["JavaScript", "Java", "Python"]);
+    expect(byName("Linguagens")).toEqual(["JavaScript", "Java", "Python", "PHP"]);
     expect(byName("Banco de dados")).toEqual(["SQL", "PostgreSQL"]);
     expect(byName("Front-end")).toEqual(["HTML", "CSS", "React", "React Router", "Next.js"]);
     expect(byName("Back-end")).toEqual(["Node.js", "NestJS"]);
@@ -59,7 +59,7 @@ describe("SkillsSection", () => {
   it("cada quadrado tem o nome visível e o logo decorativo; nada é clicável", () => {
     renderSkills();
     const tiles = topicCards().flatMap((card) => within(card).getAllByRole("listitem"));
-    expect(tiles).toHaveLength(15);
+    expect(tiles).toHaveLength(16);
     for (const tile of tiles) {
       expect(tile.textContent?.trim().length).toBeGreaterThan(0);
       expect(tile.querySelector("svg")).toHaveAttribute("aria-hidden", "true");

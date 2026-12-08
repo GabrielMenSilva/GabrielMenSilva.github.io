@@ -6,6 +6,7 @@ import {
   siNestjs,
   siNextdotjs,
   siNodedotjs,
+  siPhp,
   siReact,
   type SimpleIcon,
 } from "simple-icons";
@@ -50,6 +51,7 @@ export const TECH_TONE_HOVER_CLASSES = {
     "hover:border-tech-javascript motion-safe:hover:shadow-tech-javascript/40",
   java: "hover:border-tech-java motion-safe:hover:shadow-tech-java/40",
   python: "hover:border-tech-python-blue motion-safe:hover:shadow-tech-python-blue/40",
+  php: "hover:border-tech-php motion-safe:hover:shadow-tech-php/40",
   sql: "hover:border-tech-sql motion-safe:hover:shadow-tech-sql/40",
   postgresql:
     "hover:border-tech-postgresql motion-safe:hover:shadow-tech-postgresql/40",
@@ -86,6 +88,7 @@ export const TECHNOLOGIES = {
   },
   java: { name: "Java", icon: JAVA_ICON, tone: "java" },
   python: { name: "Python", icon: PYTHON_ICON, tone: "python" },
+  php: { name: "PHP", icon: fromSimpleIcon(siPhp, "fill-tech-php"), tone: "php" },
   sql: { name: "SQL", icon: DATABASE_ICON, tone: "sql" },
   postgresql: { name: "PostgreSQL", icon: POSTGRESQL_ICON, tone: "postgresql" },
   html: { name: "HTML", icon: fromSimpleIcon(siHtml5, "fill-tech-html"), tone: "html" },
