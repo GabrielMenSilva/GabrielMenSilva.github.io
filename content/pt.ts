@@ -7,18 +7,17 @@ import type { Dictionary } from "@/content/schema";
  */
 export const pt: Dictionary = {
   meta: {
-    title: "Gabriel Men Silva | Desenvolvedor Full-Stack em formação",
+    title: "Gabriel Men Silva | Estudante de Sistemas de Informação",
     description:
-      "Portfólio de Gabriel Men Silva, estudante de Sistemas de Informação na PUC-PR em busca de estágio em tecnologia. Projetos com JavaScript, React, Python e Java.",
-    ogImageAlt: "Gabriel Men Silva, desenvolvedor full-stack em formação",
+      "Portfólio de Gabriel Men Silva, estudante de Sistemas de Informação na PUC-PR, em Curitiba. Projetos em HTML, CSS, JavaScript, Java e Python.",
+    ogImageAlt: "Gabriel Men Silva, estudante de Sistemas de Informação na PUC-PR",
   },
 
   ui: {
-    skipToContent: "Pular para o conteúdo",
+    skipToContent: "Ir para o conteúdo",
     primaryNavigation: "Navegação principal",
     openMenu: "Abrir menu",
     closeMenu: "Fechar menu",
-    toggleTheme: "Alternar tema claro e escuro",
     languageSwitcher: "Idioma",
     languages: {
       pt: { short: "PT", name: "Português" },
@@ -26,49 +25,163 @@ export const pt: Dictionary = {
     },
     backToTop: "Voltar ao topo",
     opensInNewTab: "(abre em nova aba)",
+    downloadResume: "Baixar currículo",
     nav: {
+      home: "Início",
       about: "Sobre",
-      technologies: "Tecnologias",
-      knowledge: "Conhecimentos",
-      skills: "Skills",
-      softSkills: "Soft skills",
+      skills: "Habilidades",
       projects: "Projetos",
+      journey: "Trajetória",
       contact: "Contato",
     },
   },
 
   hero: {
-    greeting: "Olá, eu sou",
-    role: "Desenvolvedor Full-Stack em formação",
-    valueProposition:
-      "Estudo Sistemas de Informação na PUC-PR e construo aplicações web com JavaScript e React, além de projetos em Python e Java. Meu protótipo de delivery universitário, o Puc Eats, ganhou o prêmio de Melhor Apresentação da Etapa 1 na disciplina Experiência Criativa.",
-    location: "Curitiba, PR",
-    availability: "Em busca de estágio em tecnologia",
+    role: "Estudante de Sistemas de Informação",
+    eyebrow: "Gabriel Men Silva - Desenvolvedor Full Stack",
+    headline: "Conectando pessoas e transformando ideias em soluções.",
     primaryCta: "Ver projetos",
-    secondaryCta: "Baixar currículo (PDF)",
-    socialLabel: "Redes",
+    secondaryCta: "Falar comigo",
+    scrollCue: "Role para conhecer",
+    sceneDescription:
+      "Animação decorativa: um planeta Terra roxo formado por zeros e uns gira no espaço, com estrelas vindo em direção à tela e linhas de luz ligando Curitiba a cidades de outros continentes.",
+    pauseAnimation: "Pausar animação do planeta",
+    playAnimation: "Retomar animação do planeta",
   },
 
   about: {
     title: "Sobre mim",
     paragraphs: [
-      "Sou estudante de Sistemas de Informação na PUC-PR e desenvolvedor em formação, com foco em desenvolvimento web e soluções full-stack. Venho criando projetos para colocar em prática o que aprendo e evoluir como profissional.",
-      "Antes da faculdade, servi no Exército Brasileiro (20º BIB) e fui Jovem Aprendiz no Bavaresco Supermercados. Em 2026 comecei como estagiário de TI na Cohapar, dando suporte técnico aos colaboradores e atendendo chamados de nível 1.",
-      "Sou curioso, dedicado e gosto de resolver problemas e transformar ideias em soluções que funcionam. Busco uma oportunidade de estágio para contribuir com projetos reais e continuar crescendo na área de tecnologia.",
+      "Sou estudante de Sistemas de Informação na PUC-PR e me dedico ao desenvolvimento web full stack, com JavaScript, React, Next.js, Node.js e NestJS. De março a setembro de 2026, atuei como estagiário de TI na Cohapar: atendi chamados de suporte N1, presencialmente e por acesso remoto, configurei computadores e impressoras e administrei contas de usuários. No curso, recebi o reconhecimento de Melhor Apresentação da Etapa 1 com o Puc Eats, protótipo de delivery universitário.",
     ],
     photoAlt: "Gabriel Men Silva sentado à mesa, de camiseta preta, em um ambiente com plantas",
     facts: [
-      { label: "Formação", value: "Sistemas de Informação, PUC-PR (2026 a 2029)" },
-      { label: "Localização", value: "Curitiba, PR" },
-      { label: "Inglês", value: "Básico (A2), em aperfeiçoamento" },
-      { label: "Objetivo", value: "Estágio em tecnologia" },
+      { label: "Formação", value: "Sistemas de Informação, PUC-PR" },
+      { label: "Cidade", value: "Curitiba, PR" },
+      { label: "Idiomas", value: "Português e Inglês" },
     ],
-    experienceTitle: "Experiência",
-    experience: [
+    resumeCta: "Baixar currículo (PDF)",
+    linkedinCta: "Conectar no LinkedIn",
+    badge: {
+      role: "Desenvolvedor Full Stack",
+      flip: "Virar crachá",
+      hint: "Arraste para balançar",
+    },
+  },
+
+  technologies: {
+    title: "Habilidades",
+    groups: [
+      { name: "Linguagens", items: ["javascript", "java", "python"] },
+      { name: "Banco de dados", items: ["sql", "postgresql"] },
+      { name: "Front-end", items: ["html", "css", "react", "react-router", "nextjs"] },
+      { name: "Back-end", items: ["nodejs", "nestjs"] },
+      { name: "Mobile", items: ["react-native"] },
+      { name: "Ferramentas", items: ["git", "github"] },
+    ],
+  },
+
+  knowledge: {
+    title: "Conhecimentos",
+    hardSkills: {
+      title: "Hard skills",
+      items: [
+        {
+          id: "oop",
+          name: "Programação orientada a objetos",
+          description:
+            "Organizar o código em classes e objetos, com encapsulamento, herança e polimorfismo. Aplicada no RPG em Java.",
+        },
+        {
+          id: "sql",
+          name: "Banco de dados e SQL",
+          description:
+            "Modelar tabelas e relacionamentos e consultar dados com SQL, usando PostgreSQL.",
+        },
+        {
+          id: "rest-apis",
+          name: "APIs REST",
+          description:
+            "Criar e consumir APIs HTTP com rotas, métodos e códigos de status bem definidos, em Node.js e NestJS.",
+        },
+        {
+          id: "algorithms",
+          name: "Algoritmos e estruturas de dados",
+          description:
+            "Escolher a estrutura de dados e o algoritmo adequados a cada problema, considerando tempo de execução e memória.",
+        },
+        {
+          id: "agile",
+          name: "Metodologias ágeis",
+          description:
+            "Trabalhar em ciclos curtos, com tarefas priorizadas e entregas frequentes, como no Scrum e no Kanban.",
+        },
+        {
+          id: "testing",
+          name: "Testes automatizados",
+          description:
+            "Escrever testes que verificam o comportamento do código a cada mudança. Este portfólio é testado com Jest e Testing Library.",
+        },
+        {
+          id: "git",
+          name: "Fluxo de trabalho com Git",
+          description:
+            "Versionar o código com branches, commits pequenos e pull requests. Todos os meus projetos estão no GitHub.",
+        },
+        {
+          id: "it-support",
+          name: "Suporte de TI",
+          description:
+            "Atender chamados N1 e configurar computadores, impressoras e contas de usuários, como no estágio na Cohapar.",
+        },
+        {
+          id: "microsoft-365",
+          name: "Microsoft 365",
+          description:
+            "Pacote de produtividade da Microsoft: Word, Excel, Outlook e Teams para documentos, planilhas e comunicação.",
+        },
+      ],
+    },
+    softSkills: {
+      title: "Soft skills",
+      items: [
+        {
+          id: "discipline",
+          name: "Disciplina e responsabilidade",
+          description:
+            "Pontualidade e cumprimento de normas, reforçados no serviço militar no Exército Brasileiro (20º BIB).",
+        },
+        {
+          id: "teamwork",
+          name: "Trabalho em equipe",
+          description:
+            "Organização e apoio ao time, desenvolvidos no Exército e como jovem aprendiz no Bavaresco Supermercados.",
+        },
+        {
+          id: "communication",
+          name: "Comunicação",
+          description:
+            "Atendimento ao público como jovem aprendiz e suporte a colaboradores no estágio em TI.",
+        },
+        {
+          id: "curiosity",
+          name: "Dedicado e curioso",
+          description: "Comecei a faculdade e o estágio em TI no mesmo mês, em março de 2026.",
+        },
+      ],
+    },
+  },
+
+  journey: {
+    title: "Trajetória",
+    intro: "Do mais recente para o mais antigo.",
+    items: [
       {
-        role: "Estagiário de TI",
+        id: "cohapar",
+        kind: "work",
+        period: "Março a setembro de 2026",
+        title: "Estágio em TI",
         organization: "Cohapar",
-        period: "2026",
         highlights: [
           "Suporte técnico presencial e remoto aos colaboradores",
           "Instalação, configuração e manutenção de computadores, impressoras e periféricos",
@@ -77,146 +190,49 @@ export const pt: Dictionary = {
         ],
       },
       {
-        role: "Serviço Militar",
-        organization: "Exército Brasileiro (20º BIB)",
+        id: "servico-militar",
+        kind: "work",
         period: "2024 a 2025",
+        title: "Serviço Militar",
+        organization: "Exército Brasileiro, 20º BIB",
         highlights: [
           "Atividades administrativas e operacionais",
           "Disciplina, pontualidade e cumprimento de normas",
-          "Trabalho em equipe sob pressão e com prazos",
+          "Trabalho em equipe e organização",
         ],
       },
       {
-        role: "Jovem Aprendiz",
-        organization: "Bavaresco Supermercados",
+        id: "jovem-aprendiz",
+        kind: "work",
         period: "2022 a 2023",
+        title: "Jovem Aprendiz",
+        organization: "Bavaresco Supermercados",
         highlights: [
           "Apoio em atividades administrativas e operacionais",
           "Atendimento ao público e suporte à equipe",
+          "Organização de tarefas e cumprimento de rotinas",
         ],
-      },
-    ],
-  },
-
-  technologies: {
-    title: "Tecnologias",
-    intro: "O que uso nos meus projetos, por categoria.",
-    groups: [
-      { name: "Linguagens", items: ["html", "css", "javascript", "java", "python"] },
-      { name: "Frameworks e bibliotecas", items: ["react", "react-router"] },
-      { name: "Banco de dados", items: ["mysql"] },
-      { name: "Ferramentas", items: ["github"] },
-    ],
-  },
-
-  knowledge: {
-    title: "Conhecimentos",
-    intro: "Áreas e conceitos que já apliquei em projetos, no curso ou no trabalho.",
-    items: [
-      {
-        name: "Programação orientada a objetos",
-        description:
-          "Classes, encapsulamento com getters e setters e entrada de dados pelo terminal, no RPG em Java.",
-      },
-      {
-        name: "Desenvolvimento web responsivo",
-        description:
-          "Layouts com flexbox, transições e adaptação para desktop, tablet e celular na versão 1 do portfólio.",
-      },
-      {
-        name: "Experiência do usuário",
-        description:
-          "Fluxos de login, cadastro, busca, filtros e notificações pensados para estudantes no Puc Eats.",
-      },
-      {
-        name: "Banco de dados relacional",
-        description: "Noções de MySQL e de bancos de dados relacionais.",
-      },
-      {
-        name: "Suporte de TI",
-        description:
-          "Atendimento de chamados N1 e configuração de computadores, periféricos, softwares e contas de usuário.",
-      },
-      {
-        name: "Versionamento e publicação",
-        description: "Projetos versionados no GitHub e publicados no GitHub Pages.",
-      },
-    ],
-  },
-
-  hardSkills: {
-    title: "Skills",
-    intro: "Cada habilidade com o lugar onde eu a usei.",
-    items: [
-      {
-        name: "HTML, CSS e JavaScript",
-        context:
-          "Puc Eats: login, cadastro, cardápio, busca, filtros e notificações de promoções. Portfólio v1: cards de projeto expansíveis.",
-      },
-      {
-        name: "Python",
-        context:
-          "Fitcore: cálculos de IMC, hidratação diária, gasto calórico e taxa metabólica basal, com metas de emagrecimento, manutenção ou ganho de massa.",
-      },
-      {
-        name: "Java e POO",
-        context:
-          "RPG em Java: criação de personagem pelo terminal com Scanner e edição de atributos por getters e setters.",
-      },
-      {
-        name: "React e React Router",
-        context: "[PREENCHER: em que projeto, curso ou trabalho você usou React e React Router]",
-      },
-      {
-        name: "MySQL",
-        context: "[PREENCHER: em que projeto ou disciplina você usou MySQL]",
-      },
-      {
-        name: "Suporte técnico",
-        context:
-          "Estágio na Cohapar: chamados N1, manutenção de equipamentos e configuração de sistemas.",
-      },
-    ],
-  },
-
-  softSkills: {
-    title: "Soft skills",
-    intro: "Comportamentos que já foram postos à prova, com a evidência de cada um.",
-    items: [
-      {
-        name: "Comunicação e apresentação",
-        evidence:
-          "O Puc Eats recebeu o prêmio de Melhor Apresentação da Etapa 1 na disciplina Experiência Criativa da PUCPR.",
-      },
-      {
-        name: "Disciplina e pontualidade",
-        evidence: "Serviço Militar no 20º BIB do Exército Brasileiro, de 2024 a 2025.",
-      },
-      {
-        name: "Trabalho sob pressão",
-        evidence:
-          "Atividades operacionais com prazos no Exército e atendimento de chamados N1 na Cohapar.",
-      },
-      {
-        name: "Atendimento e empatia",
-        evidence:
-          "Atendimento ao público como Jovem Aprendiz e suporte presencial e remoto aos colaboradores da Cohapar.",
       },
     ],
   },
 
   projects: {
-    title: "Projetos",
-    intro: "Cinco projetos que mostram como eu penso, construo e apresento soluções.",
+    title: "Projetos e certificados",
+    intro: "Projetos do curso e pessoais, todos com o código no GitHub.",
     labels: {
+      tabs: "Mostrar",
+      projectsTab: "Projetos",
+      certificatesTab: "Certificados",
+      awarded: "Premiado",
       problem: "Problema",
-      role: "Meu papel",
-      stack: "Stack",
+      role: "O que fiz",
+      stack: "Feito com",
       result: "Resultado",
-      code: "Código",
+      code: "GitHub",
       demo: "Ver online",
       award: "Reconhecimento",
       viewCertificate: "Ver certificado",
+      allOnGithub: "Todos no GitHub",
     },
     items: [
       {
@@ -236,7 +252,6 @@ export const pt: Dictionary = {
           width: 1200,
           height: 594,
         },
-        isFeatured: true,
         links: {
           code: "https://github.com/GabrielMenSilva/Puc-Eats-Delivery-universitario",
           demo: "https://gabrielmensilva.github.io/Puc-Eats-Delivery-universitario/",
@@ -255,6 +270,25 @@ export const pt: Dictionary = {
         },
       },
       {
+        id: "batalha-pokemon",
+        title: "Batalha Pokémon",
+        summary:
+          "Projeto final de POO na PUCPR: batalha por turnos contra a CPU, em Java com Swing e dados da PokéAPI.",
+        problem:
+          "O jogador monta um time de 3 Pokémon buscando pelo nome, escolhe a dificuldade da CPU e batalha por turnos até derrubar os 3 Pokémon do adversário.",
+        role: "Em equipe de três, fiz o pacote gui: a interface gráfica em Swing, com a montagem do time e a tela de batalha.",
+        stack: ["Java", "Swing", "POO", "PokéAPI"],
+        result:
+          "Tela de batalha com sprites, barras de HP e 4 ataques por Pokémon, efetividade entre fogo, água e planta e duas dificuldades de CPU.",
+        image: {
+          src: "/images/projects/batalha-pokemon.webp",
+          alt: "Tela de batalha do jogo: Charmander do jogador contra Growlithe da CPU, com as barras de HP e os quatro ataques como botões",
+          width: 1200,
+          height: 644,
+        },
+        links: { code: "https://github.com/josem4rquez/PJBL-Batalha-Pokemon" },
+      },
+      {
         id: "fitcore",
         title: "Fitcore",
         summary:
@@ -271,7 +305,6 @@ export const pt: Dictionary = {
           width: 1200,
           height: 769,
         },
-        isFeatured: false,
         links: { code: "https://github.com/GabrielMenSilva/Calculadora-Fitcore" },
       },
       {
@@ -289,57 +322,29 @@ export const pt: Dictionary = {
           width: 1200,
           height: 757,
         },
-        isFeatured: false,
         links: { code: "https://github.com/GabrielMenSilva/rpg" },
       },
+    ],
+    certificates: [
       {
-        id: "minhas-colecoes",
-        title: "Minhas Coleções",
-        summary:
-          "Site pessoal que reúne experiências e momentos marcantes: serviço militar, viagens, hobbies e conquistas.",
-        problem: "Contar uma trajetória pessoal de forma organizada e visual.",
-        role: "[PREENCHER: seu papel no Minhas Coleções]",
-        stack: ["HTML", "CSS"],
-        result: "Um exercício de storytelling e organização visual publicado no GitHub Pages.",
+        id: "melhor-apresentacao-puc-eats",
+        title: "Melhor Apresentação da Etapa 1",
+        issuer: "PUCPR, disciplina Experiência Criativa: Navegando pelos Sistemas de Informação",
+        description: "Com o projeto Puc Eats, protótipo de delivery universitário.",
         image: {
-          src: "/images/projects/minhas-colecoes.webp",
-          alt: "Página inicial do Minhas Coleções com a seção Serviço Militar e uma foto de Gabriel fardado",
+          src: "/images/projects/puc-eats-certificado.webp",
+          alt: "Certificado de Reconhecimento da PUCPR pela Melhor Apresentação da Etapa 1 com o projeto Puc Eats",
           width: 1200,
-          height: 749,
+          height: 675,
         },
-        isFeatured: false,
-        links: {
-          code: "https://github.com/GabrielMenSilva/Minhas-Colecoes",
-          demo: "https://gabrielmensilva.github.io/Minhas-Colecoes/",
-        },
-      },
-      {
-        id: "portfolio-v1",
-        title: "Portfólio v1",
-        summary: "Versão 1 do portfólio (HTML, CSS e JavaScript puros).",
-        problem: "Apresentar trajetória, habilidades e projetos em um site próprio.",
-        role: "[PREENCHER: seu papel no Portfólio v1]",
-        stack: ["HTML", "CSS", "JavaScript"],
-        result:
-          "Site com vídeo de fundo, navegação suave, cards de projeto expansíveis e layout responsivo.",
-        image: {
-          src: "/images/projects/portfolio-v1.webp",
-          alt: "Versão 1 do portfólio com fundo de nebulosa roxa e a apresentação de Gabriel",
-          width: 1200,
-          height: 749,
-        },
-        isFeatured: false,
-        links: {
-          code: "https://github.com/GabrielMenSilva/Portifolio-Gabriel-Men-Silva",
-          demo: "https://gabrielmensilva.github.io/Portifolio-Gabriel-Men-Silva/",
-        },
+        href: "https://lnkd.in/p/dAYDXcTc",
       },
     ],
   },
 
   contact: {
-    title: "Contato",
-    text: "Estou em busca de estágio em tecnologia. O jeito mais rápido de falar comigo é por e-mail ou pelo LinkedIn.",
+    marquee: "Vamos conversar?",
+    text: "O jeito mais rápido de falar comigo é por e-mail ou pelo LinkedIn.",
     emailLabel: "Enviar e-mail",
     linkedinLabel: "Conectar no LinkedIn",
     githubLabel: "Ver meu GitHub",

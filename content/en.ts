@@ -6,10 +6,10 @@ import type { Dictionary } from "@/content/schema";
  */
 export const en: Dictionary = {
   meta: {
-    title: "Gabriel Men Silva | Full-Stack Developer in training",
+    title: "Gabriel Men Silva | Information Systems student",
     description:
-      "Portfolio of Gabriel Men Silva, an Information Systems student at PUC-PR looking for a tech internship. Projects built with JavaScript, React, Python and Java.",
-    ogImageAlt: "Gabriel Men Silva, full-stack developer in training",
+      "Portfolio of Gabriel Men Silva, an Information Systems student at PUC-PR in Curitiba, Brazil. Projects in HTML, CSS, JavaScript, Java and Python.",
+    ogImageAlt: "Gabriel Men Silva, Information Systems student at PUC-PR",
   },
 
   ui: {
@@ -17,7 +17,6 @@ export const en: Dictionary = {
     primaryNavigation: "Main navigation",
     openMenu: "Open menu",
     closeMenu: "Close menu",
-    toggleTheme: "Toggle light and dark theme",
     languageSwitcher: "Language",
     languages: {
       pt: { short: "PT", name: "Portuguese" },
@@ -25,49 +24,164 @@ export const en: Dictionary = {
     },
     backToTop: "Back to top",
     opensInNewTab: "(opens in a new tab)",
+    downloadResume: "Download résumé",
     nav: {
+      home: "Home",
       about: "About",
-      technologies: "Technologies",
-      knowledge: "Knowledge",
       skills: "Skills",
-      softSkills: "Soft skills",
       projects: "Projects",
+      journey: "Journey",
       contact: "Contact",
     },
   },
 
   hero: {
-    greeting: "Hi, I'm",
-    role: "Full-Stack Developer in training",
-    valueProposition:
-      "I study Information Systems at PUC-PR and build web applications with JavaScript and React, plus projects in Python and Java. My university food delivery prototype, Puc Eats, won Best Presentation of Stage 1 in the Creative Experience course.",
-    location: "Curitiba, Brazil",
-    availability: "Looking for a tech internship",
+    role: "Information Systems student",
+    eyebrow: "Gabriel Men Silva - Full Stack Developer",
+    headline: "Connecting people and turning ideas into solutions.",
     primaryCta: "See projects",
-    secondaryCta: "Download résumé (PDF, Portuguese)",
-    socialLabel: "Social links",
+    secondaryCta: "Get in touch",
+    scrollCue: "Scroll to explore",
+    sceneDescription:
+      "Decorative animation: a purple planet Earth made of zeros and ones spins in space, with stars rushing toward the screen and lines of light linking Curitiba to cities on other continents.",
+    pauseAnimation: "Pause planet animation",
+    playAnimation: "Play planet animation",
   },
 
   about: {
     title: "About me",
     paragraphs: [
-      "I'm an Information Systems student at PUC-PR and a developer in training, focused on web development and full-stack solutions. I keep building projects to put what I learn into practice and grow as a professional.",
-      "Before university, I served in the Brazilian Army (20th Infantry Battalion) and worked as a Young Apprentice at Bavaresco Supermercados. In 2026 I started as an IT intern at Cohapar, providing technical support to staff and handling level 1 tickets.",
-      "I'm curious and dedicated, and I enjoy solving problems and turning ideas into solutions that work. I'm looking for an internship where I can contribute to real projects and keep growing in tech.",
+      "I'm an Information Systems student at PUC-PR focused on full stack web development with JavaScript, React, Next.js, Node.js and NestJS. From March to September 2026, I worked as an IT intern at Cohapar, the Paraná state housing company: I handled first-level support tickets on site and remotely, set up computers and printers, and managed user accounts. In my program, I received the Best Presentation award for Stage 1 with Puc Eats, a university food delivery prototype.",
     ],
     photoAlt: "Gabriel Men Silva sitting at a table, wearing a black T-shirt, surrounded by plants",
     facts: [
-      { label: "Education", value: "Information Systems, PUC-PR (2026 to 2029)" },
-      { label: "Location", value: "Curitiba, Brazil" },
-      { label: "English", value: "Basic (A2), improving" },
-      { label: "Goal", value: "Tech internship" },
+      { label: "Education", value: "Information Systems, PUC-PR" },
+      { label: "City", value: "Curitiba, PR" },
+      { label: "Languages", value: "Portuguese and English" },
     ],
-    experienceTitle: "Experience",
-    experience: [
+    resumeCta: "Download résumé (PDF, in Portuguese)",
+    linkedinCta: "Connect on LinkedIn",
+    badge: {
+      role: "Full Stack Developer",
+      flip: "Flip badge",
+      hint: "Drag to swing",
+    },
+  },
+
+  technologies: {
+    title: "Skills",
+    groups: [
+      { name: "Languages", items: ["javascript", "java", "python"] },
+      { name: "Databases", items: ["sql", "postgresql"] },
+      { name: "Front-end", items: ["html", "css", "react", "react-router", "nextjs"] },
+      { name: "Back-end", items: ["nodejs", "nestjs"] },
+      { name: "Mobile", items: ["react-native"] },
+      { name: "Tools", items: ["git", "github"] },
+    ],
+  },
+
+  knowledge: {
+    title: "Knowledge",
+    hardSkills: {
+      title: "Hard skills",
+      items: [
+        {
+          id: "oop",
+          name: "Object-oriented programming",
+          description:
+            "Organizing code into classes and objects with encapsulation, inheritance and polymorphism. Applied in my Java RPG.",
+        },
+        {
+          id: "sql",
+          name: "Databases and SQL",
+          description:
+            "Modeling tables and relationships and querying data with SQL on PostgreSQL.",
+        },
+        {
+          id: "rest-apis",
+          name: "REST APIs",
+          description:
+            "Building and consuming HTTP APIs with clear routes, methods and status codes, in Node.js and NestJS.",
+        },
+        {
+          id: "algorithms",
+          name: "Algorithms and data structures",
+          description:
+            "Choosing the right data structure and algorithm for each problem, weighing running time and memory.",
+        },
+        {
+          id: "agile",
+          name: "Agile methods",
+          description:
+            "Working in short cycles with prioritized tasks and frequent deliveries, as in Scrum and Kanban.",
+        },
+        {
+          id: "testing",
+          name: "Automated testing",
+          description:
+            "Writing tests that check how the code behaves after every change. This portfolio is tested with Jest and Testing Library.",
+        },
+        {
+          id: "git",
+          name: "Git workflow",
+          description:
+            "Versioning code with branches, small commits and pull requests. All my projects are on GitHub.",
+        },
+        {
+          id: "it-support",
+          name: "IT support",
+          description:
+            "Handling first-level tickets and setting up computers, printers and user accounts, as I did as an IT intern at Cohapar.",
+        },
+        {
+          id: "microsoft-365",
+          name: "Microsoft 365",
+          description:
+            "Microsoft's productivity suite: Word, Excel, Outlook and Teams for documents, spreadsheets and communication.",
+        },
+      ],
+    },
+    softSkills: {
+      title: "Soft skills",
+      items: [
+        {
+          id: "discipline",
+          name: "Discipline and responsibility",
+          description:
+            "Punctuality and following rules, reinforced during military service in the Brazilian Army (20th BIB).",
+        },
+        {
+          id: "teamwork",
+          name: "Teamwork",
+          description:
+            "Organization and supporting the team, built in the Army and as a young apprentice at Bavaresco Supermercados.",
+        },
+        {
+          id: "communication",
+          name: "Communication",
+          description:
+            "Serving customers as a young apprentice and supporting staff as an IT intern.",
+        },
+        {
+          id: "curiosity",
+          name: "Dedicated and curious",
+          description:
+            "I started university and began working as an IT intern in the same month, March 2026.",
+        },
+      ],
+    },
+  },
+
+  journey: {
+    title: "Journey",
+    intro: "Most recent first.",
+    items: [
       {
-        role: "IT Intern",
+        id: "cohapar",
+        kind: "work",
+        period: "March to September 2026",
+        title: "IT Internship",
         organization: "Cohapar",
-        period: "2026",
         highlights: [
           "On-site and remote technical support for staff",
           "Installing, configuring and maintaining computers, printers and peripherals",
@@ -76,147 +190,49 @@ export const en: Dictionary = {
         ],
       },
       {
-        role: "Military Service",
-        organization: "Brazilian Army (20th Infantry Battalion)",
+        id: "servico-militar",
+        kind: "work",
         period: "2024 to 2025",
+        title: "Military Service",
+        organization: "Brazilian Army, 20th Infantry Battalion",
         highlights: [
           "Administrative and operational activities",
           "Discipline, punctuality and compliance with rules",
-          "Teamwork under pressure and deadlines",
+          "Teamwork and organisation",
         ],
       },
       {
-        role: "Young Apprentice",
-        organization: "Bavaresco Supermercados",
+        id: "jovem-aprendiz",
+        kind: "work",
         period: "2022 to 2023",
+        title: "Young Apprentice",
+        organization: "Bavaresco Supermercados",
         highlights: [
           "Support with administrative and operational tasks",
           "Customer service and team support",
+          "Organising tasks and keeping to routines",
         ],
-      },
-    ],
-  },
-
-  technologies: {
-    title: "Technologies",
-    intro: "What I use in my projects, by category.",
-    groups: [
-      { name: "Languages", items: ["html", "css", "javascript", "java", "python"] },
-      { name: "Frameworks and libraries", items: ["react", "react-router"] },
-      { name: "Databases", items: ["mysql"] },
-      { name: "Tools", items: ["github"] },
-    ],
-  },
-
-  knowledge: {
-    title: "Knowledge",
-    intro: "Areas and concepts I have applied in projects, at university or at work.",
-    items: [
-      {
-        name: "Object-oriented programming",
-        description:
-          "Classes, encapsulation with getters and setters, and terminal input in the Java RPG.",
-      },
-      {
-        name: "Responsive web development",
-        description:
-          "Flexbox layouts, transitions and adaptation to desktop, tablet and mobile in version 1 of my portfolio.",
-      },
-      {
-        name: "User experience",
-        description:
-          "Login, sign-up, search, filter and notification flows designed for students in Puc Eats.",
-      },
-      {
-        name: "Relational databases",
-        description: "Fundamentals of MySQL and relational databases.",
-      },
-      {
-        name: "IT support",
-        description:
-          "Level 1 tickets and setup of computers, peripherals, software and user accounts.",
-      },
-      {
-        name: "Version control and publishing",
-        description: "Projects versioned on GitHub and published on GitHub Pages.",
-      },
-    ],
-  },
-
-  hardSkills: {
-    title: "Skills",
-    intro: "Each skill with where I used it.",
-    items: [
-      {
-        name: "HTML, CSS and JavaScript",
-        context:
-          "Puc Eats: login, sign-up, menu, search, filters and promotion notifications. Portfolio v1: expandable project cards.",
-      },
-      {
-        name: "Python",
-        context:
-          "Fitcore: BMI, daily hydration, calorie expenditure and basal metabolic rate, with goals for weight loss, maintenance or muscle gain.",
-      },
-      {
-        name: "Java and OOP",
-        context:
-          "Java RPG: character creation in the terminal with Scanner and attribute editing through getters and setters.",
-      },
-      {
-        name: "React and React Router",
-        context:
-          "[PREENCHER: em que projeto, curso ou trabalho você usou React e React Router (EN)]",
-      },
-      {
-        name: "MySQL",
-        context: "[PREENCHER: em que projeto ou disciplina você usou MySQL (EN)]",
-      },
-      {
-        name: "Technical support",
-        context:
-          "Internship at Cohapar: level 1 tickets, equipment maintenance and system configuration.",
-      },
-    ],
-  },
-
-  softSkills: {
-    title: "Soft skills",
-    intro: "Behaviours that have already been put to the test, each with its evidence.",
-    items: [
-      {
-        name: "Communication and presenting",
-        evidence:
-          "Puc Eats won Best Presentation of Stage 1 in PUCPR's Creative Experience course.",
-      },
-      {
-        name: "Discipline and punctuality",
-        evidence: "Military service in the Brazilian Army's 20th Infantry Battalion, 2024 to 2025.",
-      },
-      {
-        name: "Working under pressure",
-        evidence:
-          "Operational activities with deadlines in the Army and level 1 support at Cohapar.",
-      },
-      {
-        name: "Customer care and empathy",
-        evidence:
-          "Customer service as a Young Apprentice and on-site and remote support for Cohapar staff.",
       },
     ],
   },
 
   projects: {
-    title: "Projects",
-    intro: "Five projects that show how I think, build and present solutions.",
+    title: "Projects and certificates",
+    intro: "Course and personal projects, all with their code on GitHub.",
     labels: {
+      tabs: "Show",
+      projectsTab: "Projects",
+      certificatesTab: "Certificates",
+      awarded: "Award-winning",
       problem: "Problem",
-      role: "My role",
-      stack: "Stack",
+      role: "What I did",
+      stack: "Built with",
       result: "Outcome",
-      code: "Code",
+      code: "GitHub",
       demo: "Live site",
       award: "Recognition",
       viewCertificate: "View certificate",
+      allOnGithub: "All on GitHub",
     },
     items: [
       {
@@ -236,7 +252,6 @@ export const en: Dictionary = {
           width: 1200,
           height: 594,
         },
-        isFeatured: true,
         links: {
           code: "https://github.com/GabrielMenSilva/Puc-Eats-Delivery-universitario",
           demo: "https://gabrielmensilva.github.io/Puc-Eats-Delivery-universitario/",
@@ -255,6 +270,25 @@ export const en: Dictionary = {
         },
       },
       {
+        id: "batalha-pokemon",
+        title: "Pokémon Battle",
+        summary:
+          "Final OOP project at PUCPR: a turn-based battle against the CPU, in Java with Swing and PokéAPI data.",
+        problem:
+          "The player builds a team of 3 Pokémon by searching their names, picks the CPU difficulty and battles turn by turn until all 3 of the opponent's Pokémon faint.",
+        role: "In a team of three, I built the gui package: the Swing interface, with team building and the battle screen.",
+        stack: ["Java", "Swing", "OOP", "PokéAPI"],
+        result:
+          "Battle screen with sprites, HP bars and 4 moves per Pokémon, fire, water and grass type effectiveness and two CPU difficulty levels.",
+        image: {
+          src: "/images/projects/batalha-pokemon.webp",
+          alt: "The game's battle screen: the player's Charmander against the CPU's Growlithe, with HP bars and the four moves as buttons",
+          width: 1200,
+          height: 644,
+        },
+        links: { code: "https://github.com/josem4rquez/PJBL-Batalha-Pokemon" },
+      },
+      {
         id: "fitcore",
         title: "Fitcore",
         summary:
@@ -271,7 +305,6 @@ export const en: Dictionary = {
           width: 1200,
           height: 769,
         },
-        isFeatured: false,
         links: { code: "https://github.com/GabrielMenSilva/Calculadora-Fitcore" },
       },
       {
@@ -289,57 +322,29 @@ export const en: Dictionary = {
           width: 1200,
           height: 757,
         },
-        isFeatured: false,
         links: { code: "https://github.com/GabrielMenSilva/rpg" },
       },
+    ],
+    certificates: [
       {
-        id: "minhas-colecoes",
-        title: "Minhas Coleções",
-        summary:
-          "Personal website that gathers experiences and milestones: military service, travel, hobbies and achievements.",
-        problem: "Tell a personal story in an organised, visual way.",
-        role: "[PREENCHER: seu papel no Minhas Coleções (EN)]",
-        stack: ["HTML", "CSS"],
-        result: "A storytelling and visual organisation exercise published on GitHub Pages.",
+        id: "melhor-apresentacao-puc-eats",
+        title: "Best Presentation of Stage 1",
+        issuer: "PUCPR, Creative Experience: Navigating Information Systems course",
+        description: "With Puc Eats, a university food delivery prototype.",
         image: {
-          src: "/images/projects/minhas-colecoes.webp",
-          alt: "Minhas Coleções home page with the Military Service section and a photo of Gabriel in uniform",
+          src: "/images/projects/puc-eats-certificado.webp",
+          alt: "PUCPR Certificate of Recognition for Best Presentation of Stage 1 with the Puc Eats project",
           width: 1200,
-          height: 749,
+          height: 675,
         },
-        isFeatured: false,
-        links: {
-          code: "https://github.com/GabrielMenSilva/Minhas-Colecoes",
-          demo: "https://gabrielmensilva.github.io/Minhas-Colecoes/",
-        },
-      },
-      {
-        id: "portfolio-v1",
-        title: "Portfolio v1",
-        summary: "Version 1 of my portfolio (plain HTML, CSS and JavaScript).",
-        problem: "Present my background, skills and projects on my own website.",
-        role: "[PREENCHER: seu papel no Portfólio v1 (EN)]",
-        stack: ["HTML", "CSS", "JavaScript"],
-        result:
-          "Website with a background video, smooth navigation, expandable project cards and a responsive layout.",
-        image: {
-          src: "/images/projects/portfolio-v1.webp",
-          alt: "Version 1 of the portfolio with a purple nebula background and Gabriel's introduction",
-          width: 1200,
-          height: 749,
-        },
-        isFeatured: false,
-        links: {
-          code: "https://github.com/GabrielMenSilva/Portifolio-Gabriel-Men-Silva",
-          demo: "https://gabrielmensilva.github.io/Portifolio-Gabriel-Men-Silva/",
-        },
+        href: "https://lnkd.in/p/dAYDXcTc",
       },
     ],
   },
 
   contact: {
-    title: "Contact",
-    text: "I'm looking for a tech internship. The fastest way to reach me is by email or on LinkedIn.",
+    marquee: "Let's talk.",
+    text: "The fastest way to reach me is by email or on LinkedIn.",
     emailLabel: "Send an email",
     linkedinLabel: "Connect on LinkedIn",
     githubLabel: "See my GitHub",

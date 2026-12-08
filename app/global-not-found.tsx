@@ -3,8 +3,7 @@ import "./globals.css";
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { ThemeScript } from "@/components/theme-script";
-import { inter } from "@/lib/fonts";
+import { FONT_VARIABLES } from "@/lib/fonts";
 import { localePath } from "@/lib/paths";
 
 export const metadata: Metadata = {
@@ -15,10 +14,7 @@ export const metadata: Metadata = {
 /** 404 bilíngue para qualquer URL que não exista (vira out/404.html no GitHub Pages). */
 export default function GlobalNotFound() {
   return (
-    <html lang="pt-BR" className={inter.variable} suppressHydrationWarning>
-      <head>
-        <ThemeScript />
-      </head>
+    <html lang="pt-BR" className={`${FONT_VARIABLES} dark`}>
       <body className="grid min-h-dvh place-items-center bg-background px-4">
         <main className="relative max-w-copy py-16 text-left">
           <div

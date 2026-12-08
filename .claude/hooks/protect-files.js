@@ -1,9 +1,12 @@
 'use strict'
-// PreToolUse (Edit|Write|MultiEdit) — impede edição de arquivos que não devem ser tocados à mão.
+// PreToolUse (Edit|Write|MultiEdit|NotebookEdit) — impede edição de arquivos que não devem ser tocados à mão.
 const fs = require('fs')
-const { readInput, deny, ask } = require('./_lib')
+const { readInput, deny, ask, skipIfProjectHasOwn } = require('./_lib')
 
-const file = String(readInput().tool_input?.file_path ?? '').replace(/\\/g, '/')
+const input = readInput()
+skipIfProjectHasOwn(__filename, input)
+
+const file = String(input.tool_input?.file_path ?? input.tool_input?.notebook_path ?? '').replace(/\\/g, '/')
 if (!file) process.exit(0)
 
 const DENY = [
@@ -11,7 +14,8 @@ const DENY = [
   [/(^|\/)(package-lock\.json|pnpm-lock\.yaml|yarn\.lock|bun\.lockb?)$/, 'Lockfile é gerado pelo gerenciador de pacotes. Rode o install/add em vez de editar.'],
   [/(^|\/)\.git\//, 'Pasta .git é protegida.'],
   [/(^|\/)node_modules\//, 'node_modules não deve ser editado.'],
-  [/(^|\/)\.next\//, '.next é artefato de build.'],
+  [/(^|\/)\.(next|vercel|turbo)\//, 'Artefato de build/deploy não deve ser editado.'],
+  [/\.(pem|key|p12|pfx)$/i, 'Arquivo de chave/certificado é protegido.'],
 ]
 for (const [re, msg] of DENY) if (re.test(file)) deny(msg)
 

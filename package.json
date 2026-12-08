@@ -6,11 +6,15 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "postbuild": "node --experimental-strip-types --no-warnings scripts/verify-export.mjs",
+    "verify:export": "node --experimental-strip-types --no-warnings scripts/verify-export.mjs",
     "preview": "npx serve out",
     "type-check": "next typegen && tsc --noEmit",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "generate:land-mask": "node scripts/generate-land-mask.mjs",
+    "test": "jest"
   },
   "engines": {
     "node": ">=20.9"
@@ -24,21 +28,37 @@
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
     "server-only": "^0.0.1",
+    "simple-icons": "^16.37.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "^4.3.3",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.3",
+    "@types/jest": "^30.0.0",
     "@types/node": "^20.19.43",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
+    "d3-geo": "^3.1.2",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.4.6",
     "eslint-config-prettier": "^10.1.8",
+    "jest": "^30.5.2",
+    "jest-environment-jsdom": "^30.5.2",
     "prettier": "^3.9.10",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "shadcn": "^4.23.0",
     "tailwindcss": "^4.3.3",
+    "topojson-client": "^3.1.0",
     "tw-animate-css": "^1.4.0",
-    "typescript": "^5.9.3"
-  }
+    "typescript": "^5.9.3",
+    "world-atlas": "^2.0.2"
+  },
+  "browserslist": [
+    "chrome >= 111",
+    "edge >= 111",
+    "firefox >= 128",
+    "safari >= 16.4"
+  ]
 }

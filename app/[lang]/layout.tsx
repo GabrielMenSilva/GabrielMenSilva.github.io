@@ -3,12 +3,13 @@ import "../globals.css";
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 
-import { ThemeScript } from "@/components/theme-script";
 import { getDictionary } from "@/content";
 import { PROFILE } from "@/content/profile";
-import { inter } from "@/lib/fonts";
+import { FONT_VARIABLES } from "@/lib/fonts";
 import { HTML_LANG, isLocale, LOCALES, OG_LOCALE } from "@/lib/i18n";
 import { absoluteUrl, localePath, SITE_URL } from "@/lib/paths";
+
+import { BinaryTrail } from "./_components/binary-trail";
 
 /** Só os idiomas listados são gerados; qualquer outro segmento vira 404. */
 export const dynamicParams = false;
@@ -18,10 +19,10 @@ export function generateStaticParams() {
 }
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fafafb" },
-    { media: "(prefers-color-scheme: dark)", color: "#121212" },
-  ],
+  /** Permite usar env(safe-area-inset-*) em aparelhos com notch/barra de gestos. */
+  viewportFit: "cover",
+  /** O site é só escuro: a barra do navegador acompanha o fundo. */
+  themeColor: "#0a0814",
 };
 
 export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Promise<Metadata> {
@@ -77,17 +78,17 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   };
 }
 
-/** Root layout por idioma: define <html lang> e aplica o tema antes da pintura. */
+/** Root layout por idioma: define <html lang>, as fontes e o tema (sempre escuro). */
 export default async function LocaleLayout({ children, params }: LayoutProps<"/[lang]">) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
 
   return (
-    <html lang={HTML_LANG[lang]} className={inter.variable} suppressHydrationWarning>
-      <head>
-        <ThemeScript />
-      </head>
-      <body className="min-h-dvh">{children}</body>
+    <html lang={HTML_LANG[lang]} className={`${FONT_VARIABLES} dark`}>
+      <body className="min-h-dvh">
+        {children}
+        <BinaryTrail />
+      </body>
     </html>
   );
 }

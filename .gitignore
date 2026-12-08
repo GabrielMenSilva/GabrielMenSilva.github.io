@@ -17,3 +17,7 @@ claude-base/
 next-env.d.ts
 .DS_Store
 npm-debug.log*
+
+# Capturas e logs do Playwright MCP
+.playwright-mcp/
+.claude/.base-backup/
