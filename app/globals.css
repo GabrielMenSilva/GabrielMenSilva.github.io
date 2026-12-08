@@ -38,9 +38,6 @@
   --border: #e2dfe7;
   --input: #d6d2dc;
   --ring: #8400ff;
-  --footer: #42016d;
-  --footer-foreground: #ffffff;
-  --footer-muted: #e3cdf5;
   --nebula-core: rgb(132 0 255 / 0.16);
   --nebula-halo: rgb(217 111 250 / 0.22);
   --nebula-deep: rgb(95 0 158 / 0.1);
@@ -79,9 +76,6 @@
   --border: #3a393a;
   --input: #4a484b;
   --ring: #d96ffa;
-  --footer: #42016d;
-  --footer-foreground: #ffffff;
-  --footer-muted: #e3cdf5;
   --nebula-core: rgb(132 0 255 / 0.38);
   --nebula-halo: rgb(217 111 250 / 0.2);
   --nebula-deep: rgb(66 1 109 / 0.55);
@@ -109,9 +103,6 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-footer: var(--footer);
-  --color-footer-foreground: var(--footer-foreground);
-  --color-footer-muted: var(--footer-muted);
   --color-scene-land: var(--scene-land);
   --color-scene-land-glow: var(--scene-land-glow);
   --color-scene-ocean: var(--scene-ocean);
