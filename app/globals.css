@@ -252,6 +252,20 @@
   --spacing-skill-card-wide: 10rem;
   --container-wide: 92rem;
 
+  /* Projetos/Certificados: o painel da aba escolhida entra subindo 8px (350ms). */
+  --animate-panel-in: panel-in 350ms var(--ease-button) both;
+
+  @keyframes panel-in {
+    from {
+      opacity: 0;
+      translate: 0 8px;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+
   /* Movimento: um único momento orquestrado (nebulosa do hero) */
   --animate-nebula-in: nebula-in 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-rise-in: rise-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -411,6 +425,51 @@
       animation: reveal-up linear both;
       animation-timeline: view();
       animation-range: entry 5% entry 75%;
+    }
+  }
+}
+
+/*
+ * Linha do tempo da Trajetória: a linha violeta "se desenha" de cima para baixo conforme a
+ * lista passa pela tela, e cada marcador acende (cresce e ganha brilho) ao entrar. Mesmas
+ * regras do animate-reveal: sem suporte ou com movimento reduzido, tudo já aparece pronto.
+ */
+@keyframes timeline-draw {
+  from {
+    scale: 1 0;
+  }
+  to {
+    scale: 1 1;
+  }
+}
+
+@keyframes timeline-dot {
+  from {
+    scale: 0.4;
+    box-shadow: 0 0 0 0 rgb(168 85 247 / 0);
+  }
+  to {
+    scale: 1;
+    box-shadow: 0 0 0 6px rgb(168 85 247 / 0.18);
+  }
+}
+
+@utility animate-timeline-draw {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: timeline-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 70%;
+    }
+  }
+}
+
+@utility animate-timeline-dot {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: timeline-dot linear both;
+      animation-timeline: view();
+      animation-range: entry 10% entry 90%;
     }
   }
 }

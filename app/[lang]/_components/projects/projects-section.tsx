@@ -4,27 +4,28 @@ import { PROFILE } from "@/content/profile";
 import { ExternalLink } from "../external-link";
 import { SECTION_IDS } from "../nav-items";
 import { Section, SectionHeading } from "../section";
+import { CertificateCard } from "./certificate-card";
 import { ProjectCard } from "./project-card";
-import { ProjectLinks } from "./project-links";
+import { ProjectsTabs } from "./projects-tabs";
 
 type ProjectsSectionProps = {
   projects: Dictionary["projects"];
   opensInNewTab: string;
 };
 
+/** Grade dos cards: um embaixo do outro no celular, 2 lado a lado a partir de sm, 3 em lg. */
+const GRID_CLASS = "grid gap-5 sm:grid-cols-2 lg:grid-cols-3";
+
 /**
- * Projetos em três pesos: um destaque largo, cartões com captura e, por fim,
- * a lista "Também fiz" (uma linha por projeto, sem imagem).
+ * Projetos e certificados na mesma seção, trocados por duas abas. Os cards são compactos e
+ * ficam lado a lado; todo projeto leva ao código no GitHub.
  */
 export function ProjectsSection({ projects, opensInNewTab }: ProjectsSectionProps) {
   const { labels } = projects;
-  const featured = projects.items.filter((item) => item.prominence === "featured");
-  const standard = projects.items.filter((item) => item.prominence === "standard");
-  const compact = projects.items.filter((item) => item.prominence === "compact");
 
   return (
     <Section id={SECTION_IDS.projects} title={projects.title} hasOwnHeading>
-      <div className="mb-12 flex flex-col gap-4 sm:mb-16 sm:flex-row sm:items-end sm:justify-between">
+      <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <SectionHeading
           sectionId={SECTION_IDS.projects}
           title={projects.title}
@@ -35,53 +36,43 @@ export function ProjectsSection({ projects, opensInNewTab }: ProjectsSectionProp
         </ExternalLink>
       </div>
 
-      <div className="space-y-6">
-        {featured.map((project) => (
-          <ProjectCard
-            key={project.id}
-            project={project}
-            labels={labels}
-            opensInNewTab={opensInNewTab}
-            isFeatured
-          />
-        ))}
-
-        {standard.length > 0 ? (
-          <div className="grid gap-6 md:grid-cols-2">
-            {standard.map((project) => (
-              <ProjectCard
-                key={project.id}
-                project={project}
-                labels={labels}
-                opensInNewTab={opensInNewTab}
-              />
-            ))}
-          </div>
-        ) : null}
-      </div>
-
-      {compact.length > 0 ? (
-        <div className="mt-16">
-          <h3 className="text-lead font-bold">{labels.moreProjects}</h3>
-          <ul className="mt-4 divide-y divide-border border-y border-border">
-            {compact.map((project) => (
-              <li
-                key={project.id}
-                className="grid gap-1 py-4 md:grid-cols-12 md:items-baseline md:gap-6"
-              >
-                <p className="font-bold md:col-span-3">{project.title}</p>
-                <p className="text-pretty text-muted-foreground md:col-span-6">{project.summary}</p>
-                <ProjectLinks
-                  links={project.links}
-                  labels={labels}
-                  opensInNewTab={opensInNewTab}
-                  className="md:col-span-3 md:justify-end"
-                />
-              </li>
-            ))}
-          </ul>
-        </div>
-      ) : null}
+      <ProjectsTabs
+        label={labels.tabs}
+        tabs={[
+          {
+            id: "projetos",
+            label: labels.projectsTab,
+            count: projects.items.length,
+            panel: (
+              <ul className={GRID_CLASS}>
+                {projects.items.map((project) => (
+                  <li key={project.id}>
+                    <ProjectCard project={project} labels={labels} opensInNewTab={opensInNewTab} />
+                  </li>
+                ))}
+              </ul>
+            ),
+          },
+          {
+            id: "certificados",
+            label: labels.certificatesTab,
+            count: projects.certificates.length,
+            panel: (
+              <ul className={GRID_CLASS}>
+                {projects.certificates.map((certificate) => (
+                  <li key={certificate.id}>
+                    <CertificateCard
+                      certificate={certificate}
+                      labels={labels}
+                      opensInNewTab={opensInNewTab}
+                    />
+                  </li>
+                ))}
+              </ul>
+            ),
+          },
+        ]}
+      />
     </Section>
   );
 }

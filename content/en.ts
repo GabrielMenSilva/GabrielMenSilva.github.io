@@ -177,14 +177,6 @@ export const en: Dictionary = {
     intro: "Most recent first.",
     items: [
       {
-        id: "puc-pr",
-        kind: "education",
-        period: "Since March 2026",
-        title: "Bachelor's in Information Systems",
-        organization: "Pontifical Catholic University of Paraná (PUC-PR)",
-        highlights: ["Expected to finish in November 2029"],
-      },
-      {
         id: "cohapar",
         kind: "work",
         period: "March to September 2026",
@@ -196,21 +188,6 @@ export const en: Dictionary = {
           "Handling and following up on level 1 support tickets",
           "Configuring software, operating systems and user accounts",
         ],
-      },
-      {
-        id: "certificado-puc-eats",
-        kind: "award",
-        period: "[PREENCHER: data do certificado (EN)]",
-        title: "Best Presentation of Stage 1",
-        organization: "PUCPR, Creative Experience: Navigating Information Systems course",
-        highlights: ["With Puc Eats, a university food delivery prototype."],
-        image: {
-          src: "/images/projects/puc-eats-certificado.webp",
-          alt: "PUCPR Certificate of Recognition for Best Presentation of Stage 1 with the Puc Eats project",
-          width: 1200,
-          height: 675,
-        },
-        link: { href: "https://lnkd.in/p/dAYDXcTc", label: "View certificate" },
       },
       {
         id: "servico-militar",
@@ -240,18 +217,21 @@ export const en: Dictionary = {
   },
 
   projects: {
-    title: "Projects",
+    title: "Projects and certificates",
     intro: "Course and personal projects, all with their code on GitHub.",
     labels: {
+      tabs: "Show",
+      projectsTab: "Projects",
+      certificatesTab: "Certificates",
+      awarded: "Award-winning",
       problem: "Problem",
       role: "What I did",
       stack: "Built with",
       result: "Outcome",
-      code: "Code",
+      code: "GitHub",
       demo: "Live site",
       award: "Recognition",
       viewCertificate: "View certificate",
-      moreProjects: "Also built",
       allOnGithub: "All on GitHub",
     },
     items: [
@@ -272,7 +252,6 @@ export const en: Dictionary = {
           width: 1200,
           height: 594,
         },
-        prominence: "featured",
         links: {
           code: "https://github.com/GabrielMenSilva/Puc-Eats-Delivery-universitario",
           demo: "https://gabrielmensilva.github.io/Puc-Eats-Delivery-universitario/",
@@ -291,6 +270,25 @@ export const en: Dictionary = {
         },
       },
       {
+        id: "batalha-pokemon",
+        title: "Pokémon Battle",
+        summary:
+          "Final OOP project at PUCPR: a turn-based battle against the CPU, in Java with Swing and PokéAPI data.",
+        problem:
+          "The player builds a team of 3 Pokémon by searching their names, picks the CPU difficulty and battles turn by turn until all 3 of the opponent's Pokémon faint.",
+        role: "In a team of three, I built the gui package: the Swing interface, with team building and the battle screen.",
+        stack: ["Java", "Swing", "OOP", "PokéAPI"],
+        result:
+          "Battle screen with sprites, HP bars and 4 moves per Pokémon, fire, water and grass type effectiveness and two CPU difficulty levels.",
+        image: {
+          src: "/images/projects/batalha-pokemon.webp",
+          alt: "The game's battle screen: the player's Charmander against the CPU's Growlithe, with HP bars and the four moves as buttons",
+          width: 1200,
+          height: 644,
+        },
+        links: { code: "https://github.com/josem4rquez/PJBL-Batalha-Pokemon" },
+      },
+      {
         id: "fitcore",
         title: "Fitcore",
         summary:
@@ -307,7 +305,6 @@ export const en: Dictionary = {
           width: 1200,
           height: 769,
         },
-        prominence: "standard",
         links: { code: "https://github.com/GabrielMenSilva/Calculadora-Fitcore" },
       },
       {
@@ -325,50 +322,22 @@ export const en: Dictionary = {
           width: 1200,
           height: 757,
         },
-        prominence: "standard",
         links: { code: "https://github.com/GabrielMenSilva/rpg" },
       },
+    ],
+    certificates: [
       {
-        id: "minhas-colecoes",
-        title: "Minhas Coleções",
-        summary:
-          "Personal website that gathers experiences and milestones: military service, travel, hobbies and achievements.",
-        problem: "Tell a personal story in an organised, visual way.",
-        role: "[PREENCHER: seu papel no Minhas Coleções (EN)]",
-        stack: ["HTML", "CSS"],
-        result: "A storytelling and visual organisation exercise published on GitHub Pages.",
+        id: "melhor-apresentacao-puc-eats",
+        title: "Best Presentation of Stage 1",
+        issuer: "PUCPR, Creative Experience: Navigating Information Systems course",
+        description: "With Puc Eats, a university food delivery prototype.",
         image: {
-          src: "/images/projects/minhas-colecoes.webp",
-          alt: "Minhas Coleções home page with the Military Service section and a photo of Gabriel in uniform",
+          src: "/images/projects/puc-eats-certificado.webp",
+          alt: "PUCPR Certificate of Recognition for Best Presentation of Stage 1 with the Puc Eats project",
           width: 1200,
-          height: 749,
+          height: 675,
         },
-        prominence: "compact",
-        links: {
-          code: "https://github.com/GabrielMenSilva/Minhas-Colecoes",
-          demo: "https://gabrielmensilva.github.io/Minhas-Colecoes/",
-        },
-      },
-      {
-        id: "portfolio-v1",
-        title: "Portfolio v1",
-        summary: "Version 1 of my portfolio (plain HTML, CSS and JavaScript).",
-        problem: "Present my background, skills and projects on my own website.",
-        role: "[PREENCHER: seu papel no Portfólio v1 (EN)]",
-        stack: ["HTML", "CSS", "JavaScript"],
-        result:
-          "Website with a background video, smooth navigation, expandable project cards and a responsive layout.",
-        image: {
-          src: "/images/projects/portfolio-v1.webp",
-          alt: "Version 1 of the portfolio with a purple nebula background and Gabriel's introduction",
-          width: 1200,
-          height: 749,
-        },
-        prominence: "compact",
-        links: {
-          code: "https://github.com/GabrielMenSilva/Portifolio-Gabriel-Men-Silva",
-          demo: "https://gabrielmensilva.github.io/Portifolio-Gabriel-Men-Silva/",
-        },
+        href: "https://lnkd.in/p/dAYDXcTc",
       },
     ],
   },

@@ -3,103 +3,65 @@ import Image from "next/image";
 
 import type { Dictionary, Project } from "@/content/schema";
 import { withBasePath } from "@/lib/paths";
-import { cn } from "@/lib/utils";
 
-import { ExternalLink } from "../external-link";
-import { ProjectCase } from "./project-case";
 import { ProjectLinks } from "./project-links";
 
 type ProjectCardProps = {
   project: Project;
   labels: Dictionary["projects"]["labels"];
   opensInNewTab: string;
-  /** Destaque: captura inteira em cima e o estudo de caso em duas colunas embaixo. */
-  isFeatured?: boolean;
 };
 
-const FEATURED_IMAGE_SIZES = "(min-width: 1152px) 72rem, 100vw";
-const STANDARD_IMAGE_SIZES = "(min-width: 768px) 34rem, 100vw";
+/** Na grade: 1 coluna no celular, 2 a partir de sm e 3 a partir de lg. */
+const IMAGE_SIZES = "(min-width: 1024px) 23rem, (min-width: 640px) 50vw, 100vw";
 
 /**
- * Um projeto como objeto: a captura real e o estudo de caso curto com a prova (site e código).
- * É o único lugar do site em que o conteúdo ganha cartão.
+ * Card compacto de projeto: captura real em cima e, embaixo, nome, resumo, tecnologias e os
+ * links (GitHub sempre; site publicado quando existe). O projeto premiado ganha um selo.
  */
-/** Prêmio (quando houver) e links: a prova do projeto. */
-function ProjectProof({ project, labels, opensInNewTab }: Omit<ProjectCardProps, "isFeatured">) {
+export function ProjectCard({ project, labels, opensInNewTab }: ProjectCardProps) {
   return (
-    <>
-      {project.award ? (
-        <p className="mt-6 flex gap-2 border-t border-border pt-5 text-label text-pretty">
-          <Award className="mt-0.5 size-4 shrink-0 text-brand" aria-hidden="true" />
-          <span>
-            <span className="sr-only">{labels.award}: </span>
-            {project.award.title} ({project.award.issuer}).{" "}
-            {project.award.href ? (
-              <ExternalLink
-                href={project.award.href}
-                opensInNewTab={opensInNewTab}
-                className="min-h-0"
-              >
-                {labels.viewCertificate}
-              </ExternalLink>
-            ) : null}
-          </span>
+    <article className="group flex h-full flex-col overflow-hidden rounded-lg border border-border bg-card text-card-foreground transition-colors duration-250 hover:border-violet-light/60">
+      <div className="relative overflow-hidden border-b border-border">
+        <Image
+          src={withBasePath(project.image.src)}
+          alt={project.image.alt}
+          width={project.image.width}
+          height={project.image.height}
+          sizes={IMAGE_SIZES}
+          className="aspect-16/10 w-full object-cover object-top transition-transform duration-500 ease-button motion-safe:group-hover:scale-103"
+        />
+        {project.award ? (
+          <p className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full border border-violet-light/40 bg-background/85 px-2.5 py-1 text-label font-semibold text-brand backdrop-blur-sm">
+            <Award className="size-3.5" aria-hidden="true" />
+            {labels.awarded}
+          </p>
+        ) : null}
+      </div>
+
+      <div className="flex flex-1 flex-col p-5">
+        <h3 className="text-lead font-bold">{project.title}</h3>
+        <p className="mt-2 line-clamp-3 text-label text-pretty text-muted-foreground">
+          {project.summary}
         </p>
-      ) : null}
-      <ProjectLinks
-        links={project.links}
-        labels={labels}
-        opensInNewTab={opensInNewTab}
-        className="mt-5"
-      />
-    </>
-  );
-}
 
-export function ProjectCard({
-  project,
-  labels,
-  opensInNewTab,
-  isFeatured = false,
-}: ProjectCardProps) {
-  return (
-    <article className="overflow-hidden rounded-lg border border-border bg-card text-card-foreground">
-      <Image
-        src={withBasePath(project.image.src)}
-        alt={project.image.alt}
-        width={project.image.width}
-        height={project.image.height}
-        sizes={isFeatured ? FEATURED_IMAGE_SIZES : STANDARD_IMAGE_SIZES}
-        className={cn(
-          "w-full border-b border-border",
-          isFeatured ? "h-auto" : "aspect-16/10 object-cover object-top",
-        )}
-      />
+        <ul aria-label={labels.stack} className="mt-4 flex flex-wrap gap-1.5">
+          {project.stack.map((technology) => (
+            <li
+              key={technology}
+              className="rounded-full bg-accent px-2.5 py-0.5 text-label text-accent-foreground"
+            >
+              {technology}
+            </li>
+          ))}
+        </ul>
 
-      {/* No destaque em telas largas: nome e prova à esquerda, estudo de caso à direita. */}
-      <div
-        className={cn(
-          "p-5 sm:p-7",
-          isFeatured && "lg:grid lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-12 lg:p-10",
-        )}
-      >
-        <div className={cn(isFeatured && "lg:col-span-4 lg:row-start-1")}>
-          <h3 className="text-h3 font-extrabold font-stretch-expanded">{project.title}</h3>
-          <p className="mt-2 text-pretty text-muted-foreground">{project.summary}</p>
-        </div>
-
-        <div
-          className={cn(
-            "mt-6",
-            isFeatured && "lg:col-span-8 lg:col-start-5 lg:row-span-2 lg:row-start-1 lg:mt-1",
-          )}
-        >
-          <ProjectCase project={project} labels={labels} isTwoColumn={isFeatured} />
-        </div>
-
-        <div className={cn(isFeatured && "lg:col-span-4 lg:col-start-1 lg:row-start-2")}>
-          <ProjectProof project={project} labels={labels} opensInNewTab={opensInNewTab} />
-        </div>
+        <ProjectLinks
+          links={project.links}
+          labels={labels}
+          opensInNewTab={opensInNewTab}
+          className="mt-auto pt-4"
+        />
       </div>
     </article>
   );

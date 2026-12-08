@@ -85,19 +85,17 @@ const aboutSchema = z.object({
 });
 
 /**
- * Trajetória: fatos reais do currículo e do certificado, do mais recente para o mais antigo.
- * `kind` diz o que o item é (trabalho, formação ou reconhecimento).
+ * Trajetória: só experiências de trabalho do currículo, da mais recente para a mais antiga.
+ * Formação fica no Sobre e certificados na seção Projetos.
  */
 const journeyItemSchema = z.object({
   id: nonEmpty,
-  kind: z.enum(["work", "education", "award"]),
+  kind: z.literal("work"),
   /** Período legível ("2022 a 2023", "Desde março de 2026") ou [PREENCHER]. */
   period: nonEmpty,
   title: nonEmpty,
   organization: nonEmpty,
   highlights: z.array(nonEmpty),
-  image: imageSchema.optional(),
-  link: z.object({ href: z.url(), label: nonEmpty }).optional(),
 });
 
 const journeySchema = z.object({
@@ -147,13 +145,9 @@ export const projectSchema = z.object({
   stack: z.array(nonEmpty).min(1),
   result: nonEmpty,
   image: imageSchema,
-  /**
-   * Peso na seção: "featured" (um só, cartão largo), "standard" (cartão com captura)
-   * ou "compact" (linha na lista "Também fiz", sem imagem).
-   */
-  prominence: z.enum(["featured", "standard", "compact"]),
   links: z.object({
-    code: z.url().optional(),
+    /** Todo projeto tem o código no GitHub. */
+    code: z.url(),
     demo: z.url().optional(),
   }),
   award: z
@@ -166,10 +160,28 @@ export const projectSchema = z.object({
     .optional(),
 });
 
+/** Um certificado: imagem real, quem emitiu e o link para o original (quando houver). */
+export const certificateSchema = z.object({
+  id: nonEmpty,
+  title: nonEmpty,
+  issuer: nonEmpty,
+  /** Uma frase de contexto (ex.: com qual projeto). */
+  description: nonEmpty.optional(),
+  image: imageSchema,
+  href: z.url().optional(),
+});
+
+/** Projetos e certificados na mesma seção, trocados por abas. */
 const projectsSchema = z.object({
   title: nonEmpty,
   intro: nonEmpty,
   labels: z.object({
+    /** Nome do grupo de abas (leitores de tela) e o texto de cada aba. */
+    tabs: nonEmpty,
+    projectsTab: nonEmpty,
+    certificatesTab: nonEmpty,
+    /** Selo no card do projeto premiado. */
+    awarded: nonEmpty,
     problem: nonEmpty,
     role: nonEmpty,
     stack: nonEmpty,
@@ -178,17 +190,11 @@ const projectsSchema = z.object({
     demo: nonEmpty,
     award: nonEmpty,
     viewCertificate: nonEmpty,
-    moreProjects: nonEmpty,
     allOnGithub: nonEmpty,
   }),
-  /** 3 a 10: os projetos pessoais (Node.js, NestJS, Next.js, React Native) ainda vão entrar. */
-  items: z
-    .array(projectSchema)
-    .min(3)
-    .max(10)
-    .refine((items) => items.filter((item) => item.prominence === "featured").length === 1, {
-      message: "Exatamente um projeto deve ter prominence: featured.",
-    }),
+  /** 3 a 12: os projetos pessoais (Node.js, NestJS, Next.js, React Native) ainda vão entrar. */
+  items: z.array(projectSchema).min(3).max(12),
+  certificates: z.array(certificateSchema).min(1),
 });
 
 const contactSchema = z.object({
@@ -222,4 +228,5 @@ export const dictionarySchema = z.object({
 
 export type Dictionary = z.infer<typeof dictionarySchema>;
 export type Project = z.infer<typeof projectSchema>;
+export type Certificate = z.infer<typeof certificateSchema>;
 export type ImageAsset = z.infer<typeof imageSchema>;

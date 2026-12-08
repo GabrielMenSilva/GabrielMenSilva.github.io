@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 
 import { en } from "@/content/en";
 import { pt } from "@/content/pt";
@@ -11,36 +11,80 @@ function renderProjects(dictionary = pt) {
   );
 }
 
+function cardTitles(panel: HTMLElement) {
+  return within(panel)
+    .getAllByRole("article")
+    .map((article) => within(article).getByRole("heading", { level: 3 }).textContent);
+}
+
 describe("ProjectsSection", () => {
-  it("mostra destaque e cartões como artigos, nessa ordem", () => {
+  it("tem duas abas, Projetos e Certificados, com a contagem de cada uma", () => {
     renderProjects();
-    const titles = screen
-      .getAllByRole("article")
-      .map((article) => within(article).getByRole("heading", { level: 3 }).textContent);
-    expect(titles).toEqual(["Puc Eats", "Fitcore", "RPG em Java"]);
+    const tablist = screen.getByRole("tablist", { name: "Mostrar" });
+    const tabs = within(tablist).getAllByRole("tab");
+    expect(tabs.map((tab) => tab.textContent)).toEqual([
+      `Projetos${pt.projects.items.length}`,
+      `Certificados${pt.projects.certificates.length}`,
+    ]);
+    expect(tabs[0]).toHaveAttribute("aria-selected", "true");
+    expect(tabs[1]).toHaveAttribute("aria-selected", "false");
   });
 
-  it("cada cartão traz problema, o que fiz e resultado, com a prova em link", () => {
+  it("começa em Projetos: todos os projetos em cards, do mesmo tamanho, na mesma grade", () => {
+    renderProjects();
+    const panel = screen.getByRole("tabpanel", { name: /Projetos/ });
+    expect(cardTitles(panel)).toEqual(pt.projects.items.map((project) => project.title));
+    expect(screen.queryByRole("tabpanel", { name: /Certificados/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "Também fiz" })).not.toBeInTheDocument();
+  });
+
+  it("todo projeto tem link para o código no GitHub, em nova aba", () => {
+    renderProjects();
+    const panel = screen.getByRole("tabpanel", { name: /Projetos/ });
+    for (const [index, article] of within(panel).getAllByRole("article").entries()) {
+      const github = within(article).getByRole("link", { name: /GitHub/ });
+      expect(github).toHaveAttribute("href", pt.projects.items[index].links.code);
+      expect(github).toHaveAttribute("target", "_blank");
+    }
+  });
+
+  it("o projeto premiado ganha o selo e os outros não", () => {
     renderProjects();
     const pucEats = screen.getByRole("heading", { level: 3, name: "Puc Eats" }).closest("article");
-    expect(pucEats).not.toBeNull();
-    const card = within(pucEats as HTMLElement);
-    expect(card.getByText("Problema")).toBeInTheDocument();
-    expect(card.getByText("O que fiz")).toBeInTheDocument();
-    expect(card.getByText("Resultado")).toBeInTheDocument();
-    expect(card.getByRole("link", { name: /Ver online/ })).toHaveAttribute(
-      "href",
-      "https://gabrielmensilva.github.io/Puc-Eats-Delivery-universitario/",
-    );
-    expect(card.getByRole("link", { name: /Ver certificado/ })).toBeInTheDocument();
+    expect(within(pucEats as HTMLElement).getByText("Premiado")).toBeInTheDocument();
+    expect(screen.getAllByText("Premiado")).toHaveLength(1);
   });
 
-  it("lista os projetos menores em 'Também fiz', sem imagem", () => {
+  it("clicar em Certificados troca o painel", () => {
     renderProjects();
-    const heading = screen.getByRole("heading", { level: 3, name: "Também fiz" });
-    const list = heading.nextElementSibling as HTMLElement;
-    expect(within(list).getAllByRole("listitem")).toHaveLength(2);
-    expect(within(list).queryByRole("img")).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("tab", { name: /Certificados/ }));
+    expect(screen.getByRole("tab", { name: /Certificados/ })).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
+    const panel = screen.getByRole("tabpanel", { name: /Certificados/ });
+    expect(cardTitles(panel)).toEqual(pt.projects.certificates.map((item) => item.title));
+    expect(within(panel).getByRole("link", { name: /Ver certificado/ })).toHaveAttribute(
+      "href",
+      "https://lnkd.in/p/dAYDXcTc",
+    );
+    expect(screen.queryByRole("tabpanel", { name: /Projetos/ })).not.toBeInTheDocument();
+  });
+
+  it("as setas do teclado trocam de aba e levam o foco junto", () => {
+    renderProjects();
+    const [projects, certificates] = screen.getAllByRole("tab");
+    expect(projects).toHaveAttribute("tabindex", "0");
+    expect(certificates).toHaveAttribute("tabindex", "-1");
+
+    fireEvent.keyDown(projects, { key: "ArrowRight" });
+    expect(certificates).toHaveAttribute("aria-selected", "true");
+    expect(certificates).toHaveFocus();
+
+    fireEvent.keyDown(certificates, { key: "ArrowRight" });
+    expect(projects).toHaveAttribute("aria-selected", "true");
+    fireEvent.keyDown(projects, { key: "End" });
+    expect(certificates).toHaveAttribute("aria-selected", "true");
   });
 
   it("abre links externos em nova aba e avisa o leitor de tela (en)", () => {
@@ -48,5 +92,6 @@ describe("ProjectsSection", () => {
     const github = screen.getByRole("link", { name: /All on GitHub/ });
     expect(github).toHaveAttribute("target", "_blank");
     expect(github).toHaveTextContent(en.ui.opensInNewTab);
+    expect(screen.getByRole("tab", { name: /Certificates/ })).toBeInTheDocument();
   });
 });

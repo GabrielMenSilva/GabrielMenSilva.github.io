@@ -143,30 +143,39 @@ describe("conteúdo (pt e en)", () => {
     const ids = (dictionary: Dictionary) => dictionary.journey.items.map((item) => item.id);
     const byId = (id: string) => pt.journey.items.find((item) => item.id === id);
 
-    it("tem tudo do currículo e o certificado, do mais recente para o mais antigo", () => {
-      expect(ids(pt)).toEqual([
-        "puc-pr",
-        "cohapar",
-        "certificado-puc-eats",
-        "servico-militar",
-        "jovem-aprendiz",
-      ]);
+    it("só tem os trabalhos do currículo, do mais recente para o mais antigo", () => {
+      expect(ids(pt)).toEqual(["cohapar", "servico-militar", "jovem-aprendiz"]);
       expect(ids(en)).toEqual(ids(pt));
+      for (const item of [...pt.journey.items, ...en.journey.items]) expect(item.kind).toBe("work");
     });
 
-    it("usa as datas do currículo e deixa [PREENCHER] no que não está nele", () => {
+    it("usa as datas do currículo", () => {
       expect(byId("jovem-aprendiz")?.period).toBe("2022 a 2023");
       expect(byId("servico-militar")?.period).toBe("2024 a 2025");
-      expect(byId("puc-pr")?.period).toBe("Desde março de 2026");
-      expect(byId("puc-pr")?.highlights).toContain("Previsão de conclusão: novembro de 2029");
       expect(byId("cohapar")?.period).toBe("Março a setembro de 2026");
-      expect(byId("certificado-puc-eats")?.period).toMatch(/^\[PREENCHER:/);
     });
 
     it("o estágio na Cohapar não aparece como atual", () => {
       const cohapar = JSON.stringify(byId("cohapar"));
       expect(cohapar).not.toMatch(/atual|desde|hoje/i);
     });
+  });
+
+  it("Projetos: os 4 escolhidos, todos com código no GitHub, e o certificado da PUCPR", () => {
+    const projectIds = (dictionary: Dictionary) =>
+      dictionary.projects.items.map((project) => project.id);
+    expect(projectIds(pt)).toEqual(["puc-eats", "batalha-pokemon", "fitcore", "rpg-java"]);
+    expect(projectIds(en)).toEqual(projectIds(pt));
+    for (const dictionary of [pt, en]) {
+      for (const project of dictionary.projects.items) {
+        // O Batalha Pokémon é de equipe e fica no repositório de um colega.
+        expect(project.links.code).toMatch(/^https:\/\/github\.com\/[\w-]+\/[\w-]+$/);
+      }
+    }
+    const certificateIds = (dictionary: Dictionary) =>
+      dictionary.projects.certificates.map((certificate) => certificate.id);
+    expect(certificateIds(pt)).toEqual(["melhor-apresentacao-puc-eats"]);
+    expect(certificateIds(en)).toEqual(certificateIds(pt));
   });
 
   it("recusa tecnologia fora do catálogo ou repetida", () => {
